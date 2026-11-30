@@ -77,6 +77,7 @@
   .d-ico{width:54px;height:54px;border-radius:24%;flex:0 0 auto;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.2);display:grid;place-items:center;font-family:var(--display);font-weight:700;color:#fff;font-size:22px;background:#0d0d0d}
   .d-ico::after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,0) 46%)}
   .detail h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:24px;letter-spacing:-.01em;line-height:1}
+  .dhead{font-family:var(--display);font-weight:700;font-size:18px;line-height:1.3;margin-bottom:8px}
   .dlede{color:var(--dim);font-size:14px;margin-bottom:16px;line-height:1.6}
   .feats{list-style:none;display:flex;flex-direction:column;gap:9px}
   .feats li{display:flex;gap:10px;font-size:13px;color:var(--body);line-height:1.5}
@@ -155,7 +156,7 @@
     <!-- order: tier1 Manifold, Scope | tier2 Flip, GradeShare | tier3 Index, Scaffold -->
     <button class="app" onclick="openApp('manifold',this)"><div class="ico"><img src="assets/manifold-128.png" alt=""></div><div class="app-name">Manifold</div><div class="app-meta">Mac · Perpetual · <b>$139</b></div></button>
     <button class="app" onclick="openApp('scope',this)"><div class="ico"><img src="assets/scope_128x128.png" alt=""></div><div class="app-name">Scope</div><div class="app-meta">Web · Subscription · <b>$150/yr</b></div></button>
-    <button class="app" onclick="openApp('flip',this)"><div class="ico"><img src="assets/flipicon_128x128.png" alt=""></div><div class="app-name">Flip</div><div class="app-meta">Mac · Perpetual · <b>$99</b></div></button>
+    <button class="app" onclick="openApp('flip',this)"><div class="ico"><img src="assets/flipicon_128x128.png" alt=""></div><div class="app-name">Flip</div><div class="app-meta">Mac &amp; PC · Perpetual · <b>$99</b></div></button>
     <button class="app" onclick="openApp('gradeshare',this)"><div class="ico"><img src="assets/gradeshare_128x128.png" alt=""></div><div class="app-name">GradeShare</div><div class="app-meta">Mac · Perpetual · <b>$59</b></div></button>
     <button class="app" onclick="openApp('index',this)"><div class="ico"><img src="assets/indexicon_128x128.png" alt=""></div><div class="app-name">Index</div><div class="app-meta">Mac &amp; PC · Perpetual · <b>$29</b></div></button>
     <button class="app" onclick="openApp('scaffold',this)"><div class="ico"><img src="assets/scaffold_128x128.png" alt=""></div><div class="app-name">Scaffold</div><div class="app-meta">Mac · Perpetual · <b>$29</b></div></button>
@@ -163,7 +164,7 @@
 
   <div class="detail" id="detail"><div class="detail-in">
     <button class="detail-close" onclick="closeApp()">✕</button>
-    <div><div class="d-top"><div class="d-ico" id="dIco"></div><h3 id="dName"></h3></div><p class="dlede" id="dLede"></p><ul class="feats" id="dFeats"></ul></div>
+    <div><div class="d-top"><div class="d-ico" id="dIco"></div><h3 id="dName"></h3></div><p class="dhead" id="dHead"></p><p class="dlede" id="dLede"></p><ul class="feats" id="dFeats"></ul></div>
     <div class="d-side"><span class="dcat" id="dCat"></span><div class="dprice" id="dPrice"></div><span class="soon" id="dSoon"></span><p class="dtrial" id="dTrial"></p><a class="btn" id="dBtn"></a></div>
   </div></div>
 </div></section>
@@ -212,17 +213,20 @@
 <script>
   var DATA={
     manifold:{name:"Manifold",img:"assets/manifold-128.png",cat:"Mac · Perpetual",price:"$139",soon:"Coming soon",btn:"Notify me",
-      lede:"A Mac reference player done right. Local files and live streams — playback, HDR, streams, scopes and metadata — converged into one trusted view.",
+      head:"One reference player for files and live streams.",
+      lede:"Play a local file or a live SRT, WHEP, NDI or HLS stream through the same color pipeline, scopes and SDI output, so what you judge is exactly what goes out.",
       trial:"Free 7-day trial, full access. Buy once, up to 4 machines.",
-      feats:["<strong>Playback</strong> for .MOV, MXF, H.264/HEVC, and more, in a clean frameless window","<strong>Accurate HDR</strong> with explicit PQ and HLG handling — controlled headroom and mastering-metadata awareness, not the system's guess","<strong>Deep metadata inspector</strong>: codec, resolution, color science (NCLC), per-track audio, timed text, source timecode, provenance","<strong>Send a true reference signal</strong> to a calibrated display over SDI via Blackmagic DeckLink","<strong>Monitor live feeds</strong> like files — NDI, SRT, and WHEP in the same view","<strong>Rich visualization</strong> for framing and social. Scopes for quick signal evaluation","<strong>One-click send to Flip</strong> for metadata editing"]},
+      feats:["<strong>Files and streams, one view</strong>: ProRes, MXF, H.264/HEVC and more, alongside live SRT, WHEP, HLS and NDI, with the same color handling, scopes and output for both.","<strong>HDR you can trust</strong>: explicit PQ and HLG, mastering metadata and controlled headroom, with Reference, macOS and Bypass display modes. Never the system's guess.","<strong>A true reference signal</strong>: SDI and HDMI to a calibrated display through Blackmagic DeckLink, timed by the card's own clock, with sound in sync.","<strong>Scopes built in</strong>: waveform, RGB and YRGB parade, vectorscope, CIE and audio meters.","<strong>Streams in sync</strong>: measure and save each stream's audio offset with built-in sync clips.","<strong>Markers that travel</strong>: mark while you review, then export to DaVinci Resolve, Premiere Pro or YouTube chapters.","<strong>Deep inspector</strong>: codec, color tags, timecode, tracks and provenance.","<strong>Framing guides</strong> for social and cinema, and one-click Send to Flip for metadata editing."]},
     scope:{name:"Scope",img:"assets/scope_128x128.png",cat:"Web · Subscription",price:'$150<small>/yr ($12.50/mo) or $15 month-to-month</small>',soon:"At tryscope.studio",btn:"Learn more",href:"https://tryscope.studio",
-      lede:"Stop fighting cobbled-together templates. A professional proposal-to-invoice pipeline that's branded, signable, and built around how post work gets sold and billed.",
+      head:"Quote it. Track it. Get paid.",
+      lede:"Scope is a professional proposal-to-invoice workflow tool. Build branded proposals clients sign online, time tracking that knows what's billable, and invoices that build themselves.",
       trial:"3 free Scopes, then upgrade to Scope Studio for unlimited Scopes.",
-      feats:["<strong>Drag-and-drop project order builder</strong> — specs, schedule, fees, optional services, and terms in one doc","<strong>Add optional services</strong> clients can select themselves","<strong>Quickly build</strong> payment structures, discounts, & client-selectable services","<strong>Clients sign</strong> from a clean web link — no app, no account, no printing","<strong>One-click invoice</strong> from a signed scope — line items pre-populated","<strong>Fee tools</strong> for creative billing — day rates, per-episode multipliers, discounts","<strong>Collaborate</strong> get comments from collaborators on every Scope","<strong>Milestone scheduling</strong> with Google Calendar and iCal overlay"]},
-    flip:{name:"Flip",img:"assets/flipicon_128x128.png",cat:"Mac · Perpetual",price:"$99",soon:"Coming soon",btn:"Notify me",
-      lede:"Delivery metadata, fixed instantly — color tags, HDR10, channel declarations, timecode and chapters rewritten in the container. No re-encode. A 90-minute master saves as fast as a 30-second clip.",
-      trial:"Free trial: 10 metadata writes. Buy once, up to 4 machines.",
-      feats:["<strong>Color space tags</strong> (NCLC/CICP) — set, fix, or add. Catches the 1·2·1 pattern Resolve writes on certain exports","<strong>HDR10 static metadata</strong> — add mastering display and MaxCLL/MaxFALL to masters that ship without it. No re-export","<strong>Channel layout declarations</strong> — declare 5.1 and 7.1 in MOV and MXF, so an NLE routes them correctly","<strong>MOV, MP4, and MXF</strong> — delivery files and mezzanine masters alike","<strong>Timecode</strong> — read and rewrite start timecode in place, or add a track to a file without one","<strong>Chapter markers</strong> — edit titles or mark them from the built-in player","<strong>Batch a whole folder</strong> — file queue plus saved presets","<strong>Built-in player</strong> with per-channel audio stats before delivery"]},
+      feats:["<strong>Drag-and-drop scope builder</strong>: specs, schedule, fees, optional services and terms in one branded document","<strong>Fee tools built for post</strong>: day rates, per-episode multipliers, discounts and split payments","<strong>Clients choose and sign from a clean web link</strong>: they pick optional services, then sign. No app, no account, no printing","<strong>Collaborate</strong>: comments from your team and collaborators on every scope","<strong>TimeKeeper</strong>: log every hour, billable or not, against a project or on its own","<strong>One-click invoicing</strong> from a signed scope or tracked time, and see when your client opens it","<strong>Milestone scheduling</strong> with Google Calendar and iCal overlay","<strong>Scope API and webhooks</strong>: connect contacts, scopes and invoices to your own pipeline"]},
+    flip:{name:"Flip",img:"assets/flipicon_128x128.png",cat:"Mac & Windows · Perpetual",price:"$99",soon:"Coming soon",btn:"Notify me",
+      head:"Fix the metadata. Not the master.",
+      lede:"The color tag is wrong, the HDR10 block is missing, the MXF imports as six mono tracks, and the file's already in QC. Flip rewrites delivery metadata inside the container, with no re-encode and no re-export. Most fixes save instantly, whether it's a 30-second clip or a 90-minute master.",
+      trial:"Try it free: 10 metadata writes. Buy once, use on up to 4 computers.",
+      feats:["<strong>Pass QC on color.</strong> Set, fix or add color tags (NCLC/CICP). Flip fixes incorrect tagging in a single click.","<strong>HDR10 without the re-export.</strong> Add the mastering display and MaxCLL/MaxFALL to masters that left the grade without them.","<strong>Audio that routes itself.</strong> Declare 5.1 and 7.1 layouts in MOV and MXF so the NLE sees a 5.1, not six loose monos. Name the tracks and set their languages while you're there.","<strong>A whole delivery in one pass.</strong> Scan a folder and see what every file carries and what Flip would do to it, before anything's written. Then write the lot.","<strong>Timecode and chapters.</strong> Rewrite start timecode in place, or add a timecode track to a file without one. Edit chapter titles, or mark new ones in the built-in player, with per-channel audio checks for H.264 and H.265 deliverables.","<strong>Honest by design.</strong> Flip tells you before it writes, never overwrites your files, and never touches the picture. Your media never leaves your machine."]},
     gradeshare:{name:"GradeShare",img:"assets/gradeshare_128x128.png",cat:"Mac · Perpetual",price:"$59",soon:"Coming soon",btn:"Notify me",
       lede:"Connect directly to DaVinci Resolve or import from disk to transform your stills into polished social layouts and client-ready contact sheets — in just a few clicks.",
       trial:"Free trial: 10 exports. Buy once, up to 4 machines.",
@@ -263,6 +267,7 @@
     el.classList.add('active');cur=id;var o=DATA[id];
     document.getElementById('dIco').innerHTML='<img src="'+o.img+'" alt="">';
     document.getElementById('dName').textContent=o.name;
+    var dh=document.getElementById('dHead');dh.textContent=o.head||'';dh.style.display=o.head?'':'none';
     document.getElementById('dLede').textContent=o.lede;
     document.getElementById('dCat').textContent=o.cat;
     document.getElementById('dPrice').innerHTML=o.price;
