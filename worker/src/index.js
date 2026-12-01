@@ -34,46 +34,47 @@ var cloudflare_worker_default = {
   }
 };
 async function handleWaitlist(body, env, corsHeaders) {
-  const { email, firstName, lastName } = body;
+  const { email, firstName } = body;
   if (!email) {
     return new Response(JSON.stringify({ error: "Email is required" }), {
       status: 400,
       headers: { ...corsHeaders, "Content-Type": "application/json" }
     });
   }
-  const today = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
-  const columnValues = {
-    email_mm34jqea: { email, text: email },
-    text_mm34smsk: firstName || "",
-    text_mm34jg1k: lastName || "",
-    date4: { date: today }
-  };
-  const itemName = firstName || lastName ? `${firstName || ""} ${lastName || ""}`.trim() : email;
-  const query = `
-    mutation {
-      create_item(
-        board_id: 18412247742,
-        item_name: "${itemName.replace(/"/g, '\\"')}",
-        column_values: ${JSON.stringify(JSON.stringify(columnValues))}
-      ) { id }
-    }
-  `;
-  const mondayResponse = await fetch("https://api.monday.com/v2", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": env.MONDAY_API_KEY,
-      "API-Version": "2024-01"
-    },
-    body: JSON.stringify({ query })
-  });
-  const mondayData = await mondayResponse.json();
-  if (mondayData.errors) {
-    console.error("Monday API error:", JSON.stringify(mondayData.errors));
-    return new Response(JSON.stringify({ error: "Failed to save" }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
+  const failure = /* @__PURE__ */ __name(() => new Response(JSON.stringify({ error: "Failed to save" }), {
+    status: 500,
+    headers: { ...corsHeaders, "Content-Type": "application/json" }
+  }), "failure");
+  if (!env.TUESDAY_HOOK_URL) {
+    console.error("Tuesday hook error: TUESDAY_HOOK_URL is not set");
+    return failure();
+  }
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(/* @__PURE__ */ new Date());
+  let tuesdayResponse;
+  try {
+    tuesdayResponse = await fetch(env.TUESDAY_HOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        "First Name": firstName || "",
+        "Email": email,
+        "Sign Up Date": today
+      })
     });
+  } catch (err) {
+    // Fetch errors can include the request URL, so log only the error type.
+    console.error("Tuesday hook error: request failed:", err && err.name);
+    return failure();
+  }
+  if (!tuesdayResponse.ok) {
+    const detail = (await tuesdayResponse.text().catch(() => "")).slice(0, 1000);
+    console.error("Tuesday hook error:", tuesdayResponse.status, detail);
+    return failure();
   }
   return new Response(JSON.stringify({ success: true }), {
     status: 200,

@@ -86,14 +86,15 @@ product page; locked hero copy.
 ## Notes & gotchas
 
 - **Staging forms hit production.** The form-capture Worker is not environment-aware,
-  so a waitlist/contact submission on the staging site writes to the real Monday board
+  so a waitlist/contact submission on the staging site writes to the real Tuesday board
   and sends real Resend emails. Don't submit forms during a staging design pass.
 - **Duration Calculator.** It launches from the site, so its *built* output must live
   inside the deployed folder at the path the link expects (e.g. `web/calc/`). The raw
   source stays in `calc/` and is never deployed. When `web/` is rebuilt, bring the
   calc output along.
-- **Stale Worker secrets = silent 500s.** If the form starts failing, re-run
-  `wrangler secret put MONDAY_API_KEY` (and/or `RESEND_API_KEY`) for the Worker.
+- **Stale Worker secrets = silent 500s.** If the form starts failing, check the Worker
+  logs, then re-run `wrangler secret put TUESDAY_HOOK_URL` (and/or `RESEND_API_KEY`)
+  from `worker/`.
 - **Routing.** Avoid a subfolder `index.html` whose name collides with a root-level
   page (caused a past routing conflict). Keep page names distinct.
 
@@ -108,10 +109,12 @@ product page; locked hero copy.
 - Fonts: Space Grotesk (display), IBM Plex Mono (labels), IBM Plex Sans (body)
 
 **Backend**
-- Worker: `toolslaunchcapture.robbie-588.workers.dev` → Monday.com + Resend
-- Monday board: `18412247742` · columns: email `email_mm34jqea`,
-  first name `text_mm34smsk`, last name `text_mm34jg1k`, date `date4`
-- Secrets (set via `wrangler secret put`): `MONDAY_API_KEY`, `RESEND_API_KEY`
+- Worker: `toolslaunchcapture.robbie-588.workers.dev` → Tuesday (waitlist) + Resend
+  (contact form). Source in `worker/` (`worker/src/index.js`, `worker/wrangler.toml`);
+  deploy with `cd worker && wrangler deploy`. Logs are enabled via `[observability]`.
+- Tuesday board: "Graviton Signups" · one upsert hook, matched on Email · fields sent:
+  `First Name`, `Email`, `Sign Up Date` (YYYY-MM-DD, America/New_York)
+- Secrets (set via `wrangler secret put`): `TUESDAY_HOOK_URL`, `RESEND_API_KEY`
 - Payments: Paddle (Merchant of Record)
 
 **Content source**
