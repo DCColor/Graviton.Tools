@@ -18,15 +18,15 @@ var cloudflare_worker_default = {
     try {
       const body = await request.json();
       const { action } = body;
-      console.log("Worker received body:", JSON.stringify(body), "| action:", action);
       if (action === "contact") {
         return await handleContact(body, env, corsHeaders);
       } else {
         return await handleWaitlist(body, env, corsHeaders);
       }
     } catch (err) {
-      console.error("Worker error:", err);
-      return new Response(JSON.stringify({ error: "Server error", detail: err.message, stack: err.stack }), {
+      // Error messages can echo the request body, so log only the error type.
+      console.error("worker failed: step=request error=" + (err && err.name));
+      return new Response(JSON.stringify({ error: "Server error" }), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" }
       });
@@ -46,7 +46,7 @@ async function handleWaitlist(body, env, corsHeaders) {
     headers: { ...corsHeaders, "Content-Type": "application/json" }
   }), "failure");
   if (!env.TUESDAY_HOOK_URL) {
-    console.error("Tuesday hook error: TUESDAY_HOOK_URL is not set");
+    console.error("worker failed: step=tuesday error=TUESDAY_HOOK_URL not set");
     return failure();
   }
   const today = new Intl.DateTimeFormat("en-CA", {
@@ -68,12 +68,11 @@ async function handleWaitlist(body, env, corsHeaders) {
     });
   } catch (err) {
     // Fetch errors can include the request URL, so log only the error type.
-    console.error("Tuesday hook error: request failed:", err && err.name);
+    console.error("worker failed: step=tuesday error=" + (err && err.name));
     return failure();
   }
   if (!tuesdayResponse.ok) {
-    const detail = (await tuesdayResponse.text().catch(() => "")).slice(0, 1000);
-    console.error("Tuesday hook error:", tuesdayResponse.status, detail);
+    console.error("worker failed: step=tuesday status=" + tuesdayResponse.status);
     return failure();
   }
   return new Response(JSON.stringify({ success: true }), {
@@ -103,27 +102,33 @@ Subject: ${subject || "Not provided"}
 Message:
 ${message}
   `.trim();
-  const resendResponse = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${env.RESEND_API_KEY}`
-    },
-    body: JSON.stringify({
-      from: "Graviton.tools Contact <noreply@graviton.tools>",
-      to: toAddress,
-      reply_to: email,
-      subject: `[Graviton] ${contactType}: ${subject || "(no subject)"}`,
-      text: emailBody
-    })
-  });
-  const resendData = await resendResponse.json();
-  if (!resendResponse.ok) {
-    console.error("Resend error:", JSON.stringify(resendData));
-    return new Response(JSON.stringify({ error: "Failed to send" }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
+  const sendFailed = /* @__PURE__ */ __name(() => new Response(JSON.stringify({ error: "Failed to send" }), {
+    status: 500,
+    headers: { ...corsHeaders, "Content-Type": "application/json" }
+  }), "sendFailed");
+  let resendResponse;
+  try {
+    resendResponse = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${env.RESEND_API_KEY}`
+      },
+      body: JSON.stringify({
+        from: "Graviton.tools Contact <noreply@graviton.tools>",
+        to: toAddress,
+        reply_to: email,
+        subject: `[Graviton] ${contactType}: ${subject || "(no subject)"}`,
+        text: emailBody
+      })
     });
+  } catch (err) {
+    console.error("worker failed: step=resend error=" + (err && err.name));
+    return sendFailed();
+  }
+  if (!resendResponse.ok) {
+    console.error("worker failed: step=resend status=" + resendResponse.status);
+    return sendFailed();
   }
   return new Response(JSON.stringify({ success: true }), {
     status: 200,
