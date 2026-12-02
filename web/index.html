@@ -87,8 +87,9 @@
   @media(max-width:700px){.d-side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}}
   .dprice{font-family:var(--display);font-weight:700;font-size:32px}
   .dprice small{font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400}
-  .dplans{display:flex;flex-direction:column;gap:12px}
-  .dplan-name{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:400;margin-bottom:2px}
+  .dplans{display:flex;flex-direction:column;gap:14px;margin-bottom:14px}
+  .dplan+.dplan{border-top:1px solid var(--line);padding-top:14px}
+  .dplan-name{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text);font-weight:400;margin-bottom:2px}
   .dplan-name span{color:var(--dim)}
   .dplan-price{display:block;line-height:1.15}
   .dplan.alt .dplan-price{font-size:24px}
@@ -280,7 +281,7 @@
     var dh=document.getElementById('dHead');dh.textContent=o.head||'';dh.style.display=o.head?'':'none';
     document.getElementById('dLede').textContent=o.lede;
     document.getElementById('dCat').textContent=o.cat;
-    document.getElementById('dPrice').innerHTML=o.plans?'<div class="dplans">'+o.plans.map(function(p){return '<div class="dplan'+(p.alt?' alt':'')+'"><span class="dplan-name">'+p.name.replace(/ · (.*)$/,' · <span>$1</span>')+'</span><span class="dplan-price">'+p.price+'</span><small class="dplan-sub">'+p.sub+'</small></div>';}).join('')+'</div>':o.price;
+    document.getElementById('dPrice').innerHTML=o.plans?'<div class="dplans">'+o.plans.map(function(p){return '<div class="dplan'+(p.alt?' alt':'')+'"><span class="dplan-name">'+p.name.replace(/ (· .*)$/,' <span>$1</span>')+'</span><span class="dplan-price">'+p.price+'</span><small class="dplan-sub">'+p.sub+'</small></div>';}).join('')+'</div>':o.price;
     document.getElementById('dSoon').textContent=o.soon;
     document.getElementById('dTrial').textContent=o.trial;
     var dn=document.getElementById('dNote');dn.textContent=o.note||'';dn.style.display=o.note?'':'none';
