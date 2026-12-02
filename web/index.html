@@ -87,6 +87,11 @@
   @media(max-width:700px){.d-side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}}
   .dprice{font-family:var(--display);font-weight:700;font-size:32px}
   .dprice small{font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400}
+  .dplans{display:flex;flex-direction:column;gap:12px}
+  .dplan-name{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:400;margin-bottom:2px}
+  .dplan-price{display:block;line-height:1.15}
+  .dplan.alt .dplan-price{font-size:24px}
+  .dplan-sub{display:block;margin-top:3px}
   .dcat{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
   .dtrial{font-size:12px;color:var(--dim);line-height:1.5}
   .soon{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line2);border-radius:999px;padding:4px 10px}
@@ -155,7 +160,7 @@
   <div class="wall" id="wall">
     <!-- order: tier1 Manifold, Scope | tier2 Flip, GradeShare | tier3 Index, Scaffold -->
     <button class="app" onclick="openApp('manifold',this)"><div class="ico"><img src="assets/manifold-128.png" alt=""></div><div class="app-name">Manifold</div><div class="app-meta">Mac · Perpetual · <b>$139</b></div></button>
-    <button class="app" onclick="openApp('scope',this)"><div class="ico"><img src="assets/scope_128x128.png" alt=""></div><div class="app-name">Scope</div><div class="app-meta">Web · Subscription · <b>$150/yr</b></div></button>
+    <button class="app" onclick="openApp('scope',this)"><div class="ico"><img src="assets/scope_128x128.png" alt=""></div><div class="app-name">Scope</div><div class="app-meta">Web · Subscription · <b>from $150/yr</b></div></button>
     <button class="app" onclick="openApp('flip',this)"><div class="ico"><img src="assets/flipicon_128x128.png" alt=""></div><div class="app-name">Flip</div><div class="app-meta">Mac &amp; PC · Perpetual · <b>$99</b></div></button>
     <button class="app" onclick="openApp('gradeshare',this)"><div class="ico"><img src="assets/gradeshare_128x128.png" alt=""></div><div class="app-name">GradeShare</div><div class="app-meta">Mac &amp; PC · Perpetual · <b>$59</b></div></button>
     <button class="app" onclick="openApp('index',this)"><div class="ico"><img src="assets/indexicon_128x128.png" alt=""></div><div class="app-name">Index</div><div class="app-meta">Mac &amp; PC · Perpetual · <b>$29</b></div></button>
@@ -217,11 +222,11 @@
       lede:"Play a local file or a live SRT, WHEP, NDI or HLS stream through the same color pipeline, scopes and SDI output, so what you judge is exactly what goes out.",
       trial:"Free 7-day trial, full access. Buy once, use on up to 4 machines.",
       feats:["<strong>Files and streams, one view</strong>: ProRes, MXF, H.264/HEVC and more, alongside live SRT, WHEP, HLS and NDI, with the same color handling, scopes and output for both.","<strong>A color pipeline you can trust</strong>: SDR or HDR (PQ and HLG), file or live stream, Manifold shows exactly how every source is being processed, with Reference, macOS and Bypass display modes. Never the system's guess.","<strong>A true reference signal</strong>: SDI and HDMI to a calibrated display through Blackmagic DeckLink, timed by the card's own clock, with sound in sync.","<strong>Scopes built in</strong>: waveform, RGB and YRGB parade, vectorscope, CIE and audio meters.","<strong>Streams in sync</strong>: measure and save each stream's audio offset with built-in sync clips.","<strong>Markers that travel</strong>: mark while you review, then export to DaVinci Resolve, Premiere Pro or YouTube chapters.","<strong>Deep inspector</strong>: codec, color tags, timecode, tracks and provenance.","<strong>Framing guides</strong> for social and cinema, and one-click Send to Flip for metadata editing."]},
-    scope:{name:"Scope",img:"assets/scope_128x128.png",cat:"Web · Subscription",price:'$150<small>/yr ($12.50/mo) or $15 month-to-month</small>',soon:"Coming soon",btn:"Notify me",
+    scope:{name:"Scope",img:"assets/scope_128x128.png",cat:"Web · Subscription",price:'$150<small>/yr</small>',plans:[{name:"Pro",price:"$150<small>/yr</small>",sub:"($12.50/mo) or $15 month-to-month"},{name:"Team",price:"$399<small>/yr</small>",sub:"3 seats included · +$99/yr per additional seat",alt:true}],soon:"Coming soon",btn:"Notify me",
       head:"Quote it. Track it. Get paid.",
-      lede:"Scope is a professional proposal-to-invoice workflow tool. Build branded proposals clients sign online, time tracking that knows what's billable, and invoices that build themselves.",
-      trial:"3 free Scopes, then upgrade to Scope Studio for unlimited Scopes.",
-      feats:["<strong>Drag-and-drop scope builder</strong>: specs, schedule, fees, optional services and terms in one branded document","<strong>Fee tools built for post</strong>: day rates, per-episode multipliers, discounts and split payments","<strong>Clients choose and sign from a clean web link</strong>: they pick optional services, then sign. No app, no account, no printing","<strong>Collaborate</strong>: comments from your team and collaborators on every scope","<strong>TimeKeeper</strong>: log every hour, billable or not, against a project or on its own","<strong>One-click invoicing</strong> from a signed scope or tracked time, and see when your client opens it","<strong>Milestone scheduling</strong> with Google Calendar and iCal overlay","<strong>Scope API and webhooks</strong>: connect contacts, scopes and invoices to your own pipeline"]},
+      lede:"Scope is the proposal-to-invoice workflow for post-production: branded proposals clients sign online, time tracking that knows what's billable, and invoices that build themselves. For solo pros and studios alike.",
+      trial:"3 free sends to try it, no card needed.",
+      feats:["<strong>Drag-and-drop scope builder</strong>: specs, schedule, fees, optional services and terms in one branded document","<strong>Fee tools built for post</strong>: day rates, per-episode multipliers, discounts and split payments","<strong>Clients choose and sign from a clean web link</strong>: they pick optional services, then sign. No app, no account, no printing","<strong>Built for studios</strong>: give everyone their own login on one shared account, with roles, edit locking and private drafts","<strong>TimeKeeper</strong>: log every hour, billable or not, and see time reports by person","<strong>One-click invoicing</strong> from a signed scope or tracked time, and see when your client opens it","<strong>Comments and scheduling</strong>: collaborator feedback on every scope, plus milestones on Google Calendar and iCal","<strong>Scope API and webhooks</strong>: connect contacts, scopes and invoices to your own pipeline"]},
     flip:{name:"Flip",img:"assets/flipicon_128x128.png",cat:"Mac & Windows · Perpetual",price:"$99",soon:"Coming soon",btn:"Notify me",
       head:"Fix the metadata. Not the master.",
       lede:"The color tag is wrong, the HDR10 block is missing, the MXF imports as six mono tracks, and the file's already in QC. Sound familiar? Flip rewrites delivery metadata inside the container, with no re-encode and no re-export. Most fixes save instantly, whether it's a 30-second clip or a 90-minute master.",
@@ -274,7 +279,7 @@
     var dh=document.getElementById('dHead');dh.textContent=o.head||'';dh.style.display=o.head?'':'none';
     document.getElementById('dLede').textContent=o.lede;
     document.getElementById('dCat').textContent=o.cat;
-    document.getElementById('dPrice').innerHTML=o.price;
+    document.getElementById('dPrice').innerHTML=o.plans?'<div class="dplans">'+o.plans.map(function(p){return '<div class="dplan'+(p.alt?' alt':'')+'"><span class="dplan-name">'+p.name+'</span><span class="dplan-price">'+p.price+'</span><small class="dplan-sub">'+p.sub+'</small></div>';}).join('')+'</div>':o.price;
     document.getElementById('dSoon').textContent=o.soon;
     document.getElementById('dTrial').textContent=o.trial;
     var dn=document.getElementById('dNote');dn.textContent=o.note||'';dn.style.display=o.note?'':'none';
