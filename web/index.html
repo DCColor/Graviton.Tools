@@ -89,6 +89,7 @@
   .dprice small{font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400}
   .dplans{display:flex;flex-direction:column;gap:12px}
   .dplan-name{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:400;margin-bottom:2px}
+  .dplan-name span{color:var(--dim)}
   .dplan-price{display:block;line-height:1.15}
   .dplan.alt .dplan-price{font-size:24px}
   .dplan-sub{display:block;margin-top:3px}
@@ -222,7 +223,7 @@
       lede:"Play a local file or a live SRT, WHEP, NDI or HLS stream through the same color pipeline, scopes and SDI output, so what you judge is exactly what goes out.",
       trial:"Free 7-day trial, full access. Buy once, use on up to 4 machines.",
       feats:["<strong>Files and streams, one view</strong>: ProRes, MXF, H.264/HEVC and more, alongside live SRT, WHEP, HLS and NDI, with the same color handling, scopes and output for both.","<strong>A color pipeline you can trust</strong>: SDR or HDR (PQ and HLG), file or live stream, Manifold shows exactly how every source is being processed, with Reference, macOS and Bypass display modes. Never the system's guess.","<strong>A true reference signal</strong>: SDI and HDMI to a calibrated display through Blackmagic DeckLink, timed by the card's own clock, with sound in sync.","<strong>Scopes built in</strong>: waveform, RGB and YRGB parade, vectorscope, CIE and audio meters.","<strong>Streams in sync</strong>: measure and save each stream's audio offset with built-in sync clips.","<strong>Markers that travel</strong>: mark while you review, then export to DaVinci Resolve, Premiere Pro or YouTube chapters.","<strong>Deep inspector</strong>: codec, color tags, timecode, tracks and provenance.","<strong>Framing guides</strong> for social and cinema, and one-click Send to Flip for metadata editing."]},
-    scope:{name:"Scope",img:"assets/scope_128x128.png",cat:"Web · Subscription",price:'$150<small>/yr</small>',plans:[{name:"Pro",price:"$150<small>/yr</small>",sub:"($12.50/mo) or $15 month-to-month"},{name:"Team",price:"$399<small>/yr</small>",sub:"3 seats included · +$99/yr per additional seat",alt:true}],soon:"Coming soon",btn:"Notify me",
+    scope:{name:"Scope",img:"assets/scope_128x128.png",cat:"Web · Subscription",price:'$150<small>/yr</small>',plans:[{name:"Pro · For freelancers",price:"$150<small>/yr</small>",sub:"($12.50/mo) or $15 month-to-month"},{name:"Team · For studios",price:"$399<small>/yr</small>",sub:"3 seats included · +$99/yr per additional seat",alt:true}],soon:"Coming soon",btn:"Notify me",
       head:"Quote it. Track it. Get paid.",
       lede:"Scope is the proposal-to-invoice workflow for post-production: branded proposals clients sign online, time tracking that knows what's billable, and invoices that build themselves. For solo pros and studios alike.",
       trial:"3 free sends to try it, no card needed.",
@@ -279,7 +280,7 @@
     var dh=document.getElementById('dHead');dh.textContent=o.head||'';dh.style.display=o.head?'':'none';
     document.getElementById('dLede').textContent=o.lede;
     document.getElementById('dCat').textContent=o.cat;
-    document.getElementById('dPrice').innerHTML=o.plans?'<div class="dplans">'+o.plans.map(function(p){return '<div class="dplan'+(p.alt?' alt':'')+'"><span class="dplan-name">'+p.name+'</span><span class="dplan-price">'+p.price+'</span><small class="dplan-sub">'+p.sub+'</small></div>';}).join('')+'</div>':o.price;
+    document.getElementById('dPrice').innerHTML=o.plans?'<div class="dplans">'+o.plans.map(function(p){return '<div class="dplan'+(p.alt?' alt':'')+'"><span class="dplan-name">'+p.name.replace(/ · (.*)$/,' · <span>$1</span>')+'</span><span class="dplan-price">'+p.price+'</span><small class="dplan-sub">'+p.sub+'</small></div>';}).join('')+'</div>':o.price;
     document.getElementById('dSoon').textContent=o.soon;
     document.getElementById('dTrial').textContent=o.trial;
     var dn=document.getElementById('dNote');dn.textContent=o.note||'';dn.style.display=o.note?'':'none';
