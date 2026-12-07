@@ -16,11 +16,11 @@ compatibility_date = "2026-05-08"
 [[d1_databases]]
 binding = "DB"
 database_name = "graviton-downloads-preview"
-database_id = "REPLACE_WITH_PREVIEW_D1_ID" # PLACEHOLDER: must be real before deploying
+database_id = "b946f0d8-1a48-43bf-9db7-1032c4938a59"
 migrations_dir = "migrations"
 
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "graviton-downloads"
-database_id = "REPLACE_WITH_PRODUCTION_D1_ID" # PLACEHOLDER: must be real before deploying
+database_id = "3a57bb24-3157-41af-bc36-cebcfd87cc60"
 migrations_dir = "migrations"
