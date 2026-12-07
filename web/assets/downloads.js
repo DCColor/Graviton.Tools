@@ -23,9 +23,9 @@ export const PLATFORM_LABELS = {
 // and opt-ins are posted to Tuesday only from there.
 export const PRODUCTION_HOSTS = ["graviton.tools", "www.graviton.tools"];
 
-// PLACEHOLDER: replace with the real Turnstile site key (public, safe to commit)
-// before setting downloadable:true on any product. Used on PRODUCTION_HOSTS only.
-export const TURNSTILE_SITE_KEY = "REPLACE_WITH_TURNSTILE_SITE_KEY";
+// Turnstile site key (public, safe to commit). Used on PRODUCTION_HOSTS only.
+// Its secret is the production TURNSTILE_SECRET_KEY Pages secret.
+export const TURNSTILE_SITE_KEY = "0x4AAAAAAGk21bFmMF3-vusxCw8F5u0iIXM";
 
 // Cloudflare's published always-pass test site key. Used on every other host
 // (localhost, *.pages.dev previews), which are paired with the test secret.

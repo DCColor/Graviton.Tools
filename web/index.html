@@ -132,6 +132,9 @@
   .dl-fine{font-size:11px;color:var(--faint);line-height:1.5;margin:0}
   .dl-fine a{color:var(--dim)}
   .dl-done{font-size:12px;color:var(--body);margin:0}
+  .dl-warn{font-size:12px;color:var(--text);line-height:1.5;margin:0;border-left:2px solid var(--red);padding-left:10px}
+  .dl-warn[hidden]{display:none}
+  .dl-warn a{color:var(--text)}
   @media(max-width:520px){.wl-form{flex-wrap:wrap}.wl-form input{flex-basis:100%}.wl-form .btn{flex-basis:100%}}
 
 </style>
@@ -193,6 +196,7 @@
         <label class="dl-opt"><input type="checkbox" name="marketing_opt_in" value="1"><span>Send me product updates and news from Graviton.tools.</span></label>
         <div id="dlTurnstile"></div>
         <button type="submit" class="btn" id="dlSubmit">Download free trial</button>
+        <p class="dl-warn" id="dlTsFail" role="alert" hidden>The download form couldn't load its spam check. If you use an ad or script blocker, allow challenges.cloudflare.com, or email <a href="mailto:support@graviton.tools">support@graviton.tools</a> for a direct link.</p>
         <p class="dl-done" id="dlDone" hidden>Your download is starting.</p>
         <p class="dl-fine">We keep your email with this download so we can support your trial. We only send news if you tick the box. <a href="privacy.html">Privacy policy</a></p>
       </form></div>
@@ -345,17 +349,35 @@
       renderTurnstile(m);
     });
   }
+  // Blocked or failing spam check: show why and keep the button disabled until a token arrives.
+  function tsFailed(on){
+    document.getElementById('dlTsFail').hidden=!on;
+    document.getElementById('dlSubmit').disabled=on;
+  }
   function renderTurnstile(m){
     if(tsWidget!==null){window.turnstile.reset(tsWidget);return;}
     if(tsLoading)return;
     tsLoading=true;
     window.onTurnstileLoad=function(){
       var key=m.PRODUCTION_HOSTS.indexOf(location.hostname)>=0?m.TURNSTILE_SITE_KEY:m.TURNSTILE_TEST_SITE_KEY;
-      tsWidget=window.turnstile.render('#dlTurnstile',{sitekey:key,theme:'dark'});
+      try{
+        tsWidget=window.turnstile.render('#dlTurnstile',{sitekey:key,theme:'dark',
+          callback:function(){tsFailed(false);},
+          'error-callback':function(){tsFailed(true);}});
+      }catch(err){tsFailed(true);}
+      if(tsWidget===undefined)tsWidget=null;
     };
     var s=document.createElement('script');
     s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
-    s.async=true;document.head.appendChild(s);
+    s.async=true;
+    // Script blocked: allow a fresh attempt the next time a download panel opens.
+    s.onerror=function(){s.remove();tsLoading=false;tsFailed(true);};
+    document.head.appendChild(s);
+    // No widget within ~8 s (script loaded but never rendered). The widget's iframe sits in
+    // a closed shadow root, so check for the widget id and the container's content instead.
+    setTimeout(function(){
+      if(tsWidget===null||!document.getElementById('dlTurnstile').childElementCount)tsFailed(true);
+    },8000);
   }
   document.getElementById('dlForm').addEventListener('submit',function(e){
     var t=this.querySelector('[name="cf-turnstile-response"]');
