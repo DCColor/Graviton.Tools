@@ -11,6 +11,7 @@ Trials are gated inside the apps: no license key, and the license server is not 
 | Endpoint `POST /api/download` | `functions/api/download.js` (Pages Function) |
 | Table | `migrations/0001_downloads.sql` |
 | Bindings | `wrangler.toml` (repo root) |
+| Monthly email retention | `worker/src/index.js` `scheduled()`, cron in `worker/wrangler.toml` |
 
 ## How it behaves
 
@@ -21,7 +22,7 @@ Trials are gated inside the apps: no license key, and the license server is not 
   or siteverify being unreachable, gets a 503.
 - **Storage:** one row per download, so repeat downloads are counted. Columns: email,
   product, platform, marketing_opt_in, ref, created_at (UTC). No IP address and no user
-  agent.
+  agent. Emails are kept for 12 months (see "Retention and deletion").
 - **Never blocks a download:** if the D1 insert fails, the failure is logged and the
   visitor is still redirected.
 - **`ref`:** taken from `?ref=` on the page URL. It must be 1–64 characters of
@@ -88,14 +89,9 @@ wrangler pages deploy web --project-name graviton-tools --branch main
 
 ## Turning a product on
 
-1. **Once, before the first product:** create the Turnstile widget for `graviton.tools`,
-   `www.graviton.tools` and `graviton-tools.pages.dev`. Put its **site key** into
-   `TURNSTILE_SITE_KEY` in `web/assets/downloads.js`, replacing
-   `REPLACE_WITH_TURNSTILE_SITE_KEY`. Its **secret key** is the production
-   `TURNSTILE_SECRET_KEY` from step 4.
-2. In `web/index.html`, add `downloadable:true` to that product's entry in `DATA`, e.g.
+1. In `web/index.html`, add `downloadable:true` to that product's entry in `DATA`, e.g.
    `flip:{downloadable:true,name:"Flip",...`
-3. Deploy `web/` to production, as in step 5.
+2. Deploy `web/` to production, as in setup step 5.
 
 To turn a product off, remove `downloadable:true` and deploy again. A product without
 the flag shows Coming soon / Notify me exactly as before. While no product has the flag,
@@ -104,6 +100,30 @@ the page loads no download code and no Turnstile script.
 `downloadable:true` only works for slugs in `DOWNLOAD_PRODUCTS` (manifold, flip,
 gradeshare, index, scaffold). Platforms come from that list too: Manifold is Mac only,
 and there is never a `mac-x64`. Intel Macs aren't supported (Graviton-Releases/docs/ROSTER.md).
+
+## Retention and deletion
+
+- **Emails are kept for 12 months.** At 07:00 UTC on the 1st of every month, the
+  `toolslaunchcapture` Worker's `scheduled()` handler replaces the email with `'[deleted]'`
+  in every row created more than 12 months ago:
+  `UPDATE downloads SET email = '[deleted]' WHERE created_at < <now minus 12 months> AND email != '[deleted]'`.
+  It logs only the number of rows changed.
+- **Everything else is kept indefinitely,** with no personal data: product, platform,
+  date, ref and opt-in flag. Download counts, weekly trends and platform splits stay
+  complete. Rows aren't deleted.
+- **The cron only runs once the Worker is deployed** with its new `DOWNLOADS_DB` binding
+  and trigger (`cd worker && wrangler deploy`). It acts on the production database only.
+- **Deletion request:** normalize the address the same way as the site (trim, then
+  lowercase), then run:
+
+  ```bash
+  wrangler d1 execute graviton-downloads --remote --env production --command "UPDATE downloads SET email = '[deleted]' WHERE email = '<normalized email>'"
+  ```
+
+  Opt-ins are also in Tuesday (Graviton Signups board), which this table's retention
+  doesn't cover. For a deletion request, remove the person there too.
+
+The reporting queries below don't count `'[deleted]'` as an email.
 
 ## Reporting
 
@@ -126,7 +146,7 @@ wrangler d1 execute graviton-downloads --remote --env production --command "SELE
 **Unique emails per product**
 
 ```bash
-wrangler d1 execute graviton-downloads --remote --env production --command "SELECT product, COUNT(DISTINCT email) AS unique_emails, COUNT(*) AS downloads FROM downloads GROUP BY product ORDER BY unique_emails DESC"
+wrangler d1 execute graviton-downloads --remote --env production --command "SELECT product, COUNT(DISTINCT NULLIF(email,'[deleted]')) AS unique_emails, COUNT(*) AS downloads FROM downloads GROUP BY product ORDER BY unique_emails DESC"
 ```
 
 **Mac vs Windows per product**
@@ -141,13 +161,13 @@ The output contains customer emails. Write it outside the repo, so it can't be
 committed, and don't paste it anywhere.
 
 ```bash
-wrangler d1 execute graviton-downloads --remote --env production --json --command "SELECT email, MIN(created_at) AS first_opt_in, MAX(created_at) AS latest_opt_in, GROUP_CONCAT(DISTINCT product) AS products FROM downloads WHERE marketing_opt_in = 1 GROUP BY email ORDER BY first_opt_in" > /path/outside/repo/opt-ins.json
+wrangler d1 execute graviton-downloads --remote --env production --json --command "SELECT email, MIN(created_at) AS first_opt_in, MAX(created_at) AS latest_opt_in, GROUP_CONCAT(DISTINCT product) AS products FROM downloads WHERE marketing_opt_in = 1 AND email != '[deleted]' GROUP BY email ORDER BY first_opt_in" > /path/outside/repo/opt-ins.json
 ```
 
 **Top ref values**
 
 ```bash
-wrangler d1 execute graviton-downloads --remote --env production --command "SELECT ref, COUNT(*) AS downloads, COUNT(DISTINCT email) AS unique_emails FROM downloads WHERE ref IS NOT NULL GROUP BY ref ORDER BY downloads DESC LIMIT 25"
+wrangler d1 execute graviton-downloads --remote --env production --command "SELECT ref, COUNT(*) AS downloads, COUNT(DISTINCT NULLIF(email,'[deleted]')) AS unique_emails FROM downloads WHERE ref IS NOT NULL GROUP BY ref ORDER BY downloads DESC LIMIT 25"
 ```
 
 ## Local testing

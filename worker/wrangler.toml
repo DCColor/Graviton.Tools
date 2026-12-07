@@ -6,3 +6,14 @@ keep_vars = true
 
 [observability]
 enabled = true
+
+# Monthly trial-download email retention: 07:00 UTC on the 1st (scheduled() in src/index.js).
+[triggers]
+crons = ["0 7 1 * *"]
+
+# Production trial-downloads database, shared with the Pages site (root wrangler.toml).
+# Used only by scheduled(); the fetch handler does not touch it.
+[[d1_databases]]
+binding = "DOWNLOADS_DB"
+database_name = "graviton-downloads"
+database_id = "3a57bb24-3157-41af-bc36-cebcfd87cc60"

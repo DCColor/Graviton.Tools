@@ -31,8 +31,36 @@ var cloudflare_worker_default = {
         headers: { ...corsHeaders, "Content-Type": "application/json" }
       });
     }
+  },
+  // Cron "0 7 1 * *" (wrangler.toml): monthly trial-download email retention.
+  async scheduled(controller, env, ctx) {
+    await runDownloadsRetention(env);
   }
 };
+// Trial downloads keep emails for 12 months (docs/DOWNLOADS.md). Older rows keep
+// product, platform, date, ref and opt-in, with the email replaced by '[deleted]'.
+// Logs only the number of rows changed, never an email.
+async function runDownloadsRetention(env, now = /* @__PURE__ */ new Date()) {
+  if (!env.DOWNLOADS_DB) {
+    console.error("retention failed: error=DOWNLOADS_DB binding not set");
+    return;
+  }
+  const cutoff = new Date(now);
+  cutoff.setUTCMonth(cutoff.getUTCMonth() - 12);
+  // Same format as created_at (no milliseconds), so the string comparison is exact.
+  const cutoffIso = cutoff.toISOString().replace(/\.\d{3}Z$/, "Z");
+  let result;
+  try {
+    result = await env.DOWNLOADS_DB.prepare(
+      "UPDATE downloads SET email = '[deleted]' WHERE created_at < ?1 AND email != '[deleted]'"
+    ).bind(cutoffIso).run();
+  } catch (err) {
+    console.error("retention failed: error=" + (err && err.name));
+    throw err;
+  }
+  console.log("retention: rows changed=" + result.meta.changes);
+}
+__name(runDownloadsRetention, "runDownloadsRetention");
 async function handleWaitlist(body, env, corsHeaders) {
   const { email, firstName } = body;
   if (!email) {
