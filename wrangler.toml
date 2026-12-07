@@ -1,0 +1,26 @@
+# Cloudflare Pages config for graviton.tools (project graviton-tools).
+# This file is the source of truth for the Pages project's bindings.
+# Deploy from the repo root so functions/ is picked up (see README.md).
+#
+# Top level = preview deployments (staging and every non-main branch).
+# [env.production] = graviton.tools. D1 bindings are not inherited, so each
+# environment names its own database: staging never writes to production.
+#
+# Secrets (not in this file): TURNSTILE_SECRET_KEY, TUESDAY_HOOK_URL.
+# Setup order: docs/DOWNLOADS.md.
+
+name = "graviton-tools"
+pages_build_output_dir = "web"
+compatibility_date = "2026-05-08"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "graviton-downloads-preview"
+database_id = "REPLACE_WITH_PREVIEW_D1_ID" # PLACEHOLDER: must be real before deploying
+migrations_dir = "migrations"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "graviton-downloads"
+database_id = "REPLACE_WITH_PRODUCTION_D1_ID" # PLACEHOLDER: must be real before deploying
+migrations_dir = "migrations"
