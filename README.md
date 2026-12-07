@@ -14,6 +14,10 @@ Graviton-Tools/
 │   ├─ assets/      icons + screenshots used on the pages
 │   └─ calc/        BUILT output of the Duration Calculator (see note below)
 ├─ redesign/    ← New HTML for the site rebuild. Staging sandbox.
+├─ functions/   ← Pages Functions (server side of the site). Deployed WITH the site.
+│   └─ api/download.js   trial-download endpoint (docs/DOWNLOADS.md)
+├─ migrations/  ← D1 schema for the downloads database.
+├─ wrangler.toml ← Pages config: D1 bindings for preview and production.
 ├─ worker/      ← Live Cloudflare Worker (form capture). Deployed separately.
 ├─ calc/        ← SOURCE for the Duration Calculator. Build output → web/calc/.
 └─ source/      ← PSDs, .xlsx, raw artwork. NEVER deployed.
@@ -26,7 +30,13 @@ deployed as the site. Everything else is source — keep it out of the deploy fo
 
 ## Deploy commands
 
-Run from the project root (`Graviton-Tools/`).
+Run from the repo root (`Graviton-Tools/`), always. wrangler looks for `functions/`
+and `wrangler.toml` in the directory you run it from. A deploy run from anywhere else
+ships the pages without `/api/download` and without the D1 bindings.
+
+The D1 database IDs in `wrangler.toml` must be real before any deploy, staging
+included. While they are `REPLACE_WITH_…` placeholders, every deploy fails.
+Setup steps: [docs/DOWNLOADS.md](docs/DOWNLOADS.md).
 
 ```bash
 # STAGING — preview the redesign at staging.graviton-tools.pages.dev
@@ -41,7 +51,9 @@ decides *which environment*. `--branch main` = production (main is the Pages pro
 branch and must be passed explicitly: omitting `--branch` produced preview-only deploys
 in Oct 2026). `--branch staging` = an isolated
 preview with a stable URL that never changes as you redeploy. Production is never
-touched by a staging deploy.
+touched by a staging deploy. The same goes for data: preview deployments, staging
+included, bind the `graviton-downloads-preview` D1, and only production binds
+`graviton-downloads` (`wrangler.toml`).
 
 ---
 
@@ -116,6 +128,10 @@ product page; locked hero copy.
   `First Name`, `Email`, `Sign Up Date` (YYYY-MM-DD, America/New_York)
 - Secrets (set via `wrangler secret put`): `TUESDAY_HOOK_URL`, `RESEND_API_KEY`
 - Payments: Paddle (Merchant of Record)
+- Trial downloads: Pages Function `functions/api/download.js` → D1 `graviton-downloads`
+  (preview: `graviton-downloads-preview`), with opt-ins also sent to Tuesday. Pages secrets
+  (set via `wrangler pages secret put`): `TURNSTILE_SECRET_KEY`, `TUESDAY_HOOK_URL`.
+  See [docs/DOWNLOADS.md](docs/DOWNLOADS.md).
 
 **Content source**
 - `source/graviton-content.xlsx` — products, feature sections, screenshot shoot list,
