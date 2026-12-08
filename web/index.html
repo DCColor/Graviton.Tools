@@ -302,7 +302,7 @@
   function openApp(id,el){
     var d=document.getElementById('detail');
     document.querySelectorAll('#wall .app.active').forEach(function(a){a.classList.remove('active')});
-    if(cur===id){d.classList.remove('open');cur=null;return;}
+    if(cur===id){d.classList.remove('open');fitPanel(d);cur=null;return;}
     el.classList.add('active');cur=id;var o=DATA[id];
     document.getElementById('dIco').innerHTML='<img src="'+o.img+'" alt="">';
     document.getElementById('dName').textContent=o.name;
@@ -319,8 +319,22 @@
     if(o.downloadable===true)showDownloadForm(id);
     var ul=document.getElementById('dFeats');ul.innerHTML='';
     o.feats.forEach(function(f){var li=document.createElement('li');li.innerHTML='<span class="ck">✓</span><span>'+f+'</span>';ul.appendChild(li);});
-    d.classList.add('open');setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'nearest'});},120);
+    d.classList.add('open');fitPanel(d);setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'nearest'});},120);
   }
+  // Open panels animate on max-height. The CSS cap (560px) cut content off on phones, so an
+  // open panel's max-height is set to its content's real height, and kept in step as the
+  // content changes (download form, Turnstile, Buy) or the window resizes. Closing clears it.
+  // Measured again next frame: content added in a microtask can return the panel to a height
+  // the ResizeObserver already reported, and then it doesn't fire.
+  function fitPanel(d){
+    // Exact height, not offsetHeight: that rounds, and rounding down clips the bottom border.
+    var set=function(){d.style.maxHeight=d.classList.contains('open')?d.firstElementChild.getBoundingClientRect().height+'px':'';};
+    set();requestAnimationFrame(set);
+  }
+  if(window.ResizeObserver)['detail','fdetail'].forEach(function(id){
+    var d=document.getElementById(id);
+    new ResizeObserver(function(){fitPanel(d);}).observe(d.firstElementChild);
+  });
   // Buy button and trial form are independent: Buy needs SALES_LIVE and a buyable catalog
   // entry (assets/cart.js decides), the form needs downloadable:true here. Either one
   // replaces Coming soon / Notify me; with both, Buy sits above the form.
@@ -337,7 +351,7 @@
   }
   // cart.js is a module, so it runs after this script: refresh an already-open panel.
   document.addEventListener('gtcart:ready',function(){if(cur)renderBuy(cur);});
-  function closeApp(){document.getElementById('detail').classList.remove('open');document.querySelectorAll('#wall .app.active').forEach(function(a){a.classList.remove('active')});cur=null;}
+  function closeApp(){var d=document.getElementById('detail');d.classList.remove('open');fitPanel(d);document.querySelectorAll('#wall .app.active').forEach(function(a){a.classList.remove('active')});cur=null;}
 
   // Trial downloads. A product shows the download form instead of Coming soon / Notify me
   // only when its DATA entry has downloadable:true. Nothing below runs, and nothing extra
@@ -408,7 +422,7 @@
   function openFree(id,el){
     var d=document.getElementById('fdetail');
     document.querySelectorAll('#fgrid .ftile.active').forEach(function(a){a.classList.remove('active')});
-    if(fcur===id){d.classList.remove('open');fcur=null;return;}
+    if(fcur===id){d.classList.remove('open');fitPanel(d);fcur=null;return;}
     el.classList.add('active');fcur=id;var o=FREE[id];
     document.getElementById('fIco').innerHTML='<img src="'+o.img+'" alt="">';
     document.getElementById('fName').textContent=o.name;
@@ -420,9 +434,9 @@
     else{b2.style.display='none';}
     var ul=document.getElementById('fFeats');ul.innerHTML='';
     o.feats.forEach(function(f){var li=document.createElement('li');li.innerHTML='<span class="ck">✓</span><span>'+f+'</span>';ul.appendChild(li);});
-    d.classList.add('open');setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'nearest'});},120);
+    d.classList.add('open');fitPanel(d);setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'nearest'});},120);
   }
-  function closeFree(){document.getElementById('fdetail').classList.remove('open');document.querySelectorAll('#fgrid .ftile.active').forEach(function(a){a.classList.remove('active')});fcur=null;}
+  function closeFree(){var d=document.getElementById('fdetail');d.classList.remove('open');fitPanel(d);document.querySelectorAll('#fgrid .ftile.active').forEach(function(a){a.classList.remove('active')});fcur=null;}
 
   // Waitlist — same Worker endpoint, payload and messages as the previous live form.
   // The Worker reads { action, email, firstName, lastName }; this form has no last name, so send ''.
