@@ -24,7 +24,8 @@ Site for graviton.tools on Cloudflare Pages. Read README.md for layout and deplo
 - Scope is not in the catalog or the cart: it sells inside its own app.
 - `SALES_LIVE = false`: every page looks and behaves as it did before the cart (no
   floating cart, no Buy buttons, no Paddle.js), and `/buy` still sells. Flip it to `true`
-  in the catalog to launch the cart. Launch copy swaps via `data-sales-live-text`.
+  in the catalog to launch the cart. Launch copy swaps via `data-sales-live-text`;
+  launch-only Buy buttons are hidden with `data-sales-buy="<slug>"` and shown by cart.js.
 - `buyable` (catalog) and `downloadable` (`DATA` in `web/index.html`) are independent.
 - The cart stores only `[{slug, qty}]` under `gt-cart`, qty 1–10. Don't add names,
   prices or price IDs to storage. Don't call `Paddle.Environment.set()`: production is

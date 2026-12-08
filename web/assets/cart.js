@@ -33,13 +33,21 @@ function fillPrices(root) {
   });
 }
 
-// Copy that changes at launch: data-sales-live-text replaces the text, and
-// data-sales-live-class (optional) replaces the class. Untouched while SALES_LIVE is false.
+// Launch-only page changes, untouched while SALES_LIVE is false: data-sales-live-text
+// replaces the text, data-sales-live-class (optional) the class, data-sales-buy shows a Buy.
 function applySalesCopy() {
   document.querySelectorAll("[data-sales-live-text]").forEach(el => {
     el.textContent = el.getAttribute("data-sales-live-text");
     const cls = el.getAttribute("data-sales-live-class");
     if (cls !== null) el.className = cls;
+  });
+  // Buy buttons that exist only at launch: hidden in the HTML with data-sales-buy="<slug>"
+  // and no data-add-to-cart, so they do nothing while SALES_LIVE is false.
+  document.querySelectorAll("[data-sales-buy]").forEach(el => {
+    const slug = el.getAttribute("data-sales-buy");
+    if (!isBuyable(slug)) return;
+    el.setAttribute("data-add-to-cart", slug);
+    el.hidden = false;
   });
 }
 
