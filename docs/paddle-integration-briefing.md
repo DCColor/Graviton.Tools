@@ -118,7 +118,6 @@ Paddle is Merchant of Record and handles tax. It may collect a billing address i
 ## Pre-launch checklist for each product checkout
 
 - [ ] Live `pri_` price ID (from live catalog) wired in — not a sandbox ID.
-- [ ] `Paddle.Environment.set('production')` (translated from any internal 'live' label).
 - [ ] `window.Paddle.Environment.get()` returns `production` in the deployed site's console.
 - [ ] Client token is the `live_...` publishable token; no secret keys in frontend.
 - [ ] Checkout launches from the approved graviton.tools domain.
