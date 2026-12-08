@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<!-- graviton.tools/buy — UNLISTED order page (Amigo Media). Temporary until the real store ships.
+<!-- graviton.tools/buy — the full-page cart (Amigo Media). PERMANENT URL: every license email links here
+     (CLAUDE.md "Permanent URLs"). Same cart as the drawer on every other page: web/assets/cart.js, storage "gt-cart".
+     Products and prices come from web/assets/catalog.js. Works whatever SALES_LIVE says.
      Also the Paddle default payment link: invoice links arrive with ?_ptxn=… and Paddle.js opens them itself.
-     Do not link to this page from anywhere. -->
+     /buy?add=<slug>&qty=<n> adds to the cart on load. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -50,7 +52,7 @@
 
   /* order rows */
   .order-list{list-style:none;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 38%),var(--surface-1);overflow:hidden}
-  .row{display:grid;grid-template-columns:56px 1fr auto auto;align-items:center;gap:18px;padding:18px 24px}
+  .row{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;align-items:center;gap:18px;padding:18px 24px}
   .row + .row{border-top:1px solid var(--line)}
   .row img{width:56px;height:56px;border-radius:12px;display:block}
   .row .name{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:20px;letter-spacing:-.01em}
@@ -59,14 +61,21 @@
   .qty button{width:40px;height:40px;background:var(--surface-2);color:var(--text);border:0;font-family:var(--mono);font-size:18px;cursor:pointer}
   .qty button:hover{background:var(--surface-3)}
   .qty button:disabled{color:var(--text-faint);cursor:default;background:var(--surface-2)}
-  .qty input{width:52px;height:40px;background:var(--bg);color:var(--text);border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;font-family:var(--mono);font-size:15px;-moz-appearance:textfield;appearance:textfield}
-  .qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .qty span{width:52px;height:40px;line-height:40px;background:var(--bg);color:var(--text);border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;font-family:var(--mono);font-size:15px}
+  .ctl{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:170px}
+  .add{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text);background:var(--surface-2);border:1px solid var(--line-bright);border-radius:10px;height:42px;padding:0 22px;cursor:pointer;transition:background .2s,border-color .2s}
+  .add:hover{background:var(--surface-3);border-color:var(--red)}
+  .rm{width:32px;height:40px;background:none;border:0;color:var(--text-faint);font-size:20px;cursor:pointer}
+  .rm:hover{color:var(--text)}
+  .seats{margin-top:14px;text-align:right;font-size:14px;color:var(--text-dim)}
+  .seats a{color:var(--text-body);text-decoration:underline;text-underline-offset:2px}
   @media(max-width:560px){
     .row{grid-template-columns:48px 1fr auto;grid-template-areas:"ico name name" "ico price qty";gap:6px 14px;padding:16px}
     .row img{grid-area:ico;width:48px;height:48px;align-self:start}
     .row .name{grid-area:name;font-size:18px}
     .row .price{grid-area:price}
-    .row .qty{grid-area:qty}
+    .row .ctl{grid-area:qty;min-width:0}
+    .seats{text-align:left}
   }
 
   /* summary */
@@ -124,7 +133,7 @@
   </div>
 </header>
 
-<main class="content">
+<main class="content" data-cart-page>
   <div id="order">
     <ul class="order-list" id="list"></ul>
     <div class="summary">
@@ -134,12 +143,13 @@
       </div>
       <button class="checkout" id="checkout" type="button" disabled>Checkout</button>
     </div>
+    <p class="seats" id="seats" hidden></p>
     <p class="scope-note">Scope launches in January. Sign up at graviton.tools to hear when it's available.</p>
   </div>
 
   <p class="notice" id="invoice" hidden>Complete your payment. Checkout will open automatically.</p>
 
-  <p class="notice" id="thanks" hidden>Thanks — your order is confirmed. Your license keys will be emailed to you within one business day. Questions: <a class="inline" href="mailto:support@graviton.tools">support@graviton.tools</a></p>
+  <p class="notice" id="thanks" hidden></p>
 </main>
 
 <footer class="gt-footer">
@@ -160,92 +170,6 @@
   </div>
 </footer>
 
-<script>
-  // Live, publishable client-side token (live_…). Never a secret API key.
-  const PADDLE_CLIENT_TOKEN = "live_2d768c7237f781423610d56fac5";
-
-  // Paid desktop apps in tier order. Scope is excluded: it checks out on tryscope.studio.
-  // Entries whose priceId starts with "pri_PLACEHOLDER" are hidden and never sent to checkout.
-  const PRODUCTS = [
-    { id: "manifold",   name: "Manifold",   price: 139, icon: "assets/manifold-128.png",        priceId: "pri_01kxa4vcrcmdzkagbsv7rskn61" },
-    { id: "flip",       name: "Flip",       price: 99,  icon: "assets/flipicon_128x128.png",    priceId: "pri_01kxa4wktcej2s5dh5d10984hb" },
-    { id: "gradeshare", name: "GradeShare", price: 59,  icon: "assets/gradeshare_128x128.png",  priceId: "pri_01kxa4rpb8x6v3prsfmpa9b0za" },
-    { id: "index",      name: "Index",      price: 29,  icon: "assets/indexicon_128x128.png",   priceId: "pri_01m1cczd514kkb4rpwhde90key" },
-    { id: "scaffold",   name: "Scaffold",   price: 29,  icon: "assets/scaffold_128x128.png",    priceId: "pri_01kxa4tenn89ckm9m51yjfmrsx" },
-  ];
-
-  // Only products with a real live price ID are rendered or checked out.
-  const AVAILABLE = PRODUCTS.filter(p => !p.priceId.startsWith("pri_PLACEHOLDER"));
-
-  const MIN = 0, MAX = 50;
-  const qty = Object.fromEntries(AVAILABLE.map(p => [p.id, 0]));
-  const fmt = n => "$" + n.toLocaleString("en-US");
-  const $ = id => document.getElementById(id);
-
-  // Invoice payments: Paddle.js opens the _ptxn transaction itself on Initialize.
-  if (new URLSearchParams(location.search).has("_ptxn")) {
-    $("order").hidden = true;
-    $("invoice").hidden = false;
-  }
-
-  const list = $("list");
-  for (const p of AVAILABLE) {
-    const li = document.createElement("li");
-    li.className = "row";
-    li.innerHTML =
-      '<img src="' + p.icon + '" alt="">' +
-      '<div class="name">' + p.name + '</div>' +
-      '<div class="price">' + fmt(p.price) + '</div>' +
-      '<div class="qty">' +
-        '<button type="button" data-step="-1" aria-label="Fewer ' + p.name + ' licenses">−</button>' +
-        '<input type="number" inputmode="numeric" min="' + MIN + '" max="' + MAX + '" step="1" value="0" aria-label="' + p.name + ' quantity">' +
-        '<button type="button" data-step="1" aria-label="More ' + p.name + ' licenses">+</button>' +
-      '</div>';
-    const input = li.querySelector("input");
-    const [minus, plus] = li.querySelectorAll("button");
-    const set = v => {
-      v = Math.round(Number(v));
-      if (!Number.isFinite(v)) v = 0;
-      qty[p.id] = Math.min(MAX, Math.max(MIN, v));
-      input.value = qty[p.id];
-      minus.disabled = qty[p.id] <= MIN;
-      plus.disabled = qty[p.id] >= MAX;
-      update();
-    };
-    minus.addEventListener("click", () => set(qty[p.id] - 1));
-    plus.addEventListener("click", () => set(qty[p.id] + 1));
-    input.addEventListener("change", () => set(input.value));
-    list.appendChild(li);
-    minus.disabled = true;
-  }
-
-  function update() {
-    const total = AVAILABLE.reduce((s, p) => s + qty[p.id] * p.price, 0);
-    $("subtotal").textContent = fmt(total);
-    $("checkout").disabled = AVAILABLE.every(p => qty[p.id] === 0);
-  }
-
-  Paddle.Initialize({
-    token: PADDLE_CLIENT_TOKEN,
-    eventCallback: event => {
-      if (event.name === "checkout.completed") {
-        $("order").hidden = true;
-        $("invoice").hidden = true;
-        $("thanks").hidden = false;
-      }
-    },
-  });
-
-  $("checkout").addEventListener("click", () => {
-    const items = AVAILABLE
-      .filter(p => qty[p.id] > 0)
-      .map(p => ({ priceId: p.priceId, quantity: qty[p.id] }));
-    if (!items.length) return;
-    Paddle.Checkout.open({
-      items,
-      settings: { displayMode: "overlay", allowLogout: true },
-    });
-  });
-</script>
+<script type="module" src="assets/cart.js"></script>
 </body>
 </html>

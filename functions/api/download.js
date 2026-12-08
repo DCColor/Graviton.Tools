@@ -7,7 +7,7 @@
 // Never blocks a download on our own storage: a D1 failure is logged and the
 // visitor is still redirected. Logs never contain the email address.
 
-import { DOWNLOAD_PRODUCTS, PRODUCTION_HOSTS } from "../../web/assets/downloads.js";
+import { CATALOG, PRODUCTION_HOSTS } from "../../web/assets/catalog.js";
 
 const RELEASES_BASE = "https://releases.graviton.tools";
 const SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
@@ -36,7 +36,7 @@ export async function onRequestPost(context) {
   }
 
   const slug = String(form.get("product") || "");
-  const product = Object.hasOwn(DOWNLOAD_PRODUCTS, slug) ? DOWNLOAD_PRODUCTS[slug] : null;
+  const product = Object.hasOwn(CATALOG, slug) ? CATALOG[slug] : null;
   if (!product) {
     return errorPage(400, "That product isn't available to download.");
   }

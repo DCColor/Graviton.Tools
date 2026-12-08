@@ -120,6 +120,7 @@
   .wl-form input::placeholder{color:var(--faint)}
   .wl-success{display:none;max-width:520px;margin:22px auto 0;padding:14px 0;border-top:1px solid var(--line2);font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--text)}
   .btn:disabled{opacity:.7;cursor:default}
+  .btn[hidden]{display:none}
   .dl-form{display:flex;flex-direction:column;gap:12px;align-items:flex-start;width:100%;max-width:340px}
   .dl-form[hidden]{display:none}
   .dl-email{width:100%;box-sizing:border-box;background:var(--s2);border:1px solid var(--line);border-radius:10px;color:var(--text);font-family:var(--sans);font-size:15px;padding:11px 12px}
@@ -176,18 +177,18 @@
 
   <div class="wall" id="wall">
     <!-- order: tier1 Manifold, Scope | tier2 Flip, GradeShare | tier3 Index, Scaffold -->
-    <button class="app" onclick="openApp('manifold',this)"><div class="ico"><img src="assets/manifold-128.png" alt=""></div><div class="app-name">Manifold</div><div class="app-meta">Mac · Perpetual · <b>$139</b></div></button>
+    <button class="app" onclick="openApp('manifold',this)"><div class="ico"><img src="assets/manifold-128.png" alt=""></div><div class="app-name">Manifold</div><div class="app-meta">Mac · Perpetual · <b data-catalog-price="manifold">$139</b></div></button>
     <button class="app" onclick="openApp('scope',this)"><div class="ico"><img src="assets/scope_128x128.png" alt=""></div><div class="app-name">Scope</div><div class="app-meta">Web · Subscription · <b>from $150/yr</b></div></button>
-    <button class="app" onclick="openApp('flip',this)"><div class="ico"><img src="assets/flipicon_128x128.png" alt=""></div><div class="app-name">Flip</div><div class="app-meta">Mac &amp; PC · Perpetual · <b>$99</b></div></button>
-    <button class="app" onclick="openApp('gradeshare',this)"><div class="ico"><img src="assets/gradeshare_128x128.png" alt=""></div><div class="app-name">GradeShare</div><div class="app-meta">Mac &amp; PC · Perpetual · <b>$59</b></div></button>
-    <button class="app" onclick="openApp('index',this)"><div class="ico"><img src="assets/indexicon_128x128.png" alt=""></div><div class="app-name">Index</div><div class="app-meta">Mac &amp; PC · Perpetual · <b>$29</b></div></button>
-    <button class="app" onclick="openApp('scaffold',this)"><div class="ico"><img src="assets/scaffold_128x128.png" alt=""></div><div class="app-name">Scaffold</div><div class="app-meta">Mac &amp; PC · Perpetual · <b>$29</b></div></button>
+    <button class="app" onclick="openApp('flip',this)"><div class="ico"><img src="assets/flipicon_128x128.png" alt=""></div><div class="app-name">Flip</div><div class="app-meta">Mac &amp; PC · Perpetual · <b data-catalog-price="flip">$99</b></div></button>
+    <button class="app" onclick="openApp('gradeshare',this)"><div class="ico"><img src="assets/gradeshare_128x128.png" alt=""></div><div class="app-name">GradeShare</div><div class="app-meta">Mac &amp; PC · Perpetual · <b data-catalog-price="gradeshare">$59</b></div></button>
+    <button class="app" onclick="openApp('index',this)"><div class="ico"><img src="assets/indexicon_128x128.png" alt=""></div><div class="app-name">Index</div><div class="app-meta">Mac &amp; PC · Perpetual · <b data-catalog-price="index">$29</b></div></button>
+    <button class="app" onclick="openApp('scaffold',this)"><div class="ico"><img src="assets/scaffold_128x128.png" alt=""></div><div class="app-name">Scaffold</div><div class="app-meta">Mac &amp; PC · Perpetual · <b data-catalog-price="scaffold">$29</b></div></button>
   </div>
 
   <div class="detail" id="detail"><div class="detail-in">
     <button class="detail-close" onclick="closeApp()">✕</button>
     <div><div class="d-top"><div class="d-ico" id="dIco"></div><h3 id="dName"></h3></div><p class="dhead" id="dHead"></p><p class="dlede" id="dLede"></p><ul class="feats" id="dFeats"></ul></div>
-    <div class="d-side"><span class="dcat" id="dCat"></span><div class="dprice" id="dPrice"></div><span class="soon" id="dSoon"></span><p class="dtrial" id="dTrial"></p><p class="dtrial" id="dNote"></p><a class="btn" id="dBtn"></a>
+    <div class="d-side"><span class="dcat" id="dCat"></span><div class="dprice" id="dPrice"></div><span class="soon" id="dSoon"></span><p class="dtrial" id="dTrial"></p><p class="dtrial" id="dNote"></p><a class="btn" id="dBtn"></a><button type="button" class="btn" id="dBuy" hidden></button>
       <form class="dl-form" id="dlForm" method="post" action="/api/download" hidden>
         <input type="hidden" name="product" id="dlProduct"><input type="hidden" name="ref" id="dlRef">
         <input class="dl-email" type="email" name="email" placeholder="your@email.com" aria-label="Email" autocomplete="email" maxlength="254" required>
@@ -308,31 +309,45 @@
     var dh=document.getElementById('dHead');dh.textContent=o.head||'';dh.style.display=o.head?'':'none';
     document.getElementById('dLede').textContent=o.lede;
     document.getElementById('dCat').textContent=o.cat;
-    document.getElementById('dPrice').innerHTML=o.plans?'<div class="dplans">'+o.plans.map(function(p){return '<div class="dplan'+(p.alt?' alt':'')+'"><span class="dplan-name">'+p.name.replace(/ (· .*)$/,' <span>$1</span>')+'</span><span class="dplan-price">'+p.price+'</span><small class="dplan-sub">'+p.sub+'</small></div>';}).join('')+'</div>':o.price;
+    document.getElementById('dPrice').innerHTML=o.plans?'<div class="dplans">'+o.plans.map(function(p){return '<div class="dplan'+(p.alt?' alt':'')+'"><span class="dplan-name">'+p.name.replace(/ (· .*)$/,' <span>$1</span>')+'</span><span class="dplan-price">'+p.price+'</span><small class="dplan-sub">'+p.sub+'</small></div>';}).join('')+'</div>':'<span data-catalog-price="'+id+'">'+o.price+'</span>';
     document.getElementById('dSoon').textContent=o.soon;
     document.getElementById('dTrial').textContent=o.trial;
     var dn=document.getElementById('dNote');dn.textContent=o.note||'';dn.style.display=o.note?'':'none';
     setBtn(document.getElementById('dBtn'),o.btn,o.href||'#waitlist');
-    var dl=o.downloadable===true;
-    document.getElementById('dSoon').style.display=dl?'none':'';
-    document.getElementById('dBtn').style.display=dl?'none':'';
+    renderBuy(id);
     document.getElementById('dlForm').hidden=true;
-    if(dl)showDownloadForm(id);
+    if(o.downloadable===true)showDownloadForm(id);
     var ul=document.getElementById('dFeats');ul.innerHTML='';
     o.feats.forEach(function(f){var li=document.createElement('li');li.innerHTML='<span class="ck">✓</span><span>'+f+'</span>';ul.appendChild(li);});
     d.classList.add('open');setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'nearest'});},120);
   }
+  // Buy button and trial form are independent: Buy needs SALES_LIVE and a buyable catalog
+  // entry (assets/cart.js decides), the form needs downloadable:true here. Either one
+  // replaces Coming soon / Notify me; with both, Buy sits above the form.
+  function renderBuy(id){
+    var canBuy=!!(window.GTCart&&window.GTCart.canBuy(id));
+    var hide=canBuy||DATA[id].downloadable===true;
+    document.getElementById('dSoon').style.display=hide?'none':'';
+    document.getElementById('dBtn').style.display=hide?'none':'';
+    var b=document.getElementById('dBuy');
+    b.hidden=!canBuy;
+    if(canBuy){b.setAttribute('data-add-to-cart',id);b.innerHTML='Buy — <span data-catalog-price="'+id+'">'+DATA[id].price+'</span>';}
+    else{b.removeAttribute('data-add-to-cart');b.textContent='';}
+    if(window.GTCart)window.GTCart.fill(document.getElementById('detail'));
+  }
+  // cart.js is a module, so it runs after this script: refresh an already-open panel.
+  document.addEventListener('gtcart:ready',function(){if(cur)renderBuy(cur);});
   function closeApp(){document.getElementById('detail').classList.remove('open');document.querySelectorAll('#wall .app.active').forEach(function(a){a.classList.remove('active')});cur=null;}
 
   // Trial downloads. A product shows the download form instead of Coming soon / Notify me
   // only when its DATA entry has downloadable:true. Nothing below runs, and nothing extra
-  // loads, while no product is downloadable. Product list and keys: assets/downloads.js.
+  // loads, while no product is downloadable. Product list and keys: assets/catalog.js.
   var dlModule=null,tsWidget=null,tsLoading=false;
-  function loadDownloads(){return dlModule||(dlModule=import('./assets/downloads.js'));}
+  function loadDownloads(){return dlModule||(dlModule=import('./assets/catalog.js'));}
   function showDownloadForm(id){
     loadDownloads().then(function(m){
       if(cur!==id)return;
-      var p=m.DOWNLOAD_PRODUCTS[id];if(!p)return;
+      var p=m.CATALOG[id];if(!p)return;
       var form=document.getElementById('dlForm');
       document.getElementById('dlProduct').value=id;
       document.getElementById('dlRef').value=new URLSearchParams(location.search).get('ref')||'';
@@ -445,5 +460,6 @@
     }
   }
 </script>
+<script type="module" src="assets/cart.js"></script>
 </body>
 </html>
