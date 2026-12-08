@@ -4,6 +4,13 @@
 implementation (studied locally, not committed) and cross-checking against
 `docs/paddle-integration-briefing.md` (lessons from the Scope integration).*
 
+*Update, Dec 2026: the cart front-end (§3 and §4) is built, and differs from the
+sketch below in places. The catalog is `web/assets/catalog.js` (not a JSON file
+generated from the workbook); the cart is `web/assets/cart.js`, storage key `gt-cart`
+holding only `[{slug, qty}]`, quantity 1–10 per line; `/buy` is the full-page cart;
+everything is behind `SALES_LIVE`. CLAUDE.md and README.md describe the build. The
+environment decision in §1 was reversed: no `Paddle.Environment.set()` call.*
+
 *Status when written: Paddle account fully approved. NOT blocked on Paddle —
 blocked on (1) finishing the apps to a shippable state, and (2) the redesign
 off the temporary site. Pick this up when both are moving.*
@@ -41,12 +48,12 @@ These were settled by the audit + briefing. Bank them.
   tie a payment to a logged-in Clerk user, which standalone products don't have.
 - **Success handling:** the `checkout.completed` **event callback** (clear cart,
   close drawer). No `successUrl` redirect (avoids the dead-route bug Scope hit).
-- **Environment:** explicit `Paddle.Environment.set('production')` **and** verify
-  `Paddle.Environment.get()` returns `production` on the deployed site.
-  ⚠️ This OVERRIDES Joey's approach — his code never calls `Environment.set()`
-  and relies on the `live_` token prefix. That works in Paddle.js v2, but our
-  briefing's #1 gotcha (and our local-build-then-upload workflow) makes the
-  explicit set-and-verify the safe path for us. Do it our way, not his.
+- **Environment:** do **not** call `Paddle.Environment.set()`. Production is
+  Paddle.js v2's default, and Paddle's docs only show `'sandbox'` as an argument
+  to it. A live checkout needs the `live_` client token and live `pri_` IDs, both
+  in `web/assets/catalog.js`. Call `Environment.set('sandbox')` only for a
+  sandbox build, with a sandbox token and sandbox price IDs. (Decided Dec 2026,
+  reversing the earlier explicit set-and-verify plan.)
 - **Client token:** the `live_...` **publishable** token ships in the browser
   bundle — that's fine, it's designed to be public. Secret API key + webhook
   signing secret stay backend-only (Worker env vars / secrets), never in
@@ -160,9 +167,8 @@ Reusable *pattern* from Joey, our own code.
 
 **Checkout handoff**
 ```js
+// No Paddle.Environment.set(): production is the default.
 Paddle.Initialize({ token: PADDLE_CLIENT_TOKEN, eventCallback });
-Paddle.Environment.set('production');           // explicit — our way
-// verify Paddle.Environment.get() === 'production' after deploy
 Paddle.Checkout.open({
   items: cart.map(i => ({ priceId: i.priceId, quantity: 1 })),
   // customer: { email, name }  // only if pre-capture is enabled
@@ -252,11 +258,11 @@ Worker/Function + KV + R2 + Resend, mirroring the *ordering* of Joey's webhook
 2. **Generate the single product data file** (`web/data/products.json`) from the
    workbook. This is the one source of truth.
 3. **Build the cart front-end** against that data (drawer, state, delegated
-   listeners, overlay checkout with explicit `Environment.set`). Wire buy
+   listeners, overlay checkout, no `Environment.set`). Wire buy
    buttons on the redesigned product pages.
-4. **Test checkout in isolation** with a real card, then refund — verify
-   `Paddle.Environment.get()` returns `production` in the deployed console
-   first (briefing checklist).
+4. **Test checkout in isolation** with a real card, then refund. Confirm the
+   overlay is the live checkout (live `pri_` IDs and `live_` token from the
+   catalog) before paying.
 5. **Build the fulfillment worker**: webhook (verify → filter → idempotency →
    customer lookup → fulfill → email in `waitUntil`), keygen module, download
    proxy, re-delivery endpoint.
@@ -264,7 +270,7 @@ Worker/Function + KV + R2 + Resend, mirroring the *ordering* of Joey's webhook
    (buy → webhook → license email → download) end to end with one real
    transaction, then refund.
 7. **Launch checklist per product** (from briefing): live `pri_` ID wired,
-   `Environment.set('production')` verified, publishable token only in
+   no `Environment.set` call (production default), publishable token only in
    front-end, checkout launches from approved graviton.tools domain, success via
    event callback, fulfillment path confirmed, one real card test + refund.
 
@@ -282,9 +288,8 @@ audit surfaced from Joey's working webhook. Add them:
 3. **Non-blocking `waitUntil` email pattern** — fire emails/list-adds in
    `waitUntil(...).catch(...)` so a mail failure never 500s the endpoint and
    triggers Paddle retries → duplicate fulfillment.
-4. **Environment set-and-verify as a hard checklist item** — Joey's code relies
-   on token-prefix inference and would fail our checklist; keep our explicit
-   `Environment.set('production')` + `Environment.get()` verification.
+4. **Environment** — superseded (Dec 2026): we don't call `Environment.set()`
+   either. Production is Paddle.js v2's default; `set` is only for `'sandbox'`.
 
 ---
 

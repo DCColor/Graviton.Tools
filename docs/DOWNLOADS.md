@@ -6,7 +6,7 @@ Trials are gated inside the apps: no license key, and the license server is not 
 
 | Piece | Where |
 |---|---|
-| Product list, platforms, Turnstile keys | `web/assets/downloads.js` (shared by page and server) |
+| Product list, platforms, Turnstile keys | `web/assets/catalog.js` (the product catalog, shared by page and server) |
 | Form and panel logic | `web/index.html` (`#dlForm`, `showDownloadForm`) |
 | Endpoint `POST /api/download` | `functions/api/download.js` (Pages Function) |
 | Table | `migrations/0001_downloads.sql` |
@@ -17,7 +17,7 @@ Trials are gated inside the apps: no license key, and the license server is not 
 
 - **Validation:** email is trimmed and lowercased, the same as the license server's
   `normalizeEmail`, then checked for basic format and a maximum of 254 characters. The
-  product and platform must be in `DOWNLOAD_PRODUCTS`, and the Turnstile token must
+  product and platform must be in `CATALOG`, and the Turnstile token must
   verify. Bad input gets a 400 page, a failed Turnstile check a 403. A missing secret,
   or siteverify being unreachable, gets a 503.
 - **Storage:** one row per download, so repeat downloads are counted. Columns: email,
@@ -97,7 +97,7 @@ To turn a product off, remove `downloadable:true` and deploy again. A product wi
 the flag shows Coming soon / Notify me exactly as before. While no product has the flag,
 the page loads no download code and no Turnstile script.
 
-`downloadable:true` only works for slugs in `DOWNLOAD_PRODUCTS` (manifold, flip,
+`downloadable:true` only works for slugs in `CATALOG` (manifold, flip,
 gradeshare, index, scaffold). Platforms come from that list too: Manifold is Mac only,
 and there is never a `mac-x64`. Intel Macs aren't supported (Graviton-Releases/docs/ROSTER.md).
 

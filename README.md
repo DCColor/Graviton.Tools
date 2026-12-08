@@ -12,8 +12,11 @@ Graviton-Tools/
 ├─ web/         ← THE LIVE SITE. Only this folder is deployed to production.
 │   ├─ index.html, about.html, privacy.html, terms.html, refund.html
 │   ├─ assets/      icons + screenshots used on the pages
+│   │   ├─ catalog.js   THE product catalog: prices, Paddle price IDs, SALES_LIVE
+│   │   └─ cart.js      floating cart + drawer on every page; /buy is the full-page cart
 │   └─ calc/        BUILT output of the Duration Calculator (see note below)
 ├─ redesign/    ← New HTML for the site rebuild. Staging sandbox.
+├─ scripts/     ← Repo checks. check-prices.mjs: run before every deploy.
 ├─ functions/   ← Pages Functions (server side of the site). Deployed WITH the site.
 │   └─ api/download.js   trial-download endpoint (docs/DOWNLOADS.md)
 ├─ migrations/  ← D1 schema for the downloads database.
@@ -37,6 +40,13 @@ ships the pages without `/api/download` and without the D1 bindings.
 The D1 database IDs in `wrangler.toml` must be real before any deploy, staging
 included. While they are `REPLACE_WITH_…` placeholders, every deploy fails.
 Setup steps: [docs/DOWNLOADS.md](docs/DOWNLOADS.md).
+
+Check prices first. It fails if any price text on the pages doesn't match
+`web/assets/catalog.js`, or if a Paddle price ID or token appears outside it:
+
+```bash
+node scripts/check-prices.mjs
+```
 
 ```bash
 # STAGING — preview the redesign at staging.graviton-tools.pages.dev
@@ -127,7 +137,13 @@ product page; locked hero copy.
 - Tuesday board: "Graviton Signups" · one upsert hook, matched on Email · fields sent:
   `First Name`, `Email`, `Sign Up Date` (YYYY-MM-DD, America/New_York)
 - Secrets (set via `wrangler secret put`): `TUESDAY_HOOK_URL`, `RESEND_API_KEY`
-- Payments: Paddle (Merchant of Record)
+- Payments: Paddle (Merchant of Record). Overlay checkout from the site cart
+  (`web/assets/cart.js`); `/buy` is the full-page cart and the Paddle default payment link
+  (`?_ptxn=` invoices). Prices, live `pri_` IDs and the client token: `web/assets/catalog.js`
+  only.
+- Launching the cart: set `SALES_LIVE = true` in `web/assets/catalog.js`, run the price
+  check, deploy. While it is `false` the pages look exactly as before the cart, and `/buy`
+  still sells. The pricing page's launch copy is in `data-sales-live-text` attributes.
 - Trial downloads: Pages Function `functions/api/download.js` → D1 `graviton-downloads`
   (preview: `graviton-downloads-preview`), with opt-ins also sent to Tuesday. Pages secrets
   (set via `wrangler pages secret put`): `TURNSTILE_SECRET_KEY`, `TUESDAY_HOOK_URL`.
