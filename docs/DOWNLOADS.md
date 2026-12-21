@@ -6,7 +6,7 @@ Trials are gated inside the apps: no license key, and the license server is not 
 
 | Piece | Where |
 |---|---|
-| Product list, platforms, Turnstile keys | `web/assets/catalog.js` (the product catalog, shared by page and server) |
+| Product list, platforms, `downloadable` flag, Turnstile keys | `web/assets/catalog.js` (the product catalog, shared by page and server) |
 | Form and panel logic | `web/index.html` (`#dlForm`, `showDownloadForm`) |
 | Endpoint `POST /api/download` | `functions/api/download.js` (Pages Function) |
 | Table | `migrations/0001_downloads.sql` |
@@ -89,17 +89,18 @@ wrangler pages deploy web --project-name graviton-tools --branch main
 
 ## Turning a product on
 
-1. In `web/index.html`, add `downloadable:true` to that product's entry in `DATA`, e.g.
-   `flip:{downloadable:true,name:"Flip",...`
-2. Deploy `web/` to production, as in setup step 5.
+1. In `web/assets/catalog.js`, set `downloadable: true` on that product's `CATALOG` entry.
+2. Run `node scripts/check-prices.mjs`, then deploy `web/` to production, as in setup step 5.
 
-To turn a product off, remove `downloadable:true` and deploy again. A product without
-the flag shows Coming soon / Notify me exactly as before. While no product has the flag,
-the page loads no download code and no Turnstile script.
+The flag drives every trial form: the homepage panel and the product's page under
+`/apps/`. To turn a product off, set it back to `false` and deploy again. A product
+without the flag shows Coming soon / Notify me exactly as before, and no page loads the
+Turnstile script for it.
 
-`downloadable:true` only works for slugs in `CATALOG` (manifold, flip,
-gradeshare, index, scaffold). Platforms come from that list too: Manifold is Mac only,
-and there is never a `mac-x64`. Intel Macs aren't supported (Graviton-Releases/docs/ROSTER.md).
+`downloadable` is independent of `buyable`: Buy needs `buyable` and `SALES_LIVE`, the
+trial form needs `downloadable`. Platforms come from the same entry: Manifold is Mac
+only, and there is never a `mac-x64`. Intel Macs aren't supported
+(Graviton-Releases/docs/ROSTER.md). Scope isn't in the catalog and has no trial download.
 
 ## Retention and deletion
 

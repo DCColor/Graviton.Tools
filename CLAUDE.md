@@ -26,7 +26,8 @@ Site for graviton.tools on Cloudflare Pages. Read README.md for layout and deplo
   floating cart, no Buy buttons, no Paddle.js), and `/buy` still sells. Flip it to `true`
   in the catalog to launch the cart. Launch copy swaps via `data-sales-live-text`;
   launch-only Buy buttons are hidden with `data-sales-buy="<slug>"` and shown by cart.js.
-- `buyable` (catalog) and `downloadable` (`DATA` in `web/index.html`) are independent.
+- `buyable` and `downloadable` are both catalog flags, and independent: Buy needs
+  `buyable` and `SALES_LIVE`, the trial form needs `downloadable`.
 - The cart stores only `[{slug, qty}]` under `gt-cart`, qty 1–10. Don't add names,
   prices or price IDs to storage. Don't call `Paddle.Environment.set()`: production is
   the default.
@@ -47,7 +48,7 @@ Site for graviton.tools on Cloudflare Pages. Read README.md for layout and deplo
 
 - One product list, the catalog `web/assets/catalog.js`, used by the page, the cart and
   `functions/api/download.js`. Mac is Apple Silicon only: never add `mac-x64`.
-- A product shows the download form only when its `DATA` entry in `web/index.html` has
-  `downloadable:true`. Setup, reporting and turning products on: docs/DOWNLOADS.md.
+- A product shows the download form only when its catalog entry has
+  `downloadable: true`. Setup, reporting and turning products on: docs/DOWNLOADS.md.
 - Store only the columns in `migrations/0001_downloads.sql`: no IP address and no user
   agent. Never log an email address.

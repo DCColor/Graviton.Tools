@@ -316,7 +316,7 @@
     setBtn(document.getElementById('dBtn'),o.btn,o.href||'#waitlist');
     renderBuy(id);
     document.getElementById('dlForm').hidden=true;
-    if(o.downloadable===true)showDownloadForm(id);
+    if(isDownloadable(id))showDownloadForm(id);
     var ul=document.getElementById('dFeats');ul.innerHTML='';
     o.feats.forEach(function(f){var li=document.createElement('li');li.innerHTML='<span class="ck">✓</span><span>'+f+'</span>';ul.appendChild(li);});
     d.classList.add('open');fitPanel(d);setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'nearest'});},120);
@@ -336,11 +336,11 @@
     new ResizeObserver(function(){fitPanel(d);}).observe(d.firstElementChild);
   });
   // Buy button and trial form are independent: Buy needs SALES_LIVE and a buyable catalog
-  // entry (assets/cart.js decides), the form needs downloadable:true here. Either one
+  // entry (assets/cart.js decides), the form needs downloadable:true in the catalog. Either one
   // replaces Coming soon / Notify me; with both, Buy sits above the form.
   function renderBuy(id){
     var canBuy=!!(window.GTCart&&window.GTCart.canBuy(id));
-    var hide=canBuy||DATA[id].downloadable===true;
+    var hide=canBuy||isDownloadable(id);
     document.getElementById('dSoon').style.display=hide?'none':'';
     document.getElementById('dBtn').style.display=hide?'none':'';
     var b=document.getElementById('dBuy');
@@ -354,10 +354,11 @@
   function closeApp(){var d=document.getElementById('detail');d.classList.remove('open');fitPanel(d);document.querySelectorAll('#wall .app.active').forEach(function(a){a.classList.remove('active')});cur=null;}
 
   // Trial downloads. A product shows the download form instead of Coming soon / Notify me
-  // only when its DATA entry has downloadable:true. Nothing below runs, and nothing extra
-  // loads, while no product is downloadable. Product list and keys: assets/catalog.js.
-  var dlModule=null,tsWidget=null,tsLoading=false;
+  // only when its catalog entry (assets/catalog.js) has downloadable:true. The catalog is
+  // the module cart.js already loads; Turnstile loads only when a form is shown.
+  var dlModule=null,catalogMod=null,tsWidget=null,tsLoading=false;
   function loadDownloads(){return dlModule||(dlModule=import('./assets/catalog.js'));}
+  function isDownloadable(id){var p=catalogMod&&catalogMod.CATALOG[id];return !!(p&&p.downloadable===true);}
   function showDownloadForm(id){
     loadDownloads().then(function(m){
       if(cur!==id)return;
@@ -416,7 +417,8 @@
     // submitted and the next download or retry gets a fresh one.
     setTimeout(function(){if(tsWidget!==null)window.turnstile.reset(tsWidget);},0);
   });
-  if(Object.keys(DATA).some(function(k){return DATA[k].downloadable===true;}))loadDownloads();
+  // Catalog loaded: refresh an already-open panel.
+  loadDownloads().then(function(m){catalogMod=m;if(cur){renderBuy(cur);if(isDownloadable(cur))showDownloadForm(cur);}});
 
   var fcur=null;
   function openFree(id,el){

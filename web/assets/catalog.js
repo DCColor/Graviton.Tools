@@ -3,7 +3,7 @@
 //
 // Read by:
 //   web/assets/cart.js          floating cart, drawer, /buy, data-catalog-price fills
-//   web/index.html              trial download form (imported when a product is downloadable)
+//   web/index.html              product panels: Buy and the trial download form
 //   functions/api/download.js   validates trial download requests
 //   scripts/check-prices.mjs    checks the static fallback prices in the HTML
 //
@@ -26,13 +26,16 @@ export const MAX_QTY = 10;
 
 // In tier order; /buy lists products in this order.
 // price: USD, whole number. priceId: the LIVE Paddle price ID (sandbox IDs differ).
-// buyable: shown in the cart and on /buy. Independent of the homepage's `downloadable`.
+// buyable: shown in the cart and on /buy (and Buy buttons, once SALES_LIVE is true).
+// downloadable: shows the email-gated trial download form for this product, on the
+//   homepage panel and its product page. Independent of buyable. Turning it on:
+//   docs/DOWNLOADS.md.
 export const CATALOG = {
-  manifold:   { name: "Manifold",   price: 139, priceId: "pri_01kxa4vcrcmdzkagbsv7rskn61", icon: "assets/manifold-128.png",       buyable: true, platforms: ["mac-arm64"] },
-  flip:       { name: "Flip",       price: 99,  priceId: "pri_01kxa4wktcej2s5dh5d10984hb", icon: "assets/flipicon_128x128.png",   buyable: true, platforms: ["mac-arm64", "windows-x64"] },
-  gradeshare: { name: "GradeShare", price: 59,  priceId: "pri_01kxa4rpb8x6v3prsfmpa9b0za", icon: "assets/gradeshare_128x128.png", buyable: true, platforms: ["mac-arm64", "windows-x64"] },
-  index:      { name: "Index",      price: 29,  priceId: "pri_01m1cczd514kkb4rpwhde90key", icon: "assets/indexicon_128x128.png",  buyable: true, platforms: ["mac-arm64", "windows-x64"] },
-  scaffold:   { name: "Scaffold",   price: 29,  priceId: "pri_01kxa4tenn89ckm9m51yjfmrsx", icon: "assets/scaffold_128x128.png",   buyable: true, platforms: ["mac-arm64", "windows-x64"] },
+  manifold:   { name: "Manifold",   price: 139, priceId: "pri_01kxa4vcrcmdzkagbsv7rskn61", icon: "assets/manifold-128.png",       buyable: true, downloadable: false, platforms: ["mac-arm64"] },
+  flip:       { name: "Flip",       price: 99,  priceId: "pri_01kxa4wktcej2s5dh5d10984hb", icon: "assets/flipicon_128x128.png",   buyable: true, downloadable: false, platforms: ["mac-arm64", "windows-x64"] },
+  gradeshare: { name: "GradeShare", price: 59,  priceId: "pri_01kxa4rpb8x6v3prsfmpa9b0za", icon: "assets/gradeshare_128x128.png", buyable: true, downloadable: false, platforms: ["mac-arm64", "windows-x64"] },
+  index:      { name: "Index",      price: 29,  priceId: "pri_01m1cczd514kkb4rpwhde90key", icon: "assets/indexicon_128x128.png",  buyable: true, downloadable: false, platforms: ["mac-arm64", "windows-x64"] },
+  scaffold:   { name: "Scaffold",   price: 29,  priceId: "pri_01kxa4tenn89ckm9m51yjfmrsx", icon: "assets/scaffold_128x128.png",   buyable: true, downloadable: false, platforms: ["mac-arm64", "windows-x64"] },
 };
 
 // "$139". Used for every displayed price, and by scripts/check-prices.mjs.
