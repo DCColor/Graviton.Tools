@@ -7,7 +7,9 @@ Trials are gated inside the apps: no license key, and the license server is not 
 | Piece | Where |
 |---|---|
 | Product list, platforms, `downloadable` flag, Turnstile keys | `web/assets/catalog.js` (the product catalog, shared by page and server) |
-| Form and panel logic | `web/index.html` (`#dlForm`, `showDownloadForm`) |
+| Form, its styles and Turnstile | `web/assets/trial.js` (one copy, used by the homepage panel and product pages) |
+| Homepage panel wiring | `web/index.html` (`#dlForm`, `showDownloadForm`) |
+| Product page hook | `<form class="dl-form" data-trial="<slug>" hidden></form>` (docs/product-page-template.md) |
 | Endpoint `POST /api/download` | `functions/api/download.js` (Pages Function) |
 | Table | `migrations/0001_downloads.sql` |
 | Bindings | `wrangler.toml` (repo root) |

@@ -121,21 +121,6 @@
   .wl-success{display:none;max-width:520px;margin:22px auto 0;padding:14px 0;border-top:1px solid var(--line2);font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--text)}
   .btn:disabled{opacity:.7;cursor:default}
   .btn[hidden]{display:none}
-  .dl-form{display:flex;flex-direction:column;gap:12px;align-items:flex-start;width:100%;max-width:340px}
-  .dl-form[hidden]{display:none}
-  .dl-email{width:100%;box-sizing:border-box;background:var(--s2);border:1px solid var(--line);border-radius:10px;color:var(--text);font-family:var(--sans);font-size:15px;padding:11px 12px}
-  .dl-email::placeholder{color:var(--faint)}
-  .dl-plat{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
-  .dl-plat legend{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:0;margin-bottom:6px}
-  .dl-plat label,.dl-opt{font-size:13px;color:var(--body);display:flex;gap:8px;align-items:center;cursor:pointer}
-  .dl-opt{align-items:flex-start;line-height:1.45}
-  .dl-opt input{margin-top:3px}
-  .dl-fine{font-size:11px;color:var(--faint);line-height:1.5;margin:0}
-  .dl-fine a{color:var(--dim)}
-  .dl-done{font-size:12px;color:var(--body);margin:0}
-  .dl-warn{font-size:12px;color:var(--text);line-height:1.5;margin:0;border-left:2px solid var(--red);padding-left:10px}
-  .dl-warn[hidden]{display:none}
-  .dl-warn a{color:var(--text)}
   @media(max-width:520px){.wl-form{flex-wrap:wrap}.wl-form input{flex-basis:100%}.wl-form .btn{flex-basis:100%}}
 
 </style>
@@ -189,18 +174,7 @@
     <button class="detail-close" onclick="closeApp()">✕</button>
     <div><div class="d-top"><div class="d-ico" id="dIco"></div><h3 id="dName"></h3></div><p class="dhead" id="dHead"></p><p class="dlede" id="dLede"></p><ul class="feats" id="dFeats"></ul></div>
     <div class="d-side"><span class="dcat" id="dCat"></span><div class="dprice" id="dPrice"></div><span class="soon" id="dSoon"></span><p class="dtrial" id="dTrial"></p><p class="dtrial" id="dNote"></p><a class="btn" id="dBtn"></a><button type="button" class="btn" id="dBuy" hidden></button>
-      <form class="dl-form" id="dlForm" method="post" action="/api/download" hidden>
-        <input type="hidden" name="product" id="dlProduct"><input type="hidden" name="ref" id="dlRef">
-        <input class="dl-email" type="email" name="email" placeholder="your@email.com" aria-label="Email" autocomplete="email" maxlength="254" required>
-        <fieldset class="dl-plat" id="dlPlat"><legend>Platform</legend></fieldset>
-        <p class="dl-fine">Intel Macs aren't supported.</p>
-        <label class="dl-opt"><input type="checkbox" name="marketing_opt_in" value="1"><span>Send me product updates and news from Graviton.tools.</span></label>
-        <div id="dlTurnstile"></div>
-        <button type="submit" class="btn" id="dlSubmit">Download free trial</button>
-        <p class="dl-warn" id="dlTsFail" role="alert" hidden>The download form couldn't load its spam check. If you use an ad or script blocker, allow challenges.cloudflare.com, or email <a href="mailto:support@graviton.tools">support@graviton.tools</a> for a direct link.</p>
-        <p class="dl-done" id="dlDone" hidden>Your download is starting.</p>
-        <p class="dl-fine">We keep your email with this download so we can support your trial. We only send news if you tick the box. <a href="privacy.html">Privacy policy</a></p>
-      </form></div>
+      <form class="dl-form" id="dlForm" method="post" action="/api/download" hidden></form></div>
   </div></div>
 </div></section>
 
@@ -353,72 +327,17 @@
   document.addEventListener('gtcart:ready',function(){if(cur)renderBuy(cur);});
   function closeApp(){var d=document.getElementById('detail');d.classList.remove('open');fitPanel(d);document.querySelectorAll('#wall .app.active').forEach(function(a){a.classList.remove('active')});cur=null;}
 
-  // Trial downloads. A product shows the download form instead of Coming soon / Notify me
-  // only when its catalog entry (assets/catalog.js) has downloadable:true. The catalog is
-  // the module cart.js already loads; Turnstile loads only when a form is shown.
-  var dlModule=null,catalogMod=null,tsWidget=null,tsLoading=false;
-  function loadDownloads(){return dlModule||(dlModule=import('./assets/catalog.js'));}
-  function isDownloadable(id){var p=catalogMod&&catalogMod.CATALOG[id];return !!(p&&p.downloadable===true);}
-  function showDownloadForm(id){
-    loadDownloads().then(function(m){
-      if(cur!==id)return;
-      var p=m.CATALOG[id];if(!p)return;
-      var form=document.getElementById('dlForm');
-      document.getElementById('dlProduct').value=id;
-      document.getElementById('dlRef').value=new URLSearchParams(location.search).get('ref')||'';
-      document.getElementById('dlDone').hidden=true;
-      var fs=document.getElementById('dlPlat');
-      fs.querySelectorAll('label').forEach(function(l){l.remove();});
-      var prefer=/Win/i.test(navigator.userAgent)&&p.platforms.indexOf('windows-x64')>=0?'windows-x64':p.platforms[0];
-      p.platforms.forEach(function(k){
-        var l=document.createElement('label'),r=document.createElement('input');
-        r.type='radio';r.name='platform';r.value=k;r.required=true;r.checked=(k===prefer);
-        l.appendChild(r);l.appendChild(document.createTextNode(m.PLATFORM_LABELS[k]));fs.appendChild(l);
-      });
-      form.hidden=false;
-      renderTurnstile(m);
-    });
-  }
-  // Blocked or failing spam check: show why and keep the button disabled until a token arrives.
-  function tsFailed(on){
-    document.getElementById('dlTsFail').hidden=!on;
-    document.getElementById('dlSubmit').disabled=on;
-  }
-  function renderTurnstile(m){
-    if(tsWidget!==null){window.turnstile.reset(tsWidget);return;}
-    if(tsLoading)return;
-    tsLoading=true;
-    window.onTurnstileLoad=function(){
-      var key=m.PRODUCTION_HOSTS.indexOf(location.hostname)>=0?m.TURNSTILE_SITE_KEY:m.TURNSTILE_TEST_SITE_KEY;
-      try{
-        tsWidget=window.turnstile.render('#dlTurnstile',{sitekey:key,theme:'dark',
-          callback:function(){tsFailed(false);},
-          'error-callback':function(){tsFailed(true);}});
-      }catch(err){tsFailed(true);}
-      if(tsWidget===undefined)tsWidget=null;
-    };
-    var s=document.createElement('script');
-    s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
-    s.async=true;
-    // Script blocked: allow a fresh attempt the next time a download panel opens.
-    s.onerror=function(){s.remove();tsLoading=false;tsFailed(true);};
-    document.head.appendChild(s);
-    // No widget within ~8 s (script loaded but never rendered). The widget's iframe sits in
-    // a closed shadow root, so check for the widget id and the container's content instead.
-    setTimeout(function(){
-      if(tsWidget===null||!document.getElementById('dlTurnstile').childElementCount)tsFailed(true);
-    },8000);
-  }
-  document.getElementById('dlForm').addEventListener('submit',function(e){
-    var t=this.querySelector('[name="cf-turnstile-response"]');
-    if(!t||!t.value){e.preventDefault();return;}
-    document.getElementById('dlDone').hidden=false;
-    // The entry list is built before this timer fires, so the token just used is
-    // submitted and the next download or retry gets a fresh one.
-    setTimeout(function(){if(tsWidget!==null)window.turnstile.reset(tsWidget);},0);
+  // Trial downloads: assets/trial.js holds the form, its styles and Turnstile, shared with
+  // the product pages. A product shows the form instead of Coming soon / Notify me only when
+  // its catalog entry (assets/catalog.js) has downloadable:true.
+  var trial=null,trialForm=null;
+  function isDownloadable(id){return !!(trial&&trial.canDownload(id));}
+  function showDownloadForm(id){if(trialForm)trialForm.show(id);}
+  import('./assets/trial.js').then(function(m){
+    trial=m;trialForm=m.mount(document.getElementById('dlForm'));
+    // Loaded after a panel was opened: refresh it.
+    if(cur){renderBuy(cur);if(isDownloadable(cur))showDownloadForm(cur);}
   });
-  // Catalog loaded: refresh an already-open panel.
-  loadDownloads().then(function(m){catalogMod=m;if(cur){renderBuy(cur);if(isDownloadable(cur))showDownloadForm(cur);}});
 
   var fcur=null;
   function openFree(id,el){

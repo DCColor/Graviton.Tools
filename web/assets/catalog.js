@@ -4,6 +4,7 @@
 // Read by:
 //   web/assets/cart.js          floating cart, drawer, /buy, data-catalog-price fills
 //   web/index.html              product panels: Buy and the trial download form
+//   web/assets/trial.js         trial download form, on the homepage and product pages
 //   functions/api/download.js   validates trial download requests
 //   scripts/check-prices.mjs    checks the static fallback prices in the HTML
 //
