@@ -22,6 +22,11 @@ const SEATS_HTML =
 
 const buyPage = document.querySelector("[data-cart-page]");
 
+// Catalog icon paths are relative to the site root ("assets/…"). Resolve them against this
+// module's URL (/assets/cart.js) so they work on pages in subfolders, such as /apps/<slug>.
+const SITE_ROOT = new URL("../", import.meta.url);
+const iconUrl = slug => new URL(CATALOG[slug].icon, SITE_ROOT).href;
+
 const isBuyable = slug => Object.hasOwn(CATALOG, slug) && CATALOG[slug].buyable === true;
 const priceText = slug => formatPrice(CATALOG[slug].price);
 
@@ -251,7 +256,7 @@ function startCart() {
     ui.body.innerHTML = cart.map(l => {
       const p = CATALOG[l.slug];
       return '<div class="gtc-line">' +
-        '<img src="' + p.icon + '" alt="" width="44" height="44">' +
+        '<img src="' + iconUrl(l.slug) + '" alt="" width="44" height="44">' +
         '<div class="gtc-info"><div class="gtc-name">' + esc(p.name) + "</div>" +
           '<div class="gtc-price">' + (l.qty > 1 ? l.qty + " × " : "") + priceText(l.slug) + "</div></div>" +
         stepper(l.slug, l.qty, "gtc-qty") + removeBtn(l.slug, "gtc-rm") +
@@ -270,7 +275,7 @@ function startCart() {
         ? '<div class="ctl">' + stepper(slug, line.qty, "qty") + removeBtn(slug, "rm") + "</div>"
         : '<div class="ctl"><button type="button" class="add" data-add-to-cart="' + slug + '">Add</button></div>';
       return '<li class="row' + (line ? " in-cart" : "") + '">' +
-        '<img src="' + p.icon + '" alt="">' +
+        '<img src="' + iconUrl(slug) + '" alt="">' +
         '<div class="name">' + esc(p.name) + "</div>" +
         '<div class="price">' + priceText(slug) + "</div>" + control +
       "</li>";
