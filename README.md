@@ -10,10 +10,18 @@ Hosted on Cloudflare Pages, deployed via Wrangler. An Amigo Media brand.
 ```
 Graviton-Tools/
 ├─ web/         ← THE LIVE SITE. Only this folder is deployed to production.
-│   ├─ index.html, about.html, privacy.html, terms.html, refund.html
+│   ├─ index.html, about.html, privacy.html, terms.html, refund.html, 404.html
+│   ├─ _redirects, _headers   Cloudflare Pages redirects and headers
 │   ├─ assets/      icons + screenshots used on the pages
-│   │   ├─ catalog.js   THE product catalog: prices, Paddle price IDs, SALES_LIVE
-│   │   └─ cart.js      floating cart + drawer on every page; /buy is the full-page cart
+│   │   ├─ catalog.js     THE product catalog: prices, Paddle price IDs, SALES_LIVE,
+│   │   │                 buyable, downloadable
+│   │   ├─ cart.js        floating cart + drawer on every page; /buy is the full-page cart
+│   │   ├─ trial.js       trial download form (homepage panel + product pages)
+│   │   ├─ site-chrome.js global nav + footer, one source
+│   │   ├─ product.css, lightbox.js   product pages
+│   │   └─ apps/<slug>/   product page screenshots (WebP)
+│   ├─ apps/        product pages, /apps/<slug> (docs/product-page-template.md)
+│   ├─ _template/   product page template: copied, never linked, noindex
 │   └─ calc/        BUILT output of the Duration Calculator (see note below)
 ├─ redesign/    ← New HTML for the site rebuild. Staging sandbox.
 ├─ scripts/     ← Repo checks. check-prices.mjs: run before every deploy.
@@ -118,7 +126,14 @@ product page; locked hero copy.
   logs, then re-run `wrangler secret put TUESDAY_HOOK_URL` (and/or `RESEND_API_KEY`)
   from `worker/`.
 - **Routing.** Avoid a subfolder `index.html` whose name collides with a root-level
-  page (caused a past routing conflict). Keep page names distinct.
+  page (caused a past routing conflict). Keep page names distinct. Pages treats any file
+  or folder named `index` as a folder index, which is why the Index app's page is
+  `apps/index-app.html` (docs/product-page-template.md).
+- **404s.** Unknown paths return `web/404.html` with status 404. Before it existed they
+  returned the homepage with a 200, so links shipped in apps relied on that: their short
+  forms (`/flip`, `/scaffold`, …) are kept alive by rules in `web/_redirects`.
+- **Product pages** live one folder down, at `/apps/<slug>`: use root-absolute paths
+  (`/assets/…`). Rules and launch checklist: docs/product-page-template.md.
 
 ---
 

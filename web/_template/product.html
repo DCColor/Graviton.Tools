@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!--
+  PRODUCT PAGE TEMPLATE. Not a page: never link to it. Copy it to web/apps/<slug>.html
+  (Index: web/apps/index-app.html) and follow docs/product-page-template.md.
+
+  Replace every [LIKE THIS] placeholder; scripts/check-prices.mjs fails on any left in
+  web/apps/. Every path is root-absolute (/assets/…): the page lives one folder down.
+  Prices and Buy buttons come only from the catalog (data-catalog-price, data-sales-buy);
+  never type a price. This template is a paid desktop app; other product types swap the
+  CTAs as the comments below say.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Until the app launches: keep noindex. Launch checklist: docs/product-page-template.md -->
+<meta name="robots" content="noindex">
+<title>[APP] — [ONE-LINE CLAIM] · Graviton Tools</title>
+<meta name="description" content="[ONE OR TWO SENTENCES: WHAT IT DOES, FOR WHOM. SAME CLAIMS AS THE HOMEPAGE PANEL.]">
+<link rel="canonical" href="https://graviton.tools/apps/[SLUG]">
+<meta property="og:site_name" content="Graviton Tools">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://graviton.tools/apps/[SLUG]">
+<meta property="og:title" content="[APP] — [ONE-LINE CLAIM]">
+<meta property="og:description" content="[SAME AS THE META DESCRIPTION]">
+<meta property="og:image" content="https://graviton.tools/assets/[ICON FILE FROM THE CATALOG]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/product.css">
+<script src="/assets/lightbox.js" defer></script>
+</head>
+<body>
+
+<!-- Global nav: one source, assets/site-chrome.js. Not sticky here: the product bar sticks. -->
+<script src="/assets/site-chrome.js" data-part="nav" data-sticky="false"></script>
+
+<!-- Product sub-nav: icon, name, up to five section links, primary CTA.
+     Paid desktop app: Buy (shown by cart.js when SALES_LIVE and buyable), Download trial
+     (shown by trial.js when downloadable), Notify me (hidden once either is available).
+     SaaS: Sign in + Start free on the app's own domain. Free tool: one Download link.
+     Not shipped: Notify me only. -->
+<div class="pbar"><div class="pbar-in">
+  <a href="#top" class="pbar-home"><img src="/_template/icon.svg" alt="" width="26" height="26"><span>[APP]</span></a>
+  <nav class="pbar-links" aria-label="[APP]"><a href="#[SECTION-1]">[SECTION 1]</a><a href="#[SECTION-2]">[SECTION 2]</a><a href="#[SECTION-3]">[SECTION 3]</a><a href="#compare">Compare</a></nav>
+  <div class="pbar-cta">
+    <a href="#get" class="btn btn-line" data-trial-show="[SLUG]" hidden>Free trial</a>
+    <button type="button" class="btn btn-red" data-sales-buy="[SLUG]" hidden>Buy</button>
+    <a href="/#waitlist" class="btn btn-red" data-soon="[SLUG]">Notify me</a>
+  </div>
+</div></div>
+
+<main>
+<!-- Hero: eyebrow, one-claim headline, short paragraph, CTAs, then ONE flat framed
+     screenshot (the only full-window capture on the page). No tilt, glow or fade on it. -->
+<header id="top" class="hero">
+  <div class="wrap hero-copy">
+    <div class="eye"><span class="dot">●</span>&nbsp; [EYEBROW: CATEGORY · PLATFORMS]</div>
+    <h1>[ONE-CLAIM HEADLINE, WITH THE KEY WORDS IN] <span class="grad">[GRADIENT]</span></h1>
+    <p class="hero-lead">[SHORT PARAGRAPH: THE PROBLEM AND WHAT THE APP DOES ABOUT IT. TWO OR THREE SENTENCES.]</p>
+    <div class="hero-cta">
+      <a href="#get" class="btn btn-lg btn-red" data-trial-show="[SLUG]" hidden>Download free trial</a>
+      <button type="button" class="btn btn-lg btn-red" data-sales-buy="[SLUG]" hidden>Buy — <span data-catalog-price="[SLUG]">[PRICE]</span></button>
+      <a href="/#waitlist" class="btn btn-lg btn-red" data-soon="[SLUG]">Notify me</a>
+      <a href="#[SECTION-1]" class="btn btn-lg btn-line">See how it works</a>
+    </div>
+    <p class="hero-note">[TRIAL OR LICENSE NOTE, SAME WORDS AS THE HOMEPAGE PANEL]</p>
+  </div>
+  <div class="wrap hero-shot"><button type="button" class="glass shot hero-glass" aria-haspopup="dialog"><img src="/_template/shot.svg" width="1600" height="1000" alt="[ALT TEXT: WHAT THE SCREENSHOT SHOWS]" fetchpriority="high" decoding="async"></button></div>
+</header>
+
+<!-- Concept panel: kicker, headline, lead, then one screenshot beside its text. -->
+<section id="[SECTION-1]" class="sec"><div class="panel">
+  <div class="kicker">[KICKER]</div>
+  <h2>[ONE-CLAIM HEADLINE FOR THIS IDEA.]</h2>
+  <p class="lead">[SHORT PARAGRAPH. EVERY CLAIM HERE IS SHOWN IN A SCREENSHOT BELOW.]</p>
+
+  <div class="two g-5-6 mt-72">
+    <div>
+      <h3>[FEATURE NAME]</h3>
+      <p class="copy">[WHAT IT DOES AND WHY IT MATTERS, IN ONE OR TWO SENTENCES.]</p>
+      <ul class="ticks">
+        <li><span class="ck">✓</span><span><strong>[DETAIL]</strong> [VISIBLE IN THE SCREENSHOT]</span></li>
+        <li><span class="ck">✓</span><span><strong>[DETAIL]</strong> [VISIBLE IN THE SCREENSHOT]</span></li>
+        <li><span class="ck">✓</span><span><strong>[DETAIL]</strong> [VISIBLE IN THE SCREENSHOT]</span></li>
+      </ul>
+    </div>
+    <div class="float"><button type="button" class="glass shot" aria-haspopup="dialog"><img src="/_template/shot.svg" width="1600" height="1000" alt="[ALT TEXT]" loading="lazy" decoding="async"></button></div>
+  </div>
+</div></section>
+
+<!-- Alternating screenshot rows: one card per row; the screenshot side alternates by
+     itself (odd right, even left). Card order: screenshot button, h3, p. -->
+<section id="[SECTION-2]" class="sec"><div class="panel">
+  <div class="kicker">[KICKER]</div>
+  <h2>[ONE-CLAIM HEADLINE.]</h2>
+  <p class="lead">[SHORT PARAGRAPH.]</p>
+
+  <div class="hrow mt-56">
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/_template/shot.svg" width="1600" height="1000" alt="[ALT TEXT]" loading="lazy" decoding="async"></button>
+      <h3>[FEATURE NAME]</h3>
+      <p class="copy">[ONE OR TWO SENTENCES, TIED TO THIS SCREENSHOT.]</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/_template/shot.svg" width="1600" height="1000" alt="[ALT TEXT]" loading="lazy" decoding="async"></button>
+      <h3>[FEATURE NAME]</h3>
+      <p class="copy">[ONE OR TWO SENTENCES, TIED TO THIS SCREENSHOT.]</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/_template/shot.svg" width="1600" height="1000" alt="[ALT TEXT]" loading="lazy" decoding="async"></button>
+      <h3>[FEATURE NAME]</h3>
+      <p class="copy">[ONE OR TWO SENTENCES, TIED TO THIS SCREENSHOT.]</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- Feature tiles beside a screenshot (left), then the accent list beside a two-shot
+     overlap (right). Tiles name parts that the screenshot shows; they are not a feature
+     list. Never more than two screenshots side by side. -->
+<section id="[SECTION-3]" class="sec"><div class="panel">
+  <div class="kicker">[KICKER]</div>
+  <h2>[ONE-CLAIM HEADLINE.]</h2>
+  <p class="lead">[SHORT PARAGRAPH.]</p>
+
+  <div class="two g-6-5 mt-72">
+    <div class="float"><button type="button" class="glass shot" aria-haspopup="dialog"><img src="/_template/shot.svg" width="1600" height="1000" alt="[ALT TEXT]" loading="lazy" decoding="async"></button></div>
+    <div>
+      <h3>[FEATURE NAME]</h3>
+      <p class="copy">[ONE OR TWO SENTENCES.]</p>
+      <div class="two tiles">
+        <div class="tile"><div class="tile-k">[PART]</div><div class="tile-d">[WHAT IT IS, ONE LINE.]</div></div>
+        <div class="tile"><div class="tile-k">[PART]</div><div class="tile-d">[WHAT IT IS, ONE LINE.]</div></div>
+        <div class="tile"><div class="tile-k">[PART]</div><div class="tile-d">[WHAT IT IS, ONE LINE.]</div></div>
+        <div class="tile"><div class="tile-k">[PART]</div><div class="tile-d">[WHAT IT IS, ONE LINE.]</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two g-5-6 mt-72">
+    <div class="tile-col">
+      <div class="tile"><div class="tile-k">[POINT]</div><div class="tile-d">[ONE SENTENCE.]</div></div>
+      <div class="tile"><div class="tile-k">[POINT]</div><div class="tile-d">[ONE SENTENCE.]</div></div>
+      <div class="tile"><div class="tile-k">[POINT]</div><div class="tile-d">[ONE SENTENCE.]</div></div>
+    </div>
+    <div class="stack" style="--pad:90px">
+      <div class="float" style="--w:78%"><button type="button" class="glass shot" aria-haspopup="dialog"><img src="/_template/shot.svg" width="1600" height="1000" alt="[ALT TEXT]" loading="lazy" decoding="async"></button></div>
+      <div class="float inset right" style="--w:58%"><button type="button" class="glass shot lift" aria-haspopup="dialog"><img src="/_template/shot.svg" width="1600" height="1000" alt="[ALT TEXT]" loading="lazy" decoding="async"></button></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Comparison table: the app against the way people do it today (or plans, for a
+     SaaS). Only rows that are true and shown on this page. Prices: catalog only. -->
+<section id="compare" class="sec"><div class="panel">
+  <div class="kicker">[KICKER]</div>
+  <h2>[ONE-CLAIM HEADLINE, WITH THE KEY WORDS IN] <span class="grad">[GRADIENT]</span></h2>
+  <p class="lead">[SHORT PARAGRAPH.]</p>
+
+  <div class="table-wrap"><table class="t">
+    <thead><tr>
+      <th scope="col">Compare</th>
+      <th scope="col"><div class="plan">[THE USUAL WAY] <span>· [WHAT IT INVOLVES]</span></div></th>
+      <th scope="col" class="hl"><div class="plan">[APP] <span>· perpetual</span></div><div class="price"><span data-catalog-price="[SLUG]">[PRICE]</span></div></th>
+    </tr></thead>
+    <tbody>
+      <tr><th scope="row">[CAPABILITY]</th><td><span class="no" aria-label="Not included">—</span></td><td class="hl"><span class="yes" aria-label="Included">✓</span></td></tr>
+      <tr><th scope="row">[CAPABILITY]</th><td><span class="no" aria-label="Not included">—</span></td><td class="hl"><span class="yes" aria-label="Included">✓</span></td></tr>
+      <tr><th scope="row">[CAPABILITY]</th><td>[VALUE]</td><td class="hl">[VALUE]</td></tr>
+    </tbody>
+    <tfoot><tr>
+      <td>[LICENSE NOTE, SAME WORDS AS THE HOMEPAGE PANEL]</td>
+      <td></td>
+      <td class="hl"><a href="#get" class="btn btn-md btn-red">Get [APP]</a></td>
+    </tr></tfoot>
+  </table></div>
+</div></section>
+
+<!-- Closing CTA. The side card mirrors the homepage panel: Buy (cart.js, SALES_LIVE and
+     buyable), the trial form (trial.js, downloadable), or Coming soon / Notify me when
+     neither. With both, Buy sits above the form. -->
+<section id="get" class="closing">
+  <div class="two closing-in">
+    <div>
+      <h2>[CLOSING LINE, WITH THE KEY WORDS IN] <span class="grad">[GRADIENT]</span></h2>
+      <p class="closing-lead">[ONE SENTENCE: WHAT HAPPENS NEXT.]</p>
+      <div class="closing-cta"><a href="#top" class="btn btn-lg btn-line">Back to top</a></div>
+    </div>
+    <div class="side-card">
+      <div class="side-k">[APP] · [PLATFORMS] · Perpetual</div>
+      <div class="side-price"><span data-catalog-price="[SLUG]">[PRICE]</span></div>
+      <p class="side-d">[LICENSE TERMS, SAME WORDS AS THE HOMEPAGE PANEL]</p>
+      <button type="button" class="btn btn-lg btn-red" data-sales-buy="[SLUG]" hidden>Buy — <span data-catalog-price="[SLUG]">[PRICE]</span></button>
+      <div class="side-block" data-trial-show="[SLUG]" hidden>
+        <p class="side-note">[TRIAL TERMS, SAME WORDS AS THE HOMEPAGE PANEL]</p>
+        <form class="dl-form" data-trial="[SLUG]" hidden></form>
+      </div>
+      <div class="side-block" data-soon="[SLUG]">
+        <span class="soon">Coming soon</span>
+        <a href="/#waitlist" class="btn btn-md btn-red">Notify me</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer: one source, assets/site-chrome.js. The noscript links keep the legal pages
+     reachable without JavaScript. -->
+<script src="/assets/site-chrome.js" data-part="footer"></script>
+<noscript><p style="max-width:1140px;margin:0 auto;padding:24px 28px;font:12px/1.6 'IBM Plex Mono',monospace;color:#9b9896"><a href="/">graviton.tools</a> · <a href="/pricing">Pricing</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="/refund">Refund Policy</a> · <a href="mailto:support@graviton.tools">support@graviton.tools</a></p></noscript>
+
+<dialog id="lightbox" class="lightbox" aria-label="Screenshot">
+  <img alt="">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+</dialog>
+
+<script type="module" src="/assets/cart.js"></script>
+<script type="module" src="/assets/trial.js"></script>
+</body>
+</html>

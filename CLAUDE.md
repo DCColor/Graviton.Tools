@@ -32,6 +32,17 @@ Site for graviton.tools on Cloudflare Pages. Read README.md for layout and deplo
   prices or price IDs to storage. Don't call `Paddle.Environment.set()`: production is
   the default.
 
+## Product pages
+
+- One template, `web/_template/product.html`, and one rule book,
+  docs/product-page-template.md. Read it before adding or changing a page in `web/apps/`.
+- A new app page ships with `noindex` and is linked from nowhere until that app launches.
+  Never link or index `web/_template/`.
+- The global nav and footer come from `web/assets/site-chrome.js` on the homepage, 404
+  and product pages. Edit them there, not in a page.
+- Don't remove the `302 /` short-link rules in `web/_redirects` except to replace them at
+  launch: shipped apps link to those paths.
+
 ## Deploying
 
 - Run `node scripts/check-prices.mjs` first; don't deploy if it fails.
