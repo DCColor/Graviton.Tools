@@ -1,0 +1,5 @@
+# Cloudflare Pages response headers for graviton.tools.
+
+# The product-page template ships with the site but is never indexed or linked.
+/_template/*
+  X-Robots-Tag: noindex, nofollow

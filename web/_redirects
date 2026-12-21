@@ -1,0 +1,34 @@
+# Cloudflare Pages redirects for graviton.tools. One rule per line: from  to  status.
+# Rules and the launch checklist for app pages: docs/product-page-template.md.
+#
+# - Never add an /api/* rule: Pages Functions answer those paths.
+# - Never redirect /buy: license emails and Paddle invoices link to it (CLAUDE.md).
+# - /index needs no rule and must never get one: Pages already sends it to / (the homepage).
+# - Anything without a file or a rule gets 404.html with status 404.
+
+# Scope lives on its own domain.
+/scope    https://tryscope.studio/  301
+/scope/*  https://tryscope.studio/  301
+
+# Short app links already shipped in apps: the Catch extension's dashboard footer
+# (/manifold /flip /gradeshare /scaffold /index) and Manifold's "Get Flip" (/flip).
+# Until an app's page launches they go to the homepage with a 302, which browsers don't
+# cache. At launch, replace that app's two lines with:
+#   /<slug>   /apps/<slug>  301
+#   /<slug>/  /apps/<slug>  301
+/manifold     /  302
+/manifold/    /  302
+/flip         /  302
+/flip/        /  302
+/gradeshare   /  302
+/gradeshare/  /  302
+/scaffold     /  302
+/scaffold/    /  302
+
+# GradeShare's package.json "bugs" URL.
+/support  /  302
+
+# Index's page is web/apps/index-app.html: Pages would send /apps/index to /apps/ (it
+# treats "index" as the folder's index page). Add these two lines when that file exists:
+#   /apps/index   /apps/index-app  200
+#   /apps/index/  /apps/index      301

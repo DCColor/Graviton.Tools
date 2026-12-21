@@ -21,14 +21,6 @@
   .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
   .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(255,46,110,.28))}
 
-  .nav{position:sticky;top:0;z-index:60;background:rgba(8,8,8,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .wm{font-family:var(--display);font-size:18px;letter-spacing:-.01em}
-  .wm b{font-weight:600}.wm span{font-weight:400;color:var(--dim)}.wm i{color:var(--red);font-style:normal}
-  .nav-links{display:flex;gap:26px;font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
-  .nav-links a:hover{color:var(--text)}
-  @media(max-width:620px){.nav-links{display:none}}
-
   .hero{position:relative;overflow:hidden;padding:64px 0 28px}
   .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(42% 60% at 80% 18%,rgba(230,5,1,.15),transparent 62%),radial-gradient(30% 45% at 94% 6%,rgba(255,46,110,.11),transparent 70%)}
   .hero-in{position:relative;z-index:1}
@@ -125,30 +117,10 @@
 
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<style>
-  /* shared footer — identical on every page */
-  footer.gt-footer{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;font-weight:400;line-height:1.5;color:#e8e8e4;letter-spacing:normal;border-top:1px solid rgba(255,255,255,.07);padding:36px 48px;position:relative;z-index:1;margin:0;width:100%;align-self:stretch;box-sizing:border-box;background:transparent;display:block;text-align:left}
-  .gt-footer *{box-sizing:border-box;margin:0;padding:0}
-  .gt-footer .gt-inner{max-width:1200px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
-  .gt-footer .gt-logo{display:flex;flex-direction:column;gap:4px}
-  .gt-footer .gt-wordmark{font-family:'Space Grotesk',sans-serif;font-size:16px;letter-spacing:-.01em;line-height:1;color:#e8e8e4}
-  .gt-footer .gt-wordmark .name{font-weight:600}
-  .gt-footer .gt-wordmark .dot{color:#ff2a26}
-  .gt-footer .gt-wordmark .ext{font-weight:300;opacity:.78}
-  .gt-footer .gt-brand{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:#555550}
-  .gt-footer .gt-links{display:flex;gap:24px}
-  .gt-footer .gt-links a{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#555550;text-decoration:none;transition:color .2s}
-  .gt-footer .gt-links a:hover{color:#e8e8e4}
-  .gt-footer .gt-copy{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#555550;letter-spacing:.08em}
-  @media(max-width:900px){footer.gt-footer{padding:28px 24px}.gt-footer .gt-inner{flex-direction:column;gap:20px;text-align:center}.gt-footer .gt-logo{align-items:center}.gt-footer .gt-links{flex-wrap:wrap;justify-content:center}}
-</style>
 </head>
 <body>
 
-<nav class="nav"><div class="wrap nav-in">
-  <a href="index.html" class="wm"><b>graviton</b><i>.</i><span>tools</span></a>
-  <div class="nav-links"><a href="#apps">Apps</a><a href="#free">Free Tools</a><a href="pricing.html">Pricing</a><a href="mailto:support@graviton.tools">Contact</a></div>
-</div></nav>
+<script src="/assets/site-chrome.js" data-part="nav" data-home></script>
 
 <header class="hero"><div class="wrap hero-in">
   <div class="eye"><span class="dot">●</span>&nbsp; Post-production workflow tools</div>
@@ -201,23 +173,8 @@
   <div class="wl-success" id="email-success">&#10003;&nbsp; You're on the list. We'll be in touch.</div>
 </div></div></section>
 
-<footer class="gt-footer">
-  <div class="gt-inner">
-    <div class="gt-logo">
-      <div class="gt-wordmark"><span class="name">graviton</span><span class="dot">.</span><span class="ext">tools</span></div>
-      <div class="gt-brand">AN AMIGO MEDIA LLC BRAND</div>
-    </div>
-    <div class="gt-links">
-      <a href="about.html">About &amp; Partners</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Service</a>
-      <a href="refund.html">Refund Policy</a>
-      <a href="mailto:support@graviton.tools">support@graviton.tools</a>
-    </div>
-    <div class="gt-copy">&copy; Graviton.tools 2026</div>
-  </div>
-</footer>
+<script src="/assets/site-chrome.js" data-part="footer"></script>
+<noscript><p style="max-width:1140px;margin:0 auto;padding:24px 28px;font:12px/1.6 'IBM Plex Mono',monospace;color:#9b9896"><a href="/">graviton.tools</a> · <a href="/pricing">Pricing</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="/refund">Refund Policy</a> · <a href="mailto:support@graviton.tools">support@graviton.tools</a></p></noscript>
 
 <script>
   var DATA={
