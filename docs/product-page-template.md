@@ -158,6 +158,10 @@ Layout rules:
   for text only. An overlap `.stack` counts as two. Under 860px every `.stack` un-stacks:
   each shot full card width, the back image first and then the inset, with a small gap
   and no overlap (`product.css`). Put the back image first in the markup.
+- Under 860px no screenshot grows past its 1x width: `lightbox.js` copies the `<img>`'s
+  `width` attribute to `--w1x` on its button and `product.css` caps the button at it, so
+  a small shot keeps its real size, left-aligned in the card. Give every `<img>` its real
+  1x `width` (it already must).
 - Screenshot and text rows **alternate sides**.
 - Everything collapses to **one column under 860px**. **Test at 390px**, with no
   horizontal scroll on the page.

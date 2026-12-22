@@ -221,6 +221,10 @@ pre code{font-size:inherit;background:none;border:0;padding:0;color:inherit}
   /* Un-stack: each shot full width, back image first, then the inset; no overlap. */
   .stack{display:flex;flex-direction:column;gap:14px;padding-bottom:0}
   .stack>.float,.stack>.inset{position:static;width:100%;margin-left:0}
+  /* No upscaling: a shot is never wider than its 1x width (--w1x, set by lightbox.js from
+     the img's width attribute) plus the frame's padding; smaller shots sit left in the card. */
+  .shot{max-width:calc(var(--w1x,100vw) + 18px) !important}
+  .hrow>.card>.shot{align-self:flex-start}
   .closing-in{padding:28px 22px}
   .lb-close{top:8px;right:8px}
 }
