@@ -120,7 +120,7 @@ h4{margin:0 0 8px;font-family:var(--display);font-weight:600;font-size:17px}
 .hrow>.card:not(.wide,.full):has(>.kicker)>h3{grid-row:3;align-self:auto}
 .hrow>.card:not(.wide,.full):has(>.kicker)>p{grid-row:4;align-self:auto}
 .card.wide{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:36px;align-items:center}
-/* Wide UI crops (wider than 2:1): .card.full puts the screenshot across the whole card,
+/* Wide UI crops (wider than 1.8:1, or UI text unreadable at 1280): .card.full puts the screenshot across the whole card,
    then the text below it, so the app's UI text is legible without the lightbox. */
 .hrow>.card.full{gap:0;padding:36px}
 .hrow>.card.full>:first-child{margin-bottom:28px}

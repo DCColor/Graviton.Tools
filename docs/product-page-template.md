@@ -133,10 +133,12 @@ Only these patterns, each in the template once with comments:
 5. Alternating rows (`.hrow`): one card per row. The screenshot side alternates
    automatically. A card may carry an eyebrow: a `<div class="kicker">` between the
    screenshot and the `h3`.
-   **Wide UI crops get the wide layout:** a screenshot wider than 2:1 (a toolbar, a row of
-   folders, a menu strip) goes in a `card float full`, which puts it across the whole
-   card with the text below. In the side-by-side layout it renders at about 534px and the
-   app's text can't be read without the lightbox. Check at 1280 that it can.
+   **Wide UI crops get the wide layout:** a screenshot wider than 1.8:1 (a toolbar, a row
+   of folders, a menu strip, an editor panel), or any shot whose UI text is unreadable at
+   1280, goes in a `card float full`, which puts it across the whole card with the text
+   below. Side by side it renders at about 490–534px and the app's text can't be read
+   without the lightbox. Check at 1280 that it can. Below the screenshot, a full card may
+   lay its text out in a `.two` row (tiles beside ticks, say); it is one column under 860px.
 6. Feature tiles (`.tiles`) and the accent list (`.tile-col`), each beside a screenshot.
 7. Comparison table (`.t`, highlighted column `.hl`). It scrolls inside its frame on phones.
    Optional: a page may use the FAQ instead (Scaffold does).
