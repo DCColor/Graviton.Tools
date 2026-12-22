@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<!--
+  Flip's product page, from web/_template/product.html. Rules: docs/product-page-template.md.
+  Copy and screenshots: docs/website-brief.md in the Flip repo (2026-12-22), with the Flip
+  0.9.2 decisions: write to a copy is optional and off by default, so in-place edits change
+  the original; rebuilds never replace a file. Say "your media never leaves your machine".
+  Unlaunched: noindex, linked from nowhere, /flip still 302s to /.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Until the app launches: keep noindex. Launch checklist: docs/product-page-template.md -->
+<meta name="robots" content="noindex">
+<title>Flip — Fix the metadata. Not the master. · Graviton Tools</title>
+<meta name="description" content="Flip rewrites delivery metadata inside MOV, MP4 and MXF files, with no re-encode and no re-export: color tags, HDR10, audio layouts, track names, timecode and chapters. For Mac and Windows.">
+<link rel="canonical" href="https://graviton.tools/apps/flip">
+<meta property="og:site_name" content="Graviton Tools">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://graviton.tools/apps/flip">
+<meta property="og:title" content="Flip — Fix the metadata. Not the master.">
+<meta property="og:description" content="Flip rewrites delivery metadata inside MOV, MP4 and MXF files, with no re-encode and no re-export: color tags, HDR10, audio layouts, track names, timecode and chapters. For Mac and Windows.">
+<meta property="og:image" content="https://graviton.tools/assets/flipicon_128x128.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/product.css">
+<script src="/assets/lightbox.js" defer></script>
+</head>
+<body>
+
+<!-- Global nav: one source, assets/site-chrome.js. Not sticky here: the product bar sticks. -->
+<script src="/assets/site-chrome.js" data-part="nav" data-sticky="false"></script>
+
+<!-- Product sub-nav. Paid desktop app: Buy (cart.js: SALES_LIVE and buyable), Free trial
+     (trial.js: downloadable), Notify me (hidden once either is available).
+     Five links at most: File Info, Timecode and Honest by design are reached by scrolling. -->
+<div class="pbar"><div class="pbar-in">
+  <a href="#top" class="pbar-home"><img src="/assets/flipicon_128x128.png" alt="" width="26" height="26"><span>Flip</span></a>
+  <nav class="pbar-links" aria-label="Flip"><a href="#color">Color</a><a href="#hdr10">HDR10</a><a href="#audio">Audio</a><a href="#folders">Folders</a><a href="#faq">FAQ</a></nav>
+  <div class="pbar-cta">
+    <a href="#get" class="btn btn-line" data-trial-show="flip" hidden>Free trial</a>
+    <button type="button" class="btn btn-red" data-sales-buy="flip" hidden>Buy</button>
+    <a href="/#waitlist" class="btn btn-red" data-soon="flip">Notify me</a>
+  </div>
+</div></div>
+
+<main>
+<!-- a. Hero (H1): the only full-window capture on the page. -->
+<header id="top" class="hero">
+  <div class="wrap hero-copy">
+    <div class="eye"><span class="dot">●</span>&nbsp; Delivery metadata editor · Mac &amp; Windows</div>
+    <h1>Fix the metadata. <span class="grad">Not the master.</span></h1>
+    <p class="hero-lead">The color tag is wrong, the HDR10 block is missing, the MXF imports as six mono tracks, and the file's already in QC. Flip rewrites delivery metadata inside the container, with no re-encode and no re-export. Most fixes save instantly, whether it's a 30-second clip or a 90-minute master.</p>
+    <div class="hero-cta">
+      <a href="#get" class="btn btn-lg btn-red" data-trial-show="flip" hidden>Download free trial</a>
+      <button type="button" class="btn btn-lg btn-red" data-sales-buy="flip" hidden>Buy — <span data-catalog-price="flip">$99</span></button>
+      <a href="/#waitlist" class="btn btn-lg btn-red" data-soon="flip">Notify me</a>
+      <a href="#color" class="btn btn-lg btn-line">See how it works</a>
+    </div>
+    <p class="hero-note">Try it free: 10 metadata writes. Buy once, use on up to 4 machines.</p>
+  </div>
+  <div class="wrap hero-shot"><button type="button" class="glass shot hero-glass" aria-haspopup="dialog"><img src="/assets/apps/flip/hero.webp" width="1400" height="820" alt="Flip's editor with a ProRes 422 HQ master open: four named audio tracks with a 5.1 SMPTE layout on the first, the NCLC tags set to 1·1·1 and marked clean, the HDR10 section, start timecode 01:00:00:00, File Info, and Write Metadata lit for the unsaved change" fetchpriority="high" decoding="async"></button></div>
+</header>
+
+<!-- b. Pass QC on color: the concept panel (B1 beside its ticks), then B2 as one row.
+     Both shots are narrower than their slot, so each button is capped at its 1x width. -->
+<section id="color" class="sec"><div class="panel">
+  <div class="kicker">Color</div>
+  <h2>Pass QC on color.</h2>
+  <p class="lead">Set, fix or add the color tags (NCLC/CICP) that players and QC tools read. Flip checks what the file says and offers the fix.</p>
+
+  <div class="two g-5-6 mt-72">
+    <div>
+      <div class="kicker">The 1·2·1 check</div>
+      <h3>Catches Resolve's 1·2·1 tag.</h3>
+      <p class="copy">A Rec. 709 export tagged 1·2·1 has its transfer marked Unspecified, and most broadcast and streaming specs reject it. Flip flags it and offers Apply 1·1·1 Rec. 709: one click sets the fix, then Write Metadata writes it. It checks HDR files too, such as PQ with the wrong matrix or BT.2020 with an SDR transfer.</p>
+      <ul class="ticks">
+        <li><span class="ck">✓</span><span><strong>Tag As</strong> Rec. 709, BT.2020 D65 PQ (HDR10), HLG, P3 D65 PQ or DCI P3.</span></li>
+        <li><span class="ck">✓</span><span><strong>Three dropdowns</strong> for primaries, transfer and matrix, with the file's values beside them.</span></li>
+        <li><span class="ck">✓</span><span><strong>1 issue</strong> counted in the header.</span></li>
+      </ul>
+    </div>
+    <div class="float" style="justify-self:center;width:100%;max-width:370px"><button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/flip/color-panel.webp" width="352" height="507" alt="Flip's NCLC tags panel reading 1·2·1 with 1 issue: Unspecified transfer on BT.709 file, the Apply 1·1·1 Rec. 709 button, the Tag As presets, and the transfer function dropdown showing 2, Unspecified" loading="lazy" decoding="async"></button></div>
+  </div>
+
+  <div class="hrow mt-56">
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:378px"><img src="/assets/apps/flip/color-panel-mxf.webp" width="360" height="662" alt="Flip's color panel on an MXF file: DCI P3 dimmed with the note that it is not available on MXF, three dropdowns at 1 ITU-R BT.709, and the HDR10 section marked MOV/MP4 only" loading="lazy" decoding="async"></button>
+      <div class="kicker">MXF</div>
+      <h3>On MXF, only what MXF can say.</h3>
+      <p class="copy">Flip writes the color values it has verified MXF labels for, and shows the rest as not available rather than writing a guess. HDR10 metadata is for MOV and MP4, and the panel says so.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- c. HDR10: tiles beside the C1 shot, then the container note. -->
+<section id="hdr10" class="sec"><div class="panel">
+  <div class="kicker">HDR10</div>
+  <h2>HDR10 without the re-export.</h2>
+  <p class="lead">Add the mastering display and MaxCLL/MaxFALL to MOV and MP4 masters that left the grade without them.</p>
+
+  <div class="two g-6-5 mt-72">
+    <div class="float" style="justify-self:center;width:100%;max-width:378px"><button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/flip/hdr10.webp" width="360" height="291" alt="Flip's HDR10 metadata section marked declared: mastering display primaries P3-D65, max luminance 1000 nits, min luminance 0.005 nits, MaxCLL 940 and MaxFALL 380" loading="lazy" decoding="async"></button></div>
+    <div>
+      <h3>Mastering display and light levels.</h3>
+      <p class="copy">Choose the mastering display's primaries and its maximum and minimum luminance, type MaxCLL and MaxFALL, and write. The status reads the file, so declared means it's in the file.</p>
+      <div class="two tiles">
+        <div class="tile"><div class="tile-k">Primaries</div><div class="tile-d">P3-D65, BT.2020 or BT.709.</div></div>
+        <div class="tile"><div class="tile-k">Max luminance</div><div class="tile-d">In nits, from the list.</div></div>
+        <div class="tile"><div class="tile-k">Min luminance</div><div class="tile-d">LCD 0.005 or OLED 0.0001 nits.</div></div>
+        <div class="tile"><div class="tile-k">MaxCLL / MaxFALL</div><div class="tile-d">Typed in nits.</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="small narrow mt-40">HDR10 metadata is written to MOV and MP4.</p>
+</div></section>
+
+<!-- d. Audio: D1–D3 are wide crops (.full); D1 and D2 are narrower than the card, so they
+     are capped at their 1x width. D4 is a side card. -->
+<section id="audio" class="sec"><div class="panel">
+  <div class="kicker">Audio</div>
+  <h2>Audio that routes itself.</h2>
+  <p class="lead">Declare 5.1 and 7.1 layouts in MOV and MXF so the NLE sees a 5.1, not six loose monos. Name the tracks and set their languages while you're there.</p>
+
+  <div class="hrow mt-56">
+    <div class="card float full">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:697px"><img src="/assets/apps/flip/audio-tracks.webp" width="679" height="216" alt="Flip's Audio Tracks panel with four tracks: 5.1 Mix in English with a 5.1 SMPTE layout and channels L, R, C, LFE, Ls and Rs, then Stereo Mix, M&amp;E Stereo and Spanish Mix, each stereo L and R" loading="lazy" decoding="async"></button>
+      <h3>Every track on one row.</h3>
+      <p class="copy">Label, language and layout per track, and each channel's role: L, R, C, LFE, Ls, Rs. Pick 5.1 SMPTE or 5.1 Film, 7.1 or stereo, and Flip writes the declaration into the track.</p>
+    </div>
+    <div class="card float full">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:697px"><img src="/assets/apps/flip/channel-layout-mxf.webp" width="679" height="171" alt="Flip's Audio Tracks panel on an MXF file: the note to choose a layout from the list, and a six-channel and a two-channel track, both Undeclared, with every channel N/S" loading="lazy" decoding="async"></button>
+      <div class="kicker">MXF</div>
+      <h3>MCA labels in MXF.</h3>
+      <p class="copy">An undeclared MXF track gets SMPTE MCA labels from the layout you pick. If the header has no room, Flip writes a new file beside the original, with the declaration in it.</p>
+    </div>
+    <div class="card float full">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/flip/audio-presets.webp" width="999" height="172" alt="Flip's Audio Presets menu open with the preset Print Master 2× 5.1 and Save current as preset, above the notice that audio track 2's layout was not applied because the preset's layout is for 6 channels and the track has 2" loading="lazy" decoding="async"></button>
+      <div class="kicker">Audio Presets</div>
+      <h3>Save a set, apply it to the next file.</h3>
+      <p class="copy">Save the names, languages and layouts as a preset and apply them to the next delivery. A layout that doesn't fit a track isn't applied, and Flip says which track and why.</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:438px"><img src="/assets/apps/flip/reorder.webp" width="420" height="399" alt="Flip's Export with Track Order dialog: the note that it creates a new file alongside the original with no re-encoding, four tracks with up and down arrows, and Export New File" loading="lazy" decoding="async"></button>
+      <div class="kicker">Track order</div>
+      <h3>Put the tracks in order.</h3>
+      <p class="copy">Move tracks up or down and export a new file with the new order. Nothing is re-encoded, and names, languages and layouts travel with their tracks.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- e. Folder Audit: E1 is a wide crop (.full, capped at its 1x width) with ticks; E2 a side card. -->
+<section id="folders" class="sec"><div class="panel">
+  <div class="kicker">Folder Audit</div>
+  <h2>A whole delivery in one pass.</h2>
+  <p class="lead">Scan a folder and see what every file carries and what Flip would do to it, before anything's written. Then write the lot.</p>
+
+  <div class="hrow mt-56">
+    <div class="card float full">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:803px"><img src="/assets/apps/flip/folder-plan.webp" width="785" height="285" alt="Flip's Folder Audit with the Audio layout operation and 5.1 SMPTE chosen: 4 of 12 files will be written, the outcomes write in place 3, rebuild a copy 1, already correct 2, doesn't apply 3, refused 2 and couldn't be scanned 1, and a reason line for each" loading="lazy" decoding="async"></button>
+      <h3>See the outcome before you write.</h3>
+      <p class="copy">Pick one change for the folder: color tags, HDR10, timecode, language, audio layout or a track name. Every file gets an outcome before anything is written: write in place, rebuild a copy, already correct, doesn't apply, or refused, each with the reason.</p>
+      <ul class="ticks">
+        <li><span class="ck">✓</span><span><strong>4 of 12 files will be written</strong>, with the rest counted beside it.</span></li>
+        <li><span class="ck">✓</span><span><strong>Refused</strong> with the bytes the declaration needs and the room the header has.</span></li>
+        <li><span class="ck">✓</span><span><strong>Fast start stays fast start</strong>: a web-optimized file is rewritten to make room, and says so.</span></li>
+      </ul>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:478px"><img src="/assets/apps/flip/folder-confirm.webp" width="460" height="410" alt="Flip's Write 7 files confirmation: 2 files will be rebuilt as new files beside the originals, named _remuxed.mxf, a choice to write to the original files or to copies, the line that Flip keeps no copy of the previous values and this cannot be undone, and Cancel" loading="lazy" decoding="async"></button>
+      <h3>Then write the lot.</h3>
+      <p class="copy">The confirmation lists every new file a rebuild will make, and lets you write to the originals or to copies beside them. Written to the originals, it tells you plainly that there's no undo. Cancel stops before the next file.</p>
+    </div>
+  </div>
+  <p class="small narrow mt-40">In the trial, each file a batch writes uses one of your 10 writes.</p>
+</div></section>
+
+<!-- f. File Info: tiles beside the F1 shot. -->
+<section id="file-info" class="sec"><div class="panel">
+  <div class="kicker">File Info</div>
+  <h2>Know what you're delivering.</h2>
+  <p class="lead">Everything the file says about itself, in one list, and Not in file where it says nothing.</p>
+
+  <div class="two g-5-6 mt-72">
+    <div>
+      <h3>One list, read from the file.</h3>
+      <p class="copy">Captions, reel name and Dolby Vision get a row too, and read Not in file when the file doesn't carry them.</p>
+      <div class="two tiles">
+        <div class="tile"><div class="tile-k">Codec and profile</div><div class="tile-d">H.264 High, level 4.</div></div>
+        <div class="tile"><div class="tile-k">Scan and rate</div><div class="tile-d">Progressive, 24 fps.</div></div>
+        <div class="tile"><div class="tile-k">Video data rate</div><div class="tile-d">Averaged over the file.</div></div>
+        <div class="tile"><div class="tile-k">Audio</div><div class="tile-d">AAC 48 kHz.</div></div>
+        <div class="tile"><div class="tile-k">Color and range</div><div class="tile-d">1·1·1, limited.</div></div>
+        <div class="tile"><div class="tile-k">Software</div><div class="tile-d">What wrote the file.</div></div>
+      </div>
+    </div>
+    <div class="float" style="justify-self:center;width:100%;max-width:377px"><button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/flip/file-info.webp" width="359" height="434" alt="Flip's File Info for SG101_Web_H264_1080p.mp4: H.264 High level 4, 24 fps progressive, 1.1 Mb/s video data rate, AAC 48 kHz, color 1·1·1 limited range, the software that wrote it, and Not in file for start timecode, reel name, captions, clean aperture and Dolby Vision" loading="lazy" decoding="async"></button></div>
+  </div>
+</div></section>
+
+<!-- g. Timecode and chapters: G1 and G2 side cards; G3 (11.4:1) and G4 full. -->
+<section id="timecode" class="sec"><div class="panel">
+  <div class="kicker">Timecode and chapters</div>
+  <h2>Timecode and chapters.</h2>
+  <p class="lead">Rewrite start timecode in place, or add a timecode track to a file without one. Edit chapter titles, or mark new ones in the built-in player, with per-channel audio checks for H.264 and H.265 deliverables.</p>
+
+  <div class="hrow mt-56">
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:418px"><img src="/assets/apps/flip/add-timecode.webp" width="400" height="323" alt="Flip's Add Timecode Track dialog: the file has no timecode track, so a new file with _tc added to its name is made with no re-encoding, or _tc-2 if that name is taken; timecode 01:00:00:00 and Create File with Timecode" loading="lazy" decoding="async"></button>
+      <h3>No timecode track? Add one.</h3>
+      <p class="copy">A MOV or MP4 without timecode gets a new copy with a timecode track, named <code>_tc</code>, beside the original. Changing an existing start timecode is written in place, in MOV, MP4 and MXF.</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/flip/chapters.webp" width="546" height="275" alt="Flip's Chapter Markers list: Cold Open, Act One, Act Two and End Credits at 15-second timecodes, with Cancel and Export with Chapters" loading="lazy" decoding="async"></button>
+      <h3>Chapter titles.</h3>
+      <p class="copy">Rename chapters and export a copy with them, named <code>_chapters</code>.</p>
+    </div>
+    <div class="card float full">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/flip/player-mark.webp" width="950" height="84" alt="Flip's player controls: the scrub bar with chapter ticks, play, Audio Stats, Mark, the time 00:00:23 of 00:01:00 and the volume" loading="lazy" decoding="async"></button>
+      <h3>Mark chapters as you watch.</h3>
+      <p class="copy">The player shows each chapter on the scrub bar. Mark adds one at the playhead. For H.264 and H.265 files.</p>
+    </div>
+    <div class="card float full">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/flip/audio-stats.webp" width="950" height="540" alt="Flip's player with Audio Stats on: track 1 Stereo Mix with audio present and its peak and average levels, track 2 Commentary silent, and track 3 5.1 Stems marked could not measure, with the reason" loading="lazy" decoding="async"></button>
+      <h3>Every channel, measured.</h3>
+      <p class="copy">Audio Stats reads every channel of every track: present or silent, with its peak and average level. A track Flip can't measure says why.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- h. Honest by design: what a write does to your files. H1, H6 and H7 are banners (.full);
+     the rest are side cards. Wording: the Flip brief § 1.6 with the 0.9.2 decisions. -->
+<section id="honest" class="sec"><div class="panel">
+  <div class="kicker">Honest by design</div>
+  <h2>Flip tells you before it writes.</h2>
+  <p class="lead">Flip never re-encodes and never touches the picture. Most fixes change only the file's metadata, in place, or, if you prefer, in a copy that leaves the original untouched. Anything that needs a rebuild goes to a new file beside the original, and Flip says so before and after.</p>
+
+  <div class="hrow mt-56">
+    <div class="card float full">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/flip/rebuild-banner.webp" width="1024" height="109" alt="Flip's banner after a save: adding a track name required rebuilding the file, so a complete copy with all the changes was saved alongside as SG104_TX_DNxHD_OP1a_Transcode_remuxed.mxf, with video and audio untouched and nothing re-encoded; Show in Finder and Open in Flip" loading="lazy" decoding="async"></button>
+      <h3>When it rebuilds, it says so.</h3>
+      <p class="copy">A new file always gets a name that says why: <code>_tc</code>, <code>_reordered</code>, <code>_chapters</code>, <code>_remuxed</code>. If that name is taken, Flip uses the next free one. It never replaces a file that's already there.</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:498px"><img src="/assets/apps/flip/write-copy.webp" width="480" height="317" alt="Flip's Settings: When writing metadata, with Change the original file (default) and Write to a copy, leaving the original untouched, chosen; copies are saved beside the original as Name_flip.mov" loading="lazy" decoding="async"></button>
+      <div class="kicker">Write to a copy</div>
+      <h3>The original, or a copy. Your choice.</h3>
+      <p class="copy">By default Flip writes the new metadata into the original file and keeps no backup. Turn on Write to a copy in Settings and each save goes to <code>Name_flip.mov</code> beside it, leaving the original untouched. On APFS drives the copy is instant.</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:438px"><img src="/assets/apps/flip/rebuild-preflight.webp" width="420" height="528" alt="Flip's Export with Track Order dialog on an MXF file: This rebuild cannot carry everything, because track 3's 6-channel declaration needs 781 bytes of header space and the rebuilt file has only 294, with Export Anyway" loading="lazy" decoding="async"></button>
+      <h3>What a rebuild can't carry, before it runs.</h3>
+      <p class="copy">If a rebuilt MXF has no room for a declaration or a name, Flip says which track and by how many bytes, and you decide.</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:377px"><img src="/assets/apps/flip/timecode-refused.webp" width="359" height="181" alt="Flip's Start Timecode section locked at 14:22:20:12, with the reason: this file's timecode comes from its source tape, which other media files share, so change it in your editing system" loading="lazy" decoding="async"></button>
+      <h3>Refusals, with the reason.</h3>
+      <p class="copy">Avid source-tape media shares its timecode with every clip from that tape, so Flip won't change it in one file. It tells you where to change it instead.</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:369px"><img src="/assets/apps/flip/file-date.webp" width="351" height="187" alt="Flip's File Date section: the file's date, a typed date and time, Set to Now, and Preserve original date on write unchecked" loading="lazy" decoding="async"></button>
+      <h3>The file's date stays.</h3>
+      <p class="copy">Edits keep the file's modification date unless you choose another: uncheck Preserve original date on write and type the date you want.</p>
+    </div>
+    <div class="card float full">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/flip/repair-banner.webp" width="1024" height="71" alt="Flip's notice that a file looks damaged by an earlier edit, with Write a Repaired Copy: the file will not be changed, and repairing needs no license and uses no trial write" loading="lazy" decoding="async"></button>
+      <h3>Repairs are free.</h3>
+      <p class="copy">Flip 0.7.6 and earlier could break a fast start file's index. Flip spots it when the file opens and offers Write a Repaired Copy, beside the original. It needs no license and uses no trial write.</p>
+    </div>
+    <div class="card float full">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/flip/apple-warning.webp" width="940" height="53" alt="Flip's notice that some Apple-based apps, such as QuickTime Player, may not show this file's picture, because the file gives the wrong size for its video description" loading="lazy" decoding="async"></button>
+      <h3>A warning before QuickTime Player surprises you.</h3>
+      <p class="copy">When a file's video description has the wrong size, some Apple-based apps won't show its picture. Flip tells you when it opens the file. The picture is still there, and Flip doesn't change the file.</p>
+    </div>
+  </div>
+  <p class="small narrow mt-40">Your media never leaves your machine.</p>
+</div></section>
+
+<!-- i. FAQ: the template's FAQ pattern. Answers: the Flip brief § 2i, with platforms and
+     Intel in one answer and the internet question from § 4 in its place. -->
+<section id="faq" class="sec"><div class="panel">
+  <div class="kicker">FAQ</div>
+  <h2>Questions, answered.</h2>
+
+  <div class="faq">
+    <details class="faq-q">
+      <summary>Which files does Flip work with?</summary>
+      <div class="faq-a"><p>MOV, MP4 and MXF, whatever the codec: ProRes, DNxHD and DNxHR, H.264 and HEVC among them. Color tags, track names, languages, timecode, channel layouts and track order work in all three. HDR10 metadata, adding a timecode track and chapters are for MOV and MP4, and the player is for H.264 and H.265 files. Fragmented MP4 isn't supported.</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>Does Flip re-encode my video?</summary>
+      <div class="faq-a"><p>No. Picture and sound are never re-encoded or changed. Most edits rewrite only the metadata inside the file. Reordering tracks, adding a timecode track, exporting chapters and some MXF edits make a new file with FFmpeg's stream copy, so the picture and sound in it are identical to the original's.</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>Does Flip change my original file?</summary>
+      <div class="faq-a"><p>By default, most edits do: Flip writes the new metadata into the file itself, keeps its modification date, and keeps no backup copy. If you'd rather keep the original, turn on Write to a copy in Settings: Flip copies the file to Name_flip beside it and writes the copy, which on APFS drives is instant and takes no extra space. Edits that need a rebuild always make a new file beside the original, and never replace a file that's already there.</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>How well does Flip handle MXF?</summary>
+      <div class="faq-a"><p>Flip edits MXF in place when the header has room: track names, languages, SMPTE MCA channel labels for 5.1 and 7.1, timecode, and the color tags it has verified MXF labels for. When there's no room, it writes a new <code>_remuxed</code> file that carries every change, and before a track reorder it lists anything the rebuilt file can't carry. HDR10 metadata is MOV and MP4 only.</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>Will it run on my Mac or my Windows PC?</summary>
+      <div class="faq-a"><p>Yes: a Mac with Apple Silicon on macOS 13 or later, or a PC with Windows 11 (64-bit). There's no Intel Mac version. Every feature works on both. To play HEVC (H.265) files in Flip's player on Windows, install Microsoft's HEVC Video Extensions from the Microsoft Store; Flip links to it.</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>Do I need an internet connection to use it?</summary>
+      <div class="faq-a"><p>No. Activating a license works offline too: the key is checked on your machine, and the machine is registered the next time Flip reaches the server. After that, the license is checked at most once a week, and Flip never locks because it couldn't reach the server. Your media never leaves your machine: Flip contacts Graviton's servers only to check your license and for updates, and sends no usage data.</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>How does the free trial work?</summary>
+      <div class="faq-a"><p>You get 10 metadata writes, and the whole app works in the trial. Each save or export is one write, however many changes it carries, and adding a timecode track is a write of its own. In a folder batch, each file written is one write, and a batch bigger than the writes you have left doesn't start. Repairing a file damaged by an earlier version is always free.</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>How many computers can I install it on, and can I move my license to a new one?</summary>
+      <div class="faq-a"><p>Buy once, use on up to 4 machines. To move a license to another machine when all 4 are in use, contact <a href="mailto:support@graviton.tools">support@graviton.tools</a>.</p></div>
+    </details>
+  </div>
+</div></section>
+
+<!-- j. Closing CTA. The side card mirrors the homepage panel: Buy (cart.js, SALES_LIVE and
+     buyable), the trial form (trial.js, downloadable), or Coming soon / Notify me when
+     neither. With both, Buy sits above the form. -->
+<section id="get" class="closing">
+  <div class="two closing-in">
+    <div>
+      <h2>Fix the metadata. <span class="grad">Not the master.</span></h2>
+      <p class="closing-lead">Try it free with 10 metadata writes.</p>
+      <div class="closing-cta"><a href="#top" class="btn btn-lg btn-line">Back to top</a></div>
+    </div>
+    <div class="side-card">
+      <div class="side-k">Flip · Mac &amp; Windows · Perpetual</div>
+      <div class="side-price"><span data-catalog-price="flip">$99</span></div>
+      <p class="side-d">Buy once, use on up to 4 machines.</p>
+      <button type="button" class="btn btn-lg btn-red" data-sales-buy="flip" hidden>Buy — <span data-catalog-price="flip">$99</span></button>
+      <div class="side-block" data-trial-show="flip" hidden>
+        <p class="side-note">Try it free: 10 metadata writes.</p>
+        <form class="dl-form" data-trial="flip" hidden></form>
+      </div>
+      <div class="side-block" data-soon="flip">
+        <span class="soon">Coming soon</span>
+        <a href="/#waitlist" class="btn btn-md btn-red">Notify me</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer: one source, assets/site-chrome.js. The noscript links keep the legal pages
+     reachable without JavaScript. -->
+<script src="/assets/site-chrome.js" data-part="footer"></script>
+<noscript><p style="max-width:1140px;margin:0 auto;padding:24px 28px;font:12px/1.6 'IBM Plex Mono',monospace;color:#9b9896"><a href="/">graviton.tools</a> · <a href="/pricing">Pricing</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="/refund">Refund Policy</a> · <a href="mailto:support@graviton.tools">support@graviton.tools</a></p></noscript>
+
+<dialog id="lightbox" class="lightbox" aria-label="Screenshot">
+  <img alt="">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+</dialog>
+
+<script type="module" src="/assets/cart.js"></script>
+<script type="module" src="/assets/trial.js"></script>
+</body>
+</html>
