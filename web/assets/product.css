@@ -97,20 +97,35 @@ h4{margin:0 0 8px;font-family:var(--display);font-weight:600;font-size:17px}
 .card{background:#121214;border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:18px}
 .float{transition:transform .25s ease}
 .float:hover{transform:translateY(-5px)}
-@media(prefers-reduced-motion:reduce){.float{transition:none}.float:hover{transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.float{transition:none}.float:hover{transform:none}html{scroll-behavior:auto}.faq-q summary::after{transition:none}}
 
 /* Alternating rows: one card per row, screenshot and text side by side. Odd rows put the
-   screenshot on the right, even rows on the left. Card order: screenshot, h3, p. */
+   screenshot on the right, even rows on the left. Card order: screenshot, [.kicker], h3, p.
+   A .full card (below) stacks instead and still counts for the alternation. */
 .hrow{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-.hrow>.card:not(.wide){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:44px;row-gap:0;align-items:center;padding:36px}
-.hrow>.card:not(.wide)>:first-child{grid-column:2;grid-row:1 / span 2;width:100%;max-width:540px;justify-self:center}
-.hrow>.card:not(.wide)>h3{grid-column:1;grid-row:1;align-self:end;margin-bottom:10px}
-.hrow>.card:not(.wide)>p{grid-column:1;grid-row:2;align-self:start}
-.hrow>.card:not(.wide):nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
-.hrow>.card:not(.wide):nth-child(even)>:first-child{grid-column:1}
-.hrow>.card:not(.wide):nth-child(even)>h3,.hrow>.card:not(.wide):nth-child(even)>p{grid-column:2}
-.hrow.narrow-shots>.card:not(.wide)>:first-child{max-width:465px}
+.hrow>.card:not(.wide,.full){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:44px;row-gap:0;align-items:center;padding:36px}
+.hrow>.card:not(.wide,.full)>:first-child{grid-column:2;grid-row:1 / span 2;width:100%;max-width:540px;justify-self:center}
+.hrow>.card:not(.wide,.full)>h3{grid-column:1;grid-row:1;align-self:end;margin-bottom:10px}
+.hrow>.card:not(.wide,.full)>p{grid-column:1;grid-row:2;align-self:start}
+.hrow>.card:not(.wide,.full):nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.hrow>.card:not(.wide,.full):nth-child(even)>:first-child{grid-column:1}
+.hrow>.card:not(.wide,.full):nth-child(even)>h3,.hrow>.card:not(.wide,.full):nth-child(even)>p{grid-column:2}
+.hrow.narrow-shots>.card:not(.wide,.full)>:first-child{max-width:465px}
+/* Optional eyebrow on a row: a .kicker between the screenshot and the h3. The text block
+   (eyebrow, h3, p) is then centred beside the screenshot as one. */
+.hrow>.card:not(.wide,.full):has(>.kicker){grid-template-rows:1fr auto auto auto 1fr}
+.hrow>.card:not(.wide,.full):has(>.kicker)>:first-child{grid-row:1 / -1}
+.hrow>.card:not(.wide,.full)>.kicker{grid-column:1;grid-row:2;margin-bottom:10px}
+.hrow>.card:not(.wide,.full):nth-child(even)>.kicker{grid-column:2}
+.hrow>.card:not(.wide,.full):has(>.kicker)>h3{grid-row:3;align-self:auto}
+.hrow>.card:not(.wide,.full):has(>.kicker)>p{grid-row:4;align-self:auto}
 .card.wide{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:36px;align-items:center}
+/* Wide UI crops (wider than 2:1): .card.full puts the screenshot across the whole card,
+   then the text below it, so the app's UI text is legible without the lightbox. */
+.hrow>.card.full{gap:0;padding:36px}
+.hrow>.card.full>:first-child{margin-bottom:28px}
+.hrow>.card.full>.kicker{margin-bottom:10px}
+.hrow>.card.full>p{max-width:64ch}
 
 /* Two screenshots, one overlapping the other. Per page, on the elements:
    style="--w:72%" (each shot's width) and style="--pad:110px" (room below the base shot) */
@@ -149,6 +164,27 @@ h4{margin:0 0 8px;font-family:var(--display);font-weight:600;font-size:17px}
 .yes{color:#ff5a3c;font-weight:700}
 .no{color:#5d5a57}
 
+/* ── FAQ: question and answer pairs, each a native <details> ─────────── */
+/* Keyboard and screen readers get the open/closed state from the browser. The question is
+   the <summary> text only: no heading inside it (a summary is a button to assistive tech). */
+.faq{margin-top:48px;border-top:1px solid var(--line2)}
+.faq-q{border-bottom:1px solid var(--line2)}
+.faq-q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:22px 0;font-family:var(--display);font-weight:600;font-size:19px;line-height:1.35;letter-spacing:-.005em;color:var(--text)}
+.faq-q summary::-webkit-details-marker{display:none}
+.faq-q summary::after{content:"+";content:"+"/"";flex:0 0 auto;font-family:var(--mono);font-size:20px;line-height:1;color:#ff5a3c;transition:transform .2s ease}
+.faq-q[open] summary::after{transform:rotate(45deg)}
+.faq-q summary:hover{color:#fff}
+.faq-q summary:focus-visible{outline:2px solid #ff5a3c;outline-offset:2px;border-radius:4px}
+.faq-a{padding:6px 0 26px}
+.faq-a p{max-width:68ch;color:#a9a6a3;font-size:15px;line-height:1.65}
+.faq-a>*+*{margin-top:12px}
+
+/* Inline code and command examples (token patterns, command lines) */
+code,pre{font-family:var(--mono)}
+code{font-size:.9em;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+pre{overflow-x:auto;background:#0b0b0c;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13px;line-height:1.6;color:var(--body)}
+pre code{font-size:inherit;background:none;border:0;padding:0;color:inherit}
+
 /* ── Closing call to action, with the side card (Buy, trial form, or Notify me) ── */
 .closing{max-width:1140px;margin:0 auto;padding:72px 28px 80px}
 .closing-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px;background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:44px}
@@ -175,7 +211,12 @@ h4{margin:0 0 8px;font-family:var(--display);font-weight:600;font-size:17px}
   .two{grid-template-columns:minmax(0,1fr) !important}
   .pbar-links{display:none !important}
   .panel{padding:32px 22px !important}
-  .hrow>.card:not(.wide){display:flex !important;flex-direction:column;padding:28px}
+  .hrow>.card:not(.wide,.full){display:flex !important;flex-direction:column;padding:28px}
+  .hrow>.card:not(.wide,.full)>:not(:first-child){align-self:stretch !important}
+  .hrow>.card.full{padding:28px}
+  .hrow>.card.full>:first-child{margin-bottom:18px}
+  .hrow>.card>.kicker{margin-bottom:-10px}
+  .faq-q summary{font-size:17px;padding:18px 0}
   .card.wide{grid-template-columns:minmax(0,1fr)}
   .closing-in{padding:28px 22px}
   .lb-close{top:8px;right:8px}
