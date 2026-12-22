@@ -155,7 +155,9 @@ Layout rules:
 
 - Body max-width is **1140px**.
 - **Never more than two screenshots side by side.** `.g-2` holds at most two; `.g-3` is
-  for text only. An overlap `.stack` counts as two.
+  for text only. An overlap `.stack` counts as two. Under 860px every `.stack` un-stacks:
+  each shot full card width, the back image first and then the inset, with a small gap
+  and no overlap (`product.css`). Put the back image first in the markup.
 - Screenshot and text rows **alternate sides**.
 - Everything collapses to **one column under 860px**. **Test at 390px**, with no
   horizontal scroll on the page.

@@ -127,7 +127,7 @@ h4{margin:0 0 8px;font-family:var(--display);font-weight:600;font-size:17px}
 .hrow>.card.full>.kicker{margin-bottom:10px}
 .hrow>.card.full>p{max-width:64ch}
 
-/* Two screenshots, one overlapping the other. Per page, on the elements:
+/* Two screenshots, one overlapping the other (desktop only: under 860px they un-stack). Per page, on the elements:
    style="--w:72%" (each shot's width) and style="--pad:110px" (room below the base shot) */
 .stack{position:relative;padding-bottom:var(--pad,0)}
 .stack>.float{width:var(--w,70%)}
@@ -218,6 +218,9 @@ pre code{font-size:inherit;background:none;border:0;padding:0;color:inherit}
   .hrow>.card>.kicker{margin-bottom:-10px}
   .faq-q summary{font-size:17px;padding:18px 0}
   .card.wide{grid-template-columns:minmax(0,1fr)}
+  /* Un-stack: each shot full width, back image first, then the inset; no overlap. */
+  .stack{display:flex;flex-direction:column;gap:14px;padding-bottom:0}
+  .stack>.float,.stack>.inset{position:static;width:100%;margin-left:0}
   .closing-in{padding:28px 22px}
   .lb-close{top:8px;right:8px}
 }
