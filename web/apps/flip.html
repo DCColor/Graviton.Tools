@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!--
   Flip's product page, from web/_template/product.html. Rules: docs/product-page-template.md.
-  Copy and screenshots: docs/website-brief.md in the Flip repo (2026-12-22), with the Flip
-  0.9.2 decisions: write to a copy is optional and off by default, so in-place edits change
+  Copy and screenshots: docs/website-brief.md in the Flip repo (2026-12-22), for Flip 0.9.3,
+  with the 0.9.2 decisions: write to a copy is optional and off by default, so in-place edits change
   the original; rebuilds never replace a file. Say "your media never leaves your machine".
   Unlaunched: noindex, linked from nowhere, /flip still 302s to /.
 -->
@@ -86,10 +86,10 @@
 
   <div class="hrow mt-56">
     <div class="card float">
-      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:378px"><img src="/assets/apps/flip/color-panel-mxf.webp" width="360" height="662" alt="Flip's color panel on an MXF file: DCI P3 dimmed with the note that it is not available on MXF, three dropdowns at 1 ITU-R BT.709, and the HDR10 section marked MOV/MP4 only" loading="lazy" decoding="async"></button>
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:378px"><img src="/assets/apps/flip/color-panel-mxf.webp" width="360" height="626" alt="Flip's color panel on an MXF file reading 1·1·1, clean: every Tag As preset available, DCI P3 included, the three dropdowns at 1 ITU-R BT.709, and the HDR10 section below, marked MOV/MP4 only" loading="lazy" decoding="async"></button>
       <div class="kicker">MXF</div>
-      <h3>On MXF, only what MXF can say.</h3>
-      <p class="copy">Flip writes the color values it has verified MXF labels for, and shows the rest as not available rather than writing a guess. HDR10 metadata is for MOV and MP4, and the panel says so.</p>
+      <h3>The same presets on MXF.</h3>
+      <p class="copy">On MXF, Flip writes each color value with its registered SMPTE label, and every Tag As preset works there, DCI P3 included.</p>
     </div>
   </div>
 </div></section>
@@ -130,10 +130,10 @@
       <p class="copy">Label, language and layout per track, and each channel's role: L, R, C, LFE, Ls, Rs. Pick 5.1 SMPTE or 5.1 Film, 7.1 or stereo, and Flip writes the declaration into the track.</p>
     </div>
     <div class="card float full">
-      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:697px"><img src="/assets/apps/flip/channel-layout-mxf.webp" width="679" height="171" alt="Flip's Audio Tracks panel on an MXF file: the note to choose a layout from the list, and a six-channel and a two-channel track, both Undeclared, with every channel N/S" loading="lazy" decoding="async"></button>
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:697px"><img src="/assets/apps/flip/mca-labels-mxf.webp" width="679" height="171" alt="Flip's Audio Tracks panel on an MXF file after writing, reread from the file: track 1, 5.1 Mix in English, 5.1 SMPTE with MCA labels L, R, C, LFE, Ls and Rs, and track 2, Stereo Mix in English, Stereo with L and R" loading="lazy" decoding="async"></button>
       <div class="kicker">MXF</div>
       <h3>MCA labels in MXF.</h3>
-      <p class="copy">An undeclared MXF track gets SMPTE MCA labels from the layout you pick. If the header has no room, Flip writes a new file beside the original, with the declaration in it.</p>
+      <p class="copy">Pick a layout for each track and Flip writes the SMPTE MCA labels into the file's header, in place. If the header has no room, it declares nothing and tells you how many bytes it needs.</p>
     </div>
     <div class="card float full">
       <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/flip/audio-presets.webp" width="999" height="172" alt="Flip's Audio Presets menu open with the preset Print Master 2× 5.1 and Save current as preset, above the notice that audio track 2's layout was not applied because the preset's layout is for 6 channels and the track has 2" loading="lazy" decoding="async"></button>
@@ -293,7 +293,7 @@
     </details>
     <details class="faq-q">
       <summary>How well does Flip handle MXF?</summary>
-      <div class="faq-a"><p>Flip edits MXF in place when the header has room: track names, languages, SMPTE MCA channel labels for 5.1 and 7.1, timecode, and the color tags it has verified MXF labels for. When there's no room, it writes a new <code>_remuxed</code> file that carries every change, and before a track reorder it lists anything the rebuilt file can't carry. HDR10 metadata is MOV and MP4 only.</p></div>
+      <div class="faq-a"><p>Flip writes track names, languages and color tags (every Tag As preset, DCI P3 included) in place when the header has room, and otherwise writes a new <code>_remuxed</code> file that carries every change. Timecode and SMPTE MCA channel labels for 5.1 and 7.1 are always written in place; if the labels don't fit, Flip declares nothing and tells you how many bytes it needs. Before a track reorder, it lists anything the rebuilt file can't carry. HDR10 metadata is MOV and MP4 only.</p></div>
     </details>
     <details class="faq-q">
       <summary>Will it run on my Mac or my Windows PC?</summary>
