@@ -65,6 +65,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #ff5a3c;outline-offset:3p
 .lead{margin:0;max-width:58ch;color:#a9a6a3;font-size:17px;line-height:1.7}
 h3{margin:0 0 10px;font-family:var(--display);font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.01em}
 h4{margin:0 0 8px;font-family:var(--display);font-weight:600;font-size:17px}
+/* Headings never break inside a word: no automatic hyphenation, and lines balanced. A
+   hyphenated compound in a heading uses a non-breaking hyphen (U+2011), e.g. re‑export. */
+h1,h2,h3,h4{hyphens:manual;text-wrap:balance}
 .copy{margin:0;color:#a9a6a3;font-size:15px;line-height:1.65}
 .small{margin:0;color:var(--dim);font-size:14.5px;line-height:1.6}
 .narrow{max-width:60ch}

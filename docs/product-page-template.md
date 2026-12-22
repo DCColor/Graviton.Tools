@@ -202,6 +202,10 @@ Layout rules:
   leaves your machine", never "nothing leaves your machine". Where an app sends anything
   (Index's optional Claude drafting, for example), say so as the panel does.
 - No em-dash-heavy marketing voice; match the homepage panels.
+- **No word splits across lines in a heading.** `product.css` gives h1–h4
+  `hyphens: manual` and `text-wrap: balance`. A hyphenated compound in a heading uses a
+  non-breaking hyphen (U+2011, `&#8209;` or the character itself), e.g. "re‑export", so
+  it can't break at the hyphen. Body copy keeps ordinary hyphens.
 
 ## FAQ
 
