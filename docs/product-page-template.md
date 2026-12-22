@@ -28,15 +28,16 @@ here, decide whether Scope should get the same change, and make it there separat
   releases.graviton.tools slug.
 - **Index is the exception.** Cloudflare Pages treats a file or folder named `index` as a
   folder's index page and sends `/apps/index` to `/apps/`. Its file is
-  `web/apps/index-app.html`, served at `/apps/index` by a rewrite. Add these two lines to
-  `web/_redirects` when the file is created (they're already there, commented out):
+  `web/apps/index-app.html`, served at `/apps/index` by this rewrite in `web/_redirects`:
 
   ```
   /apps/index   /apps/index-app  200
-  /apps/index/  /apps/index      301
   ```
 
-  Its canonical URL is still `https://graviton.tools/apps/index`.
+  Its canonical URL is still `https://graviton.tools/apps/index`. **`/apps/index/` (with
+  the slash) is a 404, and that's accepted.** Pages' own "index" handling runs before
+  `_redirects` and sends it to `/apps/`, which has no page, so a `/apps/index/` rule never
+  fires. Don't add one, and link only the form without the slash.
 - **Short alias:** `/<slug>` and `/<slug>/` 301 to `/apps/<slug>`, added at launch (below).
   Never for `index`: `/index` is the homepage (Pages sends it to `/`).
 - **Shipped short links.** The Catch extension's footer (`/manifold`, `/flip`, `/gradeshare`,

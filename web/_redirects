@@ -29,6 +29,7 @@
 /support  /  302
 
 # Index's page is web/apps/index-app.html: Pages would send /apps/index to /apps/ (it
-# treats "index" as the folder's index page). Add these two lines when that file exists:
-#   /apps/index   /apps/index-app  200
-#   /apps/index/  /apps/index      301
+# treats "index" as the folder's index page). Never add an /index alias: /index is the homepage.
+# No /apps/index/ rule: Pages' own "index" handling runs first and sends it to /apps/,
+# a 404. Accepted (docs/product-page-template.md § URLs).
+/apps/index   /apps/index-app  200
