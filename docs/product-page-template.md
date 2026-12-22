@@ -138,7 +138,12 @@ Only these patterns, each in the template once with comments:
    of folders, a menu strip, an editor panel), or any shot whose UI text is unreadable at
    1280, goes in a `card float full`, which puts it across the whole card with the text
    below. Side by side it renders at about 490–534px and the app's text can't be read
-   without the lightbox. Check at 1280 that it can. Below the screenshot, a full card may
+   without the lightbox. Check at 1280 that it can.
+   **Crop width for a full card:** at 1280 a full card shows its image 862px wide. To read
+   at 90% or more of its 1x size, a crop must be at most **1916px wide at 2x (958px at
+   1x)**. Tighten wider crops. The one exception is a text-only banner whose sentences or
+   button span the whole capture, so no narrower crop keeps them whole: it may go down to
+   about 84% (a 2048px capture). Below the screenshot, a full card may
    lay its text out in a `.two` row (tiles beside ticks, say); it is one column under 860px.
 6. Feature tiles (`.tiles`) and the accent list (`.tile-col`), each beside a screenshot.
 7. Comparison table (`.t`, highlighted column `.hl`). It scrolls inside its frame on phones.
