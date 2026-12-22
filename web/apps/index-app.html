@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<!--
+  Index's product page, from web/_template/product.html. Rules: docs/product-page-template.md.
+  Copy and screenshots: docs/website-brief.md in the Index repo (2026-12-21).
+  The file is index-app.html because Pages treats "index" as a folder's index page; it is
+  served at /apps/index by a rewrite in web/_redirects. There is never an /index alias.
+  Unlaunched: noindex, linked from nowhere.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Until the app launches: keep noindex. Launch checklist: docs/product-page-template.md -->
+<meta name="robots" content="noindex">
+<title>Index — Hand off the drive. Not the explanation. · Graviton Tools</title>
+<meta name="description" content="Index scans a drive or folder of media, reads what every file declares, and writes the document: an intake record of what arrived, or a branded delivery report for what you send. Mac and Windows.">
+<link rel="canonical" href="https://graviton.tools/apps/index">
+<meta property="og:site_name" content="Graviton Tools">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://graviton.tools/apps/index">
+<meta property="og:title" content="Index — Hand off the drive. Not the explanation.">
+<meta property="og:description" content="Index scans a drive or folder of media, reads what every file declares, and writes the document: an intake record of what arrived, or a branded delivery report for what you send. Mac and Windows.">
+<meta property="og:image" content="https://graviton.tools/assets/indexicon_128x128.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/product.css">
+<script src="/assets/lightbox.js" defer></script>
+</head>
+<body>
+
+<!-- Global nav: one source, assets/site-chrome.js. Not sticky here: the product bar sticks. -->
+<script src="/assets/site-chrome.js" data-part="nav" data-sticky="false"></script>
+
+<!-- Product sub-nav. Paid desktop app: Buy (cart.js: SALES_LIVE and buyable), Free trial
+     (trial.js: downloadable), Notify me (hidden once either is available).
+     Five links at most: Branding (#brand) is reached by scrolling. -->
+<div class="pbar"><div class="pbar-in">
+  <a href="#top" class="pbar-home"><img src="/assets/indexicon_128x128.png" alt="" width="26" height="26"><span>Index</span></a>
+  <nav class="pbar-links" aria-label="Index"><a href="#jobs">Two jobs</a><a href="#reads">Files</a><a href="#packages">DCP &amp; IMF</a><a href="#claude">Claude</a><a href="#faq">FAQ</a></nav>
+  <div class="pbar-cta">
+    <a href="#get" class="btn btn-line" data-trial-show="index" hidden>Free trial</a>
+    <button type="button" class="btn btn-red" data-sales-buy="index" hidden>Buy</button>
+    <a href="/#waitlist" class="btn btn-red" data-soon="index">Notify me</a>
+  </div>
+</div></div>
+
+<main>
+<!-- Hero (H1): the only full-window capture on the page. -->
+<header id="top" class="hero">
+  <div class="wrap hero-copy">
+    <div class="eye"><span class="dot">●</span>&nbsp; Media inventory and delivery reports · Mac &amp; Windows</div>
+    <h1>Hand off the drive. <span class="grad">Not the explanation.</span></h1>
+    <p class="hero-lead">A drive lands on your desk and nobody's written down what's on it. Or you ship a delivery and spend twenty minutes describing every file in an email that the client skims once and loses. Index reads the files and writes the document for you, for what arrives and for what you send.</p>
+    <div class="hero-cta">
+      <a href="#get" class="btn btn-lg btn-red" data-trial-show="index" hidden>Download free trial</a>
+      <button type="button" class="btn btn-lg btn-red" data-sales-buy="index" hidden>Buy — <span data-catalog-price="index">$29</span></button>
+      <a href="/#waitlist" class="btn btn-lg btn-red" data-soon="index">Notify me</a>
+      <a href="#jobs" class="btn btn-lg btn-line">See how it works</a>
+    </div>
+    <p class="hero-note">Free 7-day trial, full access. Buy once, use on up to 4 machines.</p>
+  </div>
+  <div class="wrap hero-shot"><button type="button" class="glass shot hero-glass" aria-haspopup="dialog"><img src="/assets/apps/index/report-overview.webp" width="1400" height="1300" alt="Index's Report tab: the Deliverable form on the left with the project name Zephyrine Meadow and its introduction, and the first page of the Deliverable Inventory PDF on the right, with the Larkspur Color logo, Project Notes and the Theatrical Masters and ProRes Masters sections" fetchpriority="high" decoding="async"></button></div>
+</header>
+
+<!-- b. Two jobs, one app: the B1 + B2 stack (Intake Record behind, the PDF inset) with both
+     texts below it, then B3, then the B4 + B5 stack (Finder behind, Explorer inset). -->
+<section id="jobs" class="sec"><div class="panel">
+  <div class="kicker">Two jobs</div>
+  <h2>What arrives, and what you send.</h2>
+  <p class="lead">Scan a drive when it comes in and you have a record of exactly what was on it. Scan your finished work and you have the document the client receives. Same scan, either document, as a PDF or a web page.</p>
+
+  <div class="hrow mt-56">
+    <div class="card float full">
+      <div class="stack" style="--pad:170px">
+        <div class="float" style="--w:58%"><button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/index/intake-record.webp" width="924" height="1078" alt="Page 1 of an Intake Record for Zephyrine Meadow: Custody with client, job reference and receiver, Media with drive model Larkspur Shuttle 8TB, serial, volume, capacity, free space and filesystem, a photo of the drive, and the Scan details with files recorded, total size, software and the truncation check" loading="lazy" decoding="async"></button></div>
+        <div class="float inset right" style="--w:38%"><button type="button" class="glass shot lift" aria-haspopup="dialog"><img src="/assets/apps/index/deliverable-pdf.webp" width="612" height="792" alt="Page 1 of a Deliverable Inventory PDF: the Larkspur Color logo, the title and project name, Project Notes and three sections of files" loading="lazy" decoding="async"></button></div>
+      </div>
+      <div class="two g-2" style="gap:40px;align-items:start">
+        <div>
+          <div class="kicker">Intake Record</div>
+          <h3>Know what arrived.</h3>
+          <p class="copy">On receipt, Index records the drive and every file on it: the volume, capacity, free space and filesystem, the drive model and serial where the drive reports them, and a photo of the enclosure if you add one. Custody details you type are kept apart from what Index measured.</p>
+        </div>
+        <div>
+          <div class="kicker">Deliverable Inventory</div>
+          <h3>Stop writing the delivery email.</h3>
+          <p class="copy">One scan becomes a formatted PDF a client can actually read, with your logo on it. Your headings, your descriptions, and only the folders you include.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/index/html-search.webp" width="672" height="600" alt="A Deliverable Inventory exported as a web page, searched for prores: 3 of 25 match, Expand All and Collapse All, and the ProRes Masters and Textless sections" loading="lazy" decoding="async"></button>
+      <div class="kicker">HTML export</div>
+      <h3>A PDF to attach, or a page to link.</h3>
+      <p class="copy">Export HTML writes one self-contained web page: search any filename or codec, fold folders away, and print it whole. It works offline, from the file alone.</p>
+    </div>
+    <div class="card float">
+      <div class="stack" style="--pad:120px">
+        <div class="float" style="--w:72%"><button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/index/finder-scan.webp" width="545" height="462" alt="Finder's right-click menu on the folder ZM_Dailies_2027-01-25, with Scan with Index highlighted at the bottom" loading="lazy" decoding="async"></button></div>
+        <div class="float inset right" style="--w:40%"><button type="button" class="glass shot lift" aria-haspopup="dialog"><img src="/assets/apps/index/explorer-scan.webp" width="390" height="567" alt="Windows 11 File Explorer's full right-click menu on the folder Outputs, with Scan with Index and Index's icon" loading="lazy" decoding="async"></button></div>
+      </div>
+      <div class="kicker">Right-click, or drop</div>
+      <h3>Start from the drive itself.</h3>
+      <p class="copy">Right-click a folder or a drive and choose Scan with Index: in Finder on a Mac, and in File Explorer on Windows (on Windows 11, under Show more options). Or drop folders on the Index window or its Dock icon. Several folders queue and scan one after another.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- c. It reads the files, not the filenames: C1 and C2 are wide crops, so both are .full,
+     cropped to show at 90% or more of their 1x size at 1280.
+     C2 carries the HDR10 and the untagged examples: one capture, so one row. -->
+<section id="reads" class="sec"><div class="panel">
+  <div class="kicker">What Index reads</div>
+  <h2>It reads the files, not the filenames.</h2>
+  <p class="lead">Codec, resolution, frame rate, color tags, HDR, audio layout, start timecode — what the file declares, not what its name claims. An untagged master gets reported as untagged, because on a delivery that's the finding.</p>
+
+  <div class="hrow mt-56">
+    <div class="card float full">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/index/results-table.webp" width="944" height="354" alt="Index's Table view with columns Codec, Resolution, Rate, Depth, Color, Audio, Start TC and Notes: ProRes 4444, DNxHD and ProRes 422 HQ in Rec.709 with start timecodes, two DCP rows and an IMF row of 6 files each with dashes elsewhere, and an HEVC master in Rec.2020 PQ marked no timecode" loading="lazy" decoding="async"></button>
+      <h3>Every file, in one table.</h3>
+      <p class="copy">Codec and profile, frame size, rate, bit depth, color, audio layout and start timecode, a column each. A dash where the file declares nothing, and <em>no timecode</em> where a picture file has none.</p>
+      <ul class="ticks">
+        <li><span class="ck">✓</span><span><strong>Rec.2020 PQ</strong> in the Color column.</span></li>
+        <li><span class="ck">✓</span><span><strong>no timecode</strong> flagged in amber.</span></li>
+        <li><span class="ck">✓</span><span><strong>DCP and IMF</strong> as one row each.</span></li>
+      </ul>
+    </div>
+    <div class="card float full">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/index/file-lines.webp" width="940" height="372" alt="Index's Tree view: H.265 Web Masters open with the HD master in Rec.709 and the UHD master in Rec.2020 PQ, HDR10 (MaxCLL 1,000), and Social Cutdowns open with both cutdowns marked no color tags and no timecode" loading="lazy" decoding="async"></button>
+      <div class="kicker">Each file's line</div>
+      <h3>HDR10 when the file says so. Untagged when it says nothing.</h3>
+      <p class="copy">Under each file, one line: the picture, then the sound. The UHD web master declares PQ, BT.2020 and HDR10 mastering metadata, so its line says HDR10, with its MaxCLL. The vertical teaser is named REC709 but declares no color at all, so Index says <em>no color tags</em>. It doesn't guess.</p>
+      <ul class="ticks">
+        <li><span class="ck">✓</span><span><strong>HDR10 (MaxCLL 1,000)</strong> from the mastering-display and light-level metadata.</span></li>
+        <li><span class="ck">✓</span><span><strong>no color tags</strong> on both cutdowns.</span></li>
+        <li><span class="ck">✓</span><span><strong>no timecode</strong> beside it.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- d. DCP and IMF as one deliverable: D1 is a 2.4:1 crop (.full, capped at its 1x width), D2 at its own size. -->
+<section id="packages" class="sec"><div class="panel">
+  <div class="kicker">Packages</div>
+  <h2>A DCP or an IMF is one deliverable.</h2>
+  <p class="lead">Not forty loose MXF and XML files. Index recognizes a package from the files that define it and lists it as one row, marked DCP or IMF. Click it to see what's inside.</p>
+
+  <div class="hrow mt-56">
+    <div class="card float full">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:660px"><img src="/assets/apps/index/dcp-rows.webp" width="660" height="278" alt="Index's Tree view of Theatrical Masters: two DCPs, each one row badged DCP with 6 files, above a zip of DCP logs and the feature's DCP validation report" loading="lazy" decoding="async"></button>
+      <h3>One row per package.</h3>
+      <p class="copy">Two DCPs, each one row of six files, beside the validation report and the mastering logs that travel with them.</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:425px"><img src="/assets/apps/index/appendix.webp" width="425" height="373" alt="Index's Appendix options: Format reference, My naming convention, DCP naming for 2 DCP packages and IMF naming for 1 IMF package, all ticked" loading="lazy" decoding="async"></button>
+      <div class="kicker">Appendix</div>
+      <h3>The naming guide, when the delivery needs it.</h3>
+      <p class="copy">When a delivery has a DCP or an IMF, the Deliverable offers a reference page explaining that naming convention, beside a format reference and your own file naming convention.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- e. Your report, your brand: three alternating rows. No fonts: Index has no font setting. -->
+<section id="brand" class="sec"><div class="panel">
+  <div class="kicker">Branding</div>
+  <h2>Your report. Your name on it.</h2>
+  <p class="lead">Your company name and logo head every report, in a light or dark palette, with the columns this delivery needs and nothing else.</p>
+
+  <div class="hrow mt-56">
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/index/branding.webp" width="912" height="815" alt="Index's Settings, Branding: Company name Larkspur Color, a logo for light reports and one for dark reports, and the default report theme" loading="lazy" decoding="async"></button>
+      <h3>A logo for light pages and one for dark.</h3>
+      <p class="copy">A mark drawn for white paper often disappears on a dark page, so set both, or one and Index uses it for both. The company name goes in every footer.</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/index/report-dark.webp" width="923" height="778" alt="A Deliverable Inventory in Index's preview with the Dark theme: the Larkspur Color logo in white, Project Notes, and the DELIVERY_2027-02-08, Theatrical Masters and ProRes Masters sections on a dark page" loading="lazy" decoding="async"></button>
+      <h3>Light or Dark, per report.</h3>
+      <p class="copy">Pick a default in Settings and change any single report in its header. The PDF, the web page and the preview all follow it.</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:425px"><img src="/assets/apps/index/columns.webp" width="425" height="615" alt="Index's Table columns list, each column with the number of files that have data for it, and HDR offered for 1 file" loading="lazy" decoding="async"></button>
+      <h3>Only the columns that have something to say.</h3>
+      <p class="copy">Choose which details print: size, codec, resolution, frame rate, duration, audio, start timecode, color, HDR, created date. Index offers only the columns this delivery has data for, with a count of how many files would fill each.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- f. Your words, or Claude's: the F1 + F2 stack, then F3 (2.65:1, .full), then the
+     privacy line. -->
+<section id="claude" class="sec"><div class="panel">
+  <div class="kicker">Write with Claude</div>
+  <h2>Your words, or Claude's.</h2>
+  <p class="lead">Write the folder notes yourself, or have Claude draft them from what's actually in the folder — real codecs and filename patterns, not a generic paragraph.</p>
+
+  <div class="hrow mt-56">
+    <div class="card float">
+      <div class="stack" style="--pad:150px">
+        <div class="float" style="--w:74%"><button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/index/claude-field.webp" width="425" height="350" alt="The empty Description field for H.265 Web Masters in Index, with the Write with Claude button and the line listing what the draft is made from" loading="lazy" decoding="async"></button></div>
+        <div class="float inset right" style="--w:54%"><button type="button" class="glass shot lift" aria-haspopup="dialog"><img src="/assets/apps/index/claude-name-check.webp" width="460" height="565" alt="Index's banner saying the name ZM_Dailies_2027-01-25 goes to Anthropic with Write with Claude, the two fields that use it, Rename project name (1 of 2), Send as is, and Allow &amp; close" loading="lazy" decoding="async"></button></div>
+      </div>
+      <h3>You see what goes, before it goes.</h3>
+      <p class="copy">Under each field, Index lists what each request carries before you send it: the project name, the heading, up to 8 filenames, the file types and media specifications. Nothing is sent until you press the button. If a name Index took from the drive is about to go, it stops and asks first.</p>
+    </div>
+    <div class="card float full">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/index/claude-key.webp" width="912" height="344" alt="Index's Settings, Claude: optional drafting with your own Anthropic API key from console.anthropic.com, a separate account from a Claude.ai subscription, A key is configured, and Replace and Remove buttons" loading="lazy" decoding="async"></button>
+      <h3>Optional, and on your own account.</h3>
+      <p class="copy">Add your own Anthropic API key to turn it on; without one, the buttons don't appear. The key is encrypted with your computer's own secure storage (the Keychain on a Mac). Anthropic bills your API account directly, and requests go straight to Anthropic, not through Graviton.</p>
+    </div>
+  </div>
+  <p class="small narrow mt-40">Your media never leaves your machine. Write with Claude sends the facts listed above, never the files, the drive's serial, your Intake details or your logo.</p>
+</div></section>
+
+<!-- g. FAQ: the template's FAQ pattern. Answers: the Index brief § 2g, proofs in § 1. -->
+<section id="faq" class="sec"><div class="panel">
+  <div class="kicker">FAQ</div>
+  <h2>Questions, answered.</h2>
+
+  <div class="faq">
+    <details class="faq-q">
+      <summary>Which file types does Index read?</summary>
+      <div class="faq-a"><p>Every file on the drive is recorded: name, folder, size and dates. Media files are read in depth: MOV, MP4, MXF, MKV, AVI and MPEG transport streams; WAV, BWF, AIFF and the Dolby and DTS formats; DPX, EXR, TIFF, PNG and JPEG frames, grouped into one row per sequence; and subtitle files such as SRT and SCC. R3D and BRAW camera originals are listed as files, but their metadata isn't read.</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>Does it work the same on Windows?</summary>
+      <div class="faq-a"><p>Yes, on a PC with Windows 10 or 11 (64-bit), and on a Mac with Apple Silicon on macOS 13 or later. There's no Intel Mac version. The one difference in what Index reads: on Windows, PNG and EXR frames don't report their color tags.</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>What does Claude see, and what does it cost?</summary>
+      <div class="faq-a"><p>Only when you press Write with Claude: the project name, the section's heading and folder path, up to 8 filenames, the file types, a summary of the media specifications, and the file count and total size. Never the files themselves, the drive's serial, your Intake details or your logo. It uses your own Anthropic API key, a separate account from a Claude.ai subscription, and Anthropic bills it by use. Any usage is billed to your Anthropic account directly, and the requests don't pass through Graviton.</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>Do I need Claude to use Index?</summary>
+      <div class="faq-a"><p>No. Everything else works without it, and without an API key the buttons don't appear. The Intake Record has no prose to write, so it never uses Claude.</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>Do I need an internet connection?</summary>
+      <div class="faq-a"><p>No. Scanning and reports work offline, and the HTML export works offline from the file alone. Activating a license works offline too: the key is checked on your machine, and the machine is registered the next time Index starts online. Only Write with Claude needs a connection.</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>Does Index change anything on the drive?</summary>
+      <div class="faq-a"><p>No. Scanning only reads: Index never moves, renames or writes to anything on the drive it scans.</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>How does the free trial work, and what happens when it ends?</summary>
+      <div class="faq-a"><p>7 days, full access, from the first launch. After that, Index opens on the license screen and won't generate or export reports until you enter a key. Your scans stay where they are, ready when you buy.</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>How many computers can I install it on, and can I move my license to a new one?</summary>
+      <div class="faq-a"><p>Buy once, use on up to 4 machines. To move a license to another machine when all 4 are in use, contact <a href="mailto:support@graviton.tools">support@graviton.tools</a>.</p></div>
+    </details>
+  </div>
+</div></section>
+
+<!-- h. Closing CTA. The side card mirrors the homepage panel: Buy (cart.js, SALES_LIVE and
+     buyable), the trial form (trial.js, downloadable), or Coming soon / Notify me when
+     neither. With both, Buy sits above the form. -->
+<section id="get" class="closing">
+  <div class="two closing-in">
+    <div>
+      <h2>Hand off the drive. <span class="grad">Not the explanation.</span></h2>
+      <p class="closing-lead">Try it free for 7 days, with full access.</p>
+      <div class="closing-cta"><a href="#top" class="btn btn-lg btn-line">Back to top</a></div>
+    </div>
+    <div class="side-card">
+      <div class="side-k">Index · Mac &amp; Windows · Perpetual</div>
+      <div class="side-price"><span data-catalog-price="index">$29</span></div>
+      <p class="side-d">Buy once, use on up to 4 machines.</p>
+      <button type="button" class="btn btn-lg btn-red" data-sales-buy="index" hidden>Buy — <span data-catalog-price="index">$29</span></button>
+      <div class="side-block" data-trial-show="index" hidden>
+        <p class="side-note">Free 7-day trial, full access.</p>
+        <form class="dl-form" data-trial="index" hidden></form>
+      </div>
+      <div class="side-block" data-soon="index">
+        <span class="soon">Coming soon</span>
+        <a href="/#waitlist" class="btn btn-md btn-red">Notify me</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer: one source, assets/site-chrome.js. The noscript links keep the legal pages
+     reachable without JavaScript. -->
+<script src="/assets/site-chrome.js" data-part="footer"></script>
+<noscript><p style="max-width:1140px;margin:0 auto;padding:24px 28px;font:12px/1.6 'IBM Plex Mono',monospace;color:#9b9896"><a href="/">graviton.tools</a> · <a href="/pricing">Pricing</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="/refund">Refund Policy</a> · <a href="mailto:support@graviton.tools">support@graviton.tools</a></p></noscript>
+
+<dialog id="lightbox" class="lightbox" aria-label="Screenshot">
+  <img alt="">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+</dialog>
+
+<script type="module" src="/assets/cart.js"></script>
+<script type="module" src="/assets/trial.js"></script>
+</body>
+</html>
