@@ -19,8 +19,8 @@ Trials are gated inside the apps: no license key, and the license server is not 
 
 - **Validation:** email is trimmed and lowercased, the same as the license server's
   `normalizeEmail`, then checked for basic format and a maximum of 254 characters. The
-  product and platform must be in `CATALOG`, and the Turnstile token must
-  verify. Bad input gets a 400 page, a failed Turnstile check a 403. A missing secret,
+  product must be in `CATALOG` with `downloadable: true`, the platform must be one of
+  its platforms, and the Turnstile token must verify. Bad input gets a 400 page, a failed Turnstile check a 403. A missing secret,
   or siteverify being unreachable, gets a 503.
 - **Storage:** one row per download, so repeat downloads are counted. Columns: email,
   product, platform, marketing_opt_in, ref, created_at (UTC). No IP address and no user

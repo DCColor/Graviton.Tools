@@ -37,7 +37,8 @@ export async function onRequestPost(context) {
 
   const slug = String(form.get("product") || "");
   const product = Object.hasOwn(CATALOG, slug) ? CATALOG[slug] : null;
-  if (!product) {
+  // The form only shows for downloadable products; refuse direct posts for the rest.
+  if (!product || product.downloadable !== true) {
     return errorPage(400, "That product isn't available to download.");
   }
 
