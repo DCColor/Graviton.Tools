@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<!--
+  Scaffold's product page, from web/_template/product.html. Rules: docs/product-page-template.md.
+  Copy and screenshots: docs/website-brief.md in the Scaffold repo.
+  Unlaunched: noindex, linked from nowhere, /scaffold still 302s to /.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Until the app launches: keep noindex. Launch checklist: docs/product-page-template.md -->
+<meta name="robots" content="noindex">
+<title>Scaffold — Same folders. Every job. Every machine. · Graviton Tools</title>
+<meta name="description" content="Scaffold builds the same project folder structure every time, on disk and in DaVinci Resolve or Premiere Pro, from a template you set once. Mac and Windows.">
+<link rel="canonical" href="https://graviton.tools/apps/scaffold">
+<meta property="og:site_name" content="Graviton Tools">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://graviton.tools/apps/scaffold">
+<meta property="og:title" content="Scaffold — Same folders. Every job. Every machine.">
+<meta property="og:description" content="Scaffold builds the same project folder structure every time, on disk and in DaVinci Resolve or Premiere Pro, from a template you set once. Mac and Windows.">
+<meta property="og:image" content="https://graviton.tools/assets/scaffold_128x128.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/product.css">
+<script src="/assets/lightbox.js" defer></script>
+</head>
+<body>
+
+<!-- Global nav: one source, assets/site-chrome.js. Not sticky here: the product bar sticks. -->
+<script src="/assets/site-chrome.js" data-part="nav" data-sticky="false"></script>
+
+<!-- Product sub-nav. Paid desktop app: Buy (cart.js: SALES_LIVE and buyable), Free trial
+     (trial.js: downloadable), Notify me (hidden once either is available). -->
+<div class="pbar"><div class="pbar-in">
+  <a href="#top" class="pbar-home"><img src="/assets/scaffold_128x128.png" alt="" width="26" height="26"><span>Scaffold</span></a>
+  <nav class="pbar-links" aria-label="Scaffold"><a href="#build">Build</a><a href="#names">Names</a><a href="#nle">NLE</a><a href="#team">Team</a><a href="#automate">Automate</a></nav>
+  <div class="pbar-cta">
+    <a href="#get" class="btn btn-line" data-trial-show="scaffold" hidden>Free trial</a>
+    <button type="button" class="btn btn-red" data-sales-buy="scaffold" hidden>Buy</button>
+    <a href="/#waitlist" class="btn btn-red" data-soon="scaffold">Notify me</a>
+  </div>
+</div></div>
+
+<main>
+<!-- Hero: the only full-window capture on the page. -->
+<header id="top" class="hero">
+  <div class="wrap hero-copy">
+    <div class="eye"><span class="dot">●</span>&nbsp; Project folder templates · Mac &amp; Windows</div>
+    <h1>Same folders. Every job. <span class="grad">Every machine.</span></h1>
+    <p class="hero-lead">Every project starts the same way: make the folders, name them right, make them again in Resolve. Do it by hand and the structure drifts. Scaffold builds the same structure every time, on disk and in your NLE, from a template you set once.</p>
+    <div class="hero-cta">
+      <a href="#get" class="btn btn-lg btn-red" data-trial-show="scaffold" hidden>Download free trial</a>
+      <button type="button" class="btn btn-lg btn-red" data-sales-buy="scaffold" hidden>Buy — <span data-catalog-price="scaffold">$29</span></button>
+      <a href="/#waitlist" class="btn btn-lg btn-red" data-soon="scaffold">Notify me</a>
+      <a href="#build" class="btn btn-lg btn-line">See how it works</a>
+    </div>
+    <p class="hero-note">Free 7-day trial, full access. Buy once, use on up to 4 machines.</p>
+  </div>
+  <div class="wrap hero-shot"><button type="button" class="glass shot hero-glass" aria-haspopup="dialog"><img src="/assets/apps/scaffold/editor-overview.webp" width="1280" height="960" alt="Scaffold's template editor: two naming levels built from tokens with their values filled in, the resulting path Acme_2026_AB/Hero_30_v2_Tallowfen, the folder tree with disk and NLE marks, and the side panel with Save as Template, Copy Command Line, Location and Build" fetchpriority="high" decoding="async"></button></div>
+</header>
+
+<!-- Build: two alternating rows. -->
+<section id="build" class="sec"><div class="panel">
+  <div class="kicker">Templates</div>
+  <h2>Set it once. Build it forever.</h2>
+  <p class="lead">Design the structure, save it as a template, deploy it in a click.</p>
+
+  <div class="hrow narrow-shots mt-56">
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:464px"><img src="/assets/apps/scaffold/quick-build.webp" width="464" height="560" alt="Scaffold's Quick Build dialog for the Quillmere Series template: series, season and episode values, the folder name preview Quillmere/S01_E03, and the result Disk Built Quillmere/S01_E03 above the Build button" loading="lazy" decoding="async"></button>
+      <h3>Quick Build</h3>
+      <p class="copy">Pick a template, fill in the values, and Build. The folder name shows before anything is made.</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/scaffold/insert-chunk.webp" width="481" height="273" alt="Scaffold's folder tree right-click menu with Insert Chunk open on the Audio and Graphics chunks, and Save as Chunk" loading="lazy" decoding="async"></button>
+      <h3>Reusable chunks</h3>
+      <p class="copy">Build a sub-structure once (a camera-original tree, a deliverables set) and drop it into any template instead of rebuilding it.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- Names: ticks beside one screenshot. -->
+<section id="names" class="sec"><div class="panel">
+  <div class="kicker">Naming</div>
+  <h2>Names that match.</h2>
+  <p class="lead">Build naming patterns from tokens (client, project, date, version, your own), so every project reads the same way without anyone having to remember the convention.</p>
+
+  <div class="two g-5-6 mt-72">
+    <div>
+      <ul class="ticks">
+        <li><span class="ck">✓</span><span><strong>Levels</strong>: each one is a folder in the path.</span></li>
+        <li><span class="ck">✓</span><span><strong>Your own tokens</strong> beside the built-in ones.</span></li>
+        <li><span class="ck">✓</span><span><strong>Separators</strong>: underscore, dash, dot or space.</span></li>
+      </ul>
+    </div>
+    <div class="float"><button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/scaffold/naming-zone.webp" width="940" height="553" alt="Scaffold's naming editor: the root folder pattern, level 1 built from text and tokens, level 2 being typed, an empty level 3, the values, the separator choices and the Add Token list with custom tokens" loading="lazy" decoding="async"></button></div>
+  </div>
+</div></section>
+
+<!-- NLE: three alternating rows, then the requirements note. -->
+<section id="nle" class="sec"><div class="panel">
+  <div class="kicker">Resolve and Premiere</div>
+  <h2>Straight into Resolve and Premiere.</h2>
+  <p class="lead">Send the structure to your NLE's bins in the same click. Mark folders disk-only, NLE-only, or both.</p>
+
+  <div class="hrow mt-56">
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/scaffold/folder-tree.webp" width="940" height="710" alt="Scaffold's folder tree with a disk mark and an NLE mark on every folder: Edit, Selects and Stringouts are NLE only, Exports, Review and Final are disk only" loading="lazy" decoding="async"></button>
+      <h3>Disk, NLE or both</h3>
+      <p class="copy">Every folder has a disk mark and an NLE mark. Turn either off and it's left out of that side.</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:340px"><img src="/assets/apps/scaffold/build-results.webp" width="340" height="442" alt="Scaffold's build options with Resolve and Premiere checked, and the results: disk built, Resolve project created, Premiere project created" loading="lazy" decoding="async"></button>
+      <h3>One Build, three results</h3>
+      <p class="copy">The folders on disk, a new Resolve project built from your project preset, and a Premiere project file with the bins already in it.</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:340px"><img src="/assets/apps/scaffold/build-add-missing.webp" width="340" height="501" alt="Scaffold's Add Missing Folders results: one folder added on disk, one bin added in Resolve, and a Premiere notice listing the missing bin with a Copy button" loading="lazy" decoding="async"></button>
+      <h3>Project drifted?</h3>
+      <p class="copy">Add Missing Folders puts back what's missing on disk and in Resolve, and lists what Premiere is missing, ready to copy.</p>
+    </div>
+  </div>
+  <p class="small narrow mt-40">Sending to Resolve requires DaVinci Resolve Studio (tested with Resolve 21), with External Scripting set to Local or Network in Resolve's preferences. Premiere projects are written for Premiere Pro 2026.</p>
+</div></section>
+
+<!-- Team: tiles beside the shared Home shot, then the accent list beside the offline and
+     conflict overlap. -->
+<section id="team" class="sec"><div class="panel">
+  <div class="kicker">Shared templates</div>
+  <h2>One set of templates for the whole team.</h2>
+  <p class="lead">Point Scaffold at a shared folder and everyone builds from the same templates, on Mac and Windows, with a local copy for when the server's offline. Export and import templates as single files.</p>
+
+  <div class="two g-6-5 mt-72">
+    <div class="float"><button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/scaffold/shared-home.webp" width="1280" height="522" alt="Scaffold's Home screen: three Shared templates with a Refresh button beside My Templates, with Import and Export" loading="lazy" decoding="async"></button></div>
+    <div>
+      <div class="two tiles">
+        <div class="tile"><div class="tile-k">Shared</div><div class="tile-d">The team's templates, from the folder.</div></div>
+        <div class="tile"><div class="tile-k">My Templates</div><div class="tile-d">Your own.</div></div>
+        <div class="tile"><div class="tile-k">Can edit or Read only</div><div class="tile-d">Whatever the folder's permissions allow.</div></div>
+        <div class="tile"><div class="tile-k">Refresh</div><div class="tile-d">It also checks every 30 seconds.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two g-5-6 mt-72">
+    <div class="tile-col">
+      <div class="tile"><div class="tile-k">Mac and Windows</div><div class="tile-d">Both build from the same share.</div></div>
+      <div class="tile"><div class="tile-k">Offline</div><div class="tile-d">The last copies, read only, still buildable.</div></div>
+      <div class="tile"><div class="tile-k">Changed elsewhere?</div><div class="tile-d">Save as Copy, Reload or Overwrite, never a silent overwrite.</div></div>
+    </div>
+    <div class="stack" style="--pad:90px">
+      <div class="float" style="--w:78%"><button type="button" class="glass shot" aria-haspopup="dialog"><img src="/assets/apps/scaffold/shared-offline.webp" width="601" height="569" alt="Scaffold's Shared section marked Offline · Read only, with a banner saying it is showing copies from 10:24 AM above three template cards" loading="lazy" decoding="async"></button></div>
+      <div class="float inset right" style="--w:58%"><button type="button" class="glass shot lift" aria-haspopup="dialog"><img src="/assets/apps/scaffold/shared-conflict.webp" width="524" height="226" alt="Scaffold's notice that Broadcast Spot was changed on another computer, with Overwrite, Reload and Save as Copy" loading="lazy" decoding="async"></button></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Automate: three alternating rows. The first is a marked placeholder until the Terminal
+     capture exists. -->
+<section id="automate" class="sec"><div class="panel">
+  <div class="kicker">Command line and menu bar</div>
+  <h2>Scriptable. And out of the way.</h2>
+  <p class="lead">Build a project's folders on disk from the command line, so your tracker, scripts or automation can kick off the same structure without opening the app. Or leave Scaffold in the menu bar or tray and Quick Build a new project without the app in view.</p>
+
+  <div class="hrow mt-56">
+    <div class="card float">
+      <!-- PLACEHOLDER cli-build: Terminal capture not taken yet. Replace with
+           /assets/apps/scaffold/cli-build.webp and its real 1x size. docs/website-brief.md § 3 in the Scaffold repo -->
+      <button type="button" class="glass shot" aria-haspopup="dialog" data-placeholder="cli-build"><img src="/_template/shot.svg" width="800" height="440" alt="Terminal: the scaffold command building a project's folders, with the list of folders it created" loading="lazy" decoding="async"></button>
+      <h3>From the command line</h3>
+      <p class="copy">One command builds the project's folders, the same as the app, and stable exit codes tell your script what happened.</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:393px"><img src="/assets/apps/scaffold/copy-command.webp" width="393" height="239" alt="A template card's command line menu in Scaffold: For Terminal, and For scripts and automation" loading="lazy" decoding="async"></button>
+      <h3>Copy the command</h3>
+      <p class="copy">Every template's command, values and all, is one click away, for Terminal or for scripts.</p>
+    </div>
+    <div class="card float">
+      <button type="button" class="glass shot" aria-haspopup="dialog" style="max-width:340px"><img src="/assets/apps/scaffold/tray-popover.webp" width="340" height="640" alt="Scaffold's menu bar build window: the values, the folder name, Resolve (HD 25p) and Premiere checked, the location and the Build button" loading="lazy" decoding="async"></button>
+      <h3>From the menu bar</h3>
+      <p class="copy">Choose a template from the menu bar or tray, fill in the values and build, with Resolve and Premiere if you want them.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- Comparison table: only rows shown on this page. Prices: catalog only. -->
+<section id="compare" class="sec"><div class="panel">
+  <div class="kicker">Compare</div>
+
+  <div class="table-wrap"><table class="t">
+    <thead><tr>
+      <th scope="col">Compare</th>
+      <th scope="col"><div class="plan">By hand</div></th>
+      <th scope="col" class="hl"><div class="plan">Scaffold <span>· perpetual</span></div><div class="price"><span data-catalog-price="scaffold">$29</span></div></th>
+    </tr></thead>
+    <tbody>
+      <tr><th scope="row">The same folder names on every job</th><td><span class="no" aria-label="Not included">—</span></td><td class="hl"><span class="yes" aria-label="Included">✓</span></td></tr>
+      <tr><th scope="row">Bins in Resolve and Premiere from the same structure</th><td><span class="no" aria-label="Not included">—</span></td><td class="hl"><span class="yes" aria-label="Included">✓</span></td></tr>
+      <tr><th scope="row">Add the folders a template gained, without touching the rest</th><td><span class="no" aria-label="Not included">—</span></td><td class="hl"><span class="yes" aria-label="Included">✓</span></td></tr>
+      <tr><th scope="row">One set of templates on every machine, Mac and Windows</th><td><span class="no" aria-label="Not included">—</span></td><td class="hl"><span class="yes" aria-label="Included">✓</span></td></tr>
+      <tr><th scope="row">Build from a script</th><td><span class="no" aria-label="Not included">—</span></td><td class="hl"><span class="yes" aria-label="Included">✓</span></td></tr>
+    </tbody>
+    <tfoot><tr>
+      <td>Buy once, use on up to 4 machines.</td>
+      <td></td>
+      <td class="hl"><a href="#get" class="btn btn-md btn-red">Get Scaffold</a></td>
+    </tr></tfoot>
+  </table></div>
+</div></section>
+
+<!-- Closing CTA. The side card mirrors the homepage panel: Buy (cart.js, SALES_LIVE and
+     buyable), the trial form (trial.js, downloadable), or Coming soon / Notify me when
+     neither. With both, Buy sits above the form. -->
+<section id="get" class="closing">
+  <div class="two closing-in">
+    <div>
+      <h2>Set it once. <span class="grad">Build it forever.</span></h2>
+      <p class="closing-lead">Try it free for 7 days, with full access.</p>
+      <div class="closing-cta"><a href="#top" class="btn btn-lg btn-line">Back to top</a></div>
+    </div>
+    <div class="side-card">
+      <div class="side-k">Scaffold · Mac &amp; Windows · Perpetual</div>
+      <div class="side-price"><span data-catalog-price="scaffold">$29</span></div>
+      <p class="side-d">Buy once, use on up to 4 machines.</p>
+      <button type="button" class="btn btn-lg btn-red" data-sales-buy="scaffold" hidden>Buy — <span data-catalog-price="scaffold">$29</span></button>
+      <div class="side-block" data-trial-show="scaffold" hidden>
+        <p class="side-note">Free 7-day trial, full access.</p>
+        <form class="dl-form" data-trial="scaffold" hidden></form>
+      </div>
+      <div class="side-block" data-soon="scaffold">
+        <span class="soon">Coming soon</span>
+        <a href="/#waitlist" class="btn btn-md btn-red">Notify me</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer: one source, assets/site-chrome.js. The noscript links keep the legal pages
+     reachable without JavaScript. -->
+<script src="/assets/site-chrome.js" data-part="footer"></script>
+<noscript><p style="max-width:1140px;margin:0 auto;padding:24px 28px;font:12px/1.6 'IBM Plex Mono',monospace;color:#9b9896"><a href="/">graviton.tools</a> · <a href="/pricing">Pricing</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="/refund">Refund Policy</a> · <a href="mailto:support@graviton.tools">support@graviton.tools</a></p></noscript>
+
+<dialog id="lightbox" class="lightbox" aria-label="Screenshot">
+  <img alt="">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+</dialog>
+
+<script type="module" src="/assets/cart.js"></script>
+<script type="module" src="/assets/trial.js"></script>
+</body>
+</html>
