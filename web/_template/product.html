@@ -42,7 +42,7 @@
      Not shipped: Notify me only. -->
 <div class="pbar"><div class="pbar-in">
   <a href="#top" class="pbar-home"><img src="/_template/icon.svg" alt="" width="26" height="26"><span>[APP]</span></a>
-  <nav class="pbar-links" aria-label="[APP]"><a href="#[SECTION-1]">[SECTION 1]</a><a href="#[SECTION-2]">[SECTION 2]</a><a href="#[SECTION-3]">[SECTION 3]</a><a href="#compare">Compare</a></nav>
+  <nav class="pbar-links" aria-label="[APP]"><a href="#[SECTION-1]">[SECTION 1]</a><a href="#[SECTION-2]">[SECTION 2]</a><a href="#[SECTION-3]">[SECTION 3]</a><a href="#compare">Compare</a><a href="#faq">FAQ</a></nav>
   <div class="pbar-cta">
     <a href="#get" class="btn btn-line" data-trial-show="[SLUG]" hidden>Free trial</a>
     <button type="button" class="btn btn-red" data-sales-buy="[SLUG]" hidden>Buy</button>
@@ -90,7 +90,10 @@
 </div></section>
 
 <!-- Alternating screenshot rows: one card per row; the screenshot side alternates by
-     itself (odd right, even left). Card order: screenshot button, h3, p. -->
+     itself (odd right, even left). Card order: screenshot button, h3, p. An eyebrow is
+     optional, per card: a <div class="kicker"> between the screenshot and the h3.
+     A screenshot wider than 2:1 gets class="card float full": the screenshot across the
+     whole card, the text below it (the third card here). -->
 <section id="[SECTION-2]" class="sec"><div class="panel">
   <div class="kicker">[KICKER]</div>
   <h2>[ONE-CLAIM HEADLINE.]</h2>
@@ -99,6 +102,7 @@
   <div class="hrow mt-56">
     <div class="card float">
       <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/_template/shot.svg" width="1600" height="1000" alt="[ALT TEXT]" loading="lazy" decoding="async"></button>
+      <div class="kicker">[EYEBROW, OPTIONAL]</div>
       <h3>[FEATURE NAME]</h3>
       <p class="copy">[ONE OR TWO SENTENCES, TIED TO THIS SCREENSHOT.]</p>
     </div>
@@ -107,7 +111,7 @@
       <h3>[FEATURE NAME]</h3>
       <p class="copy">[ONE OR TWO SENTENCES, TIED TO THIS SCREENSHOT.]</p>
     </div>
-    <div class="card float">
+    <div class="card float full">
       <button type="button" class="glass shot" aria-haspopup="dialog"><img src="/_template/shot.svg" width="1600" height="1000" alt="[ALT TEXT]" loading="lazy" decoding="async"></button>
       <h3>[FEATURE NAME]</h3>
       <p class="copy">[ONE OR TWO SENTENCES, TIED TO THIS SCREENSHOT.]</p>
@@ -174,6 +178,33 @@
       <td class="hl"><a href="#get" class="btn btn-md btn-red">Get [APP]</a></td>
     </tr></tfoot>
   </table></div>
+</div></section>
+
+<!-- FAQ: buyers' questions, each a native <details>. Question in full in the <summary>
+     (plain text, no heading inside); a short answer in .faq-a, one to three <p>, a <pre>
+     for a command. The only section without a screenshot. Eight questions at most. -->
+<section id="faq" class="sec"><div class="panel">
+  <div class="kicker">FAQ</div>
+  <h2>[ONE-CLAIM HEADLINE, OR "QUESTIONS, ANSWERED."]</h2>
+
+  <div class="faq">
+    <details class="faq-q">
+      <summary>[QUESTION, WRITTEN IN FULL AS A BUYER WOULD ASK IT?]</summary>
+      <div class="faq-a"><p>[SHORT ANSWER: TWO TO FOUR SENTENCES. SAME CLAIMS AS THE PAGE AND THE HOMEPAGE PANEL.]</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>[QUESTION?]</summary>
+      <div class="faq-a"><p>[SHORT ANSWER.]</p></div>
+    </details>
+    <details class="faq-q">
+      <summary>[QUESTION WITH A COMMAND IN THE ANSWER?]</summary>
+      <div class="faq-a">
+        <p>[ONE SENTENCE.]</p>
+        <pre><code>[COMMAND, INVENTED NAMES ONLY]</code></pre>
+        <p>[WHAT IT DOES.]</p>
+      </div>
+    </details>
+  </div>
 </div></section>
 
 <!-- Closing CTA. The side card mirrors the homepage panel: Buy (cart.js, SALES_LIVE and

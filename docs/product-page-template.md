@@ -131,12 +131,22 @@ Only these patterns, each in the template once with comments:
    The hero *section* keeps its soft red background glow, like the homepage hero.
 4. Concept panel (`.panel`): kicker, headline, lead, then a screenshot and its text side by side.
 5. Alternating rows (`.hrow`): one card per row. The screenshot side alternates
-   automatically.
+   automatically. A card may carry an eyebrow: a `<div class="kicker">` between the
+   screenshot and the `h3`.
+   **Wide UI crops get the wide layout:** a screenshot wider than 2:1 (a toolbar, a row of
+   folders, a menu strip) goes in a `card float full`, which puts it across the whole
+   card with the text below. In the side-by-side layout it renders at about 534px and the
+   app's text can't be read without the lightbox. Check at 1280 that it can.
 6. Feature tiles (`.tiles`) and the accent list (`.tile-col`), each beside a screenshot.
 7. Comparison table (`.t`, highlighted column `.hl`). It scrolls inside its frame on phones.
-8. Closing CTA (`.closing`) with the side card.
-9. Footer from `site-chrome.js`, then the `<noscript>` legal and support links (copy them
+   Optional: a page may use the FAQ instead (Scaffold does).
+8. FAQ (`.faq`): question and answer pairs, rules below.
+9. Closing CTA (`.closing`) with the side card.
+10. Footer from `site-chrome.js`, then the `<noscript>` legal and support links (copy them
    from the template), then the lightbox `<dialog>`.
+
+Inline `<code>` and a `<pre><code>` block are styled for token patterns and command
+lines. A `<pre>` scrolls inside its frame on phones.
 
 Layout rules:
 
@@ -179,6 +189,31 @@ Layout rules:
   (Index's optional Claude drafting, for example), say so as the panel does.
 - No em-dash-heavy marketing voice; match the homepage panels.
 
+## FAQ
+
+A section of buyers' questions, `id="faq"`, after the last feature section and before the
+closing CTA. Use it, or the comparison table, or both.
+
+- **Markup.** Inside the section's `.panel`, after the kicker and `h2`: one `.faq` holding
+  one `<details class="faq-q">` per question. The `<summary>` is the question as plain
+  text; the answer is a `<div class="faq-a">` with one to three `<p>`, plus a
+  `<pre><code>` if it shows a command. Copy the block from the template.
+- **Accessibility.** `details`/`summary` is native: it opens with Enter or Space and
+  announces expanded or collapsed. Don't put a heading inside a `summary` (assistive tech
+  exposes a summary as a button and drops the heading), don't add `name` (every answer can
+  be open at once), and don't replace it with a scripted accordion. The `+` marker is CSS
+  with empty alt text, so it isn't read out.
+- **Questions** are written in full, as a buyer would ask them ("Does Scaffold work with
+  the free version of DaVinci Resolve?"), not as labels ("Resolve"). Eight at most.
+- **Answers** are short: two to four sentences. They follow the copy rules below: no
+  invented numbers, same trial, license and platform words as the homepage panel, and only
+  versions and platforms the app is tested on.
+- **No screenshot.** The FAQ is the one section without one, so it answers buying questions
+  (requirements, versions, trial, license, offline, sharing) and doesn't introduce
+  features the page doesn't show.
+- **Sub-nav:** link it as `FAQ`.
+- No FAQ structured data (JSON-LD): leave it out unless asked.
+
 ## Before shipping a page
 
 - [ ] No `[PLACEHOLDER]` left; `node scripts/check-prices.mjs` passes.
@@ -196,4 +231,6 @@ Layout rules:
 - [ ] Checked at 1280 and 390: one column under 860px, no horizontal scroll, the sub-nav
       sticks and the global nav scrolls away, and the lightbox opens and closes with Esc.
 - [ ] Copy follows the rules above and matches the homepage panel's claims.
+- [ ] If there's an FAQ: every question opens and closes with the keyboard (Tab, then
+      Enter or Space), and a command in a `<pre>` scrolls at 390 without widening the page.
 - [ ] Deployed from the repo root (README "Deploy commands").
